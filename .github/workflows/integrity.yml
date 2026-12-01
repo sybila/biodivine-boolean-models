@@ -18,6 +18,8 @@ jobs:
         run: rm -rf models/*   
       - name: Run a fresh model sync.
         run: python3 sync.py
+      - name: Check the GINsim regulations of model 097.
+        run: python3 sources/097_DROSOPHILA-WINGS-AP/check_regulations.py
       - name: Check for changes
         id: check_changes
         run: |
