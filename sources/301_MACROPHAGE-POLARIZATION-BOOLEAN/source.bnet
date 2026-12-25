@@ -1,0 +1,99 @@
+targets, factors
+
+g_ARG1, (STAT6 | c_Jun_Fos)
+g_CCL1, NFkB
+g_CCL17, STAT6
+g_CCL22, STAT1
+g_CCL24, STAT6
+g_CD209, (STAT6 & (Ets_1 | NFkB))
+g_CD64, (STAT3 | (NFkB & STAT1))
+g_CD86, (NFkB | STAT1)
+g_CIITA, (NFAT5 | STAT1)
+g_CXCL10, (NFkB & STAT1)
+g_IFNb, (IRF3 & NFkB & c_Jun_ATF2)
+g_IL_10, ((STAT3 & Sp1) | (STAT3 & !(FoxO3)) | (Sp1 & !(FoxO3)))
+g_IL_12A, ((NFkB & Sp1) | (NFkB & !(STAT3)) | (Sp1 & !(STAT3)))
+g_IL_12B, (NFkB | STAT1p749)
+g_IL_1B, ((FoxO1 & !(STAT6)) | (NFkB & !(STAT6)) | (c_Jun & !(STAT6)) | (FoxO1 & NFkB & c_Jun))
+g_IL_6, NFkB
+g_iNOS, ((FoxO1 | NFAT5 | NFkB) & (FoxO1 | NFAT5 | STAT1) & (FoxO1 | NFkB | STAT1) & (NFAT5 | NFkB | STAT1))
+g_MERTK, ((STAT3 & Sp1) | (STAT3 & c_Myc) | (Sp1 & c_Myc))
+g_MRC1, (Sp1 | c_Myc)
+g_SOCS3, (STAT3 | (ATF2 & STAT1) | (ATF2 & c_Jun_Fos) | (STAT1 & c_Jun_Fos))
+g_TGFb, (FoxO1 | c_Myc)
+g_TNFa, (Sp1 & c_Jun_ATF2 & (ELK1 | Ets_1 | FoxO1 | IRF3))
+AKT, (PI3K & !(STK4))
+AMPK, Ca_response
+Ca_response, TLR4
+ERK, MAP2K1_2
+IFNGR, IFNg
+IKK, (AKT | MAP3K1 | MAP3K7 | PTPN11 | RSK2 | TBK1)
+IL10R, IL_10
+IRAK1_4, (MYD88 & !(AKT))
+JNK, ((MAP2K4 | MAP2K7 | MAP3K7) & (MAP2K4 | MAP2K7 | !(NR3C1)) & (MAP2K4 | MAP3K7 | !(NR3C1)) & (MAP2K7 | MAP3K7 | !(NR3C1)))
+MAP2K1_2, (MAP3K8 | RAF1)
+MAP2K3_6, (MAP3K5 | MAP3K7 | STK4)
+p38, ((MAP2K3_6 & MAP2K4) | (MAP2K3_6 & !(TAB)) | (MAP2K4 & !(TAB)))
+PI3K, (CSF2RA_JAK2 | Fyn | HRAS | IL1R1 | IRS2 | PTPN11 | RAC1 | pJAK2)
+TAB, (MAP3K1 | TRAF6)
+BTK, TLR4
+CSF1R, M_CSF
+CSF2RA, GM_CSF
+Fyn, (CSF1R | IFNGR_JAK1_2 | TRAF6)
+Hck, IL13R_JAK2
+HRAS, (SOS1 | TLR2)
+IL13RA1, IL_13
+IL1R1, IL_1
+IL4R, IL_4
+IRS2, IL4R
+JAK1, true
+JAK2, true
+JAK3, true
+MAP2K4, ((MAP3K1 | MAP3K5 | MAP3K7 | MAP3K8) & (MAP3K1 | MAP3K5 | MAP3K7 | !(AKT)) & (MAP3K1 | MAP3K5 | MAP3K8 | !(AKT)) & (MAP3K1 | MAP3K7 | MAP3K8 | !(AKT)) & (MAP3K5 | MAP3K7 | MAP3K8 | !(AKT)))
+MAP2K7, (MAP3K1 | MAP3K5 | MAP3K7 | STK4)
+MAP3K1, (HRAS | TRAF6)
+MAP3K5, (TRAF6 & !(AKT) & !(RAF1))
+MAP3K7, ((Ca_response & TAB) | (Ca_response & !(MAP3K5)) | (TAB & !(MAP3K5)))
+MAP3K8, (AKT & IKK)
+MYD88, (BTK | IL1R1 | TLR2)
+NR3C1, (glucocorticoids & (!(ERK) | !(JNK)))
+PTPN11, CSF2RA_JAK2
+RAC1, ((SOS1 & TLR2) | (SOS1 & !(AKT)) | (TLR2 & !(AKT)))
+RAF1, ((IFNGR_JAK1_2 & !(AKT)) | (Fyn & HRAS & IFNGR_JAK1_2) | (Fyn & HRAS & !(AKT)))
+RSK2, ERK
+SHC1, (CSF1R | CSF2RA_JAK2)
+SOS1, (Hck | PTPN11 | SHC1)
+STK4, HRAS
+TBK1, TICAM1
+TICAM1, TLR2
+TLR2, LPS
+TLR4, LPS
+TRAF6, IRAK1_4
+TYK2, true
+NFkB, (IKK & !(NR3C1))
+ATF2, (ERK & (JNK | p38))
+c_Jun, (ERK | JNK)
+ELK1, (ERK | JNK | p38)
+Ets_1, ERK
+Fos, (ERK | p38)
+FoxO1, ((AMPK | JNK | STK4) & (AMPK | JNK | !(AKT)) & (AMPK | STK4 | !(AKT)) & (JNK | STK4 | !(AKT)))
+FoxO3, ((AMPK & STK4) | (AMPK & !(AKT)) | (STK4 & !(AKT)))
+HIF1A, (ERK | STAT3)
+IRF3, (Ca_response | TBK1)
+c_Myc, ((ERK & JNK) | (ERK & !(HIF1A)) | (JNK & !(HIF1A)))
+NFAT5, (Fyn | p38)
+Sp1, (ERK | p38)
+STAT1, ((IFNGR_JAK1_2 & IL13R_Tyk2) | (IFNGR_JAK1_2 & !(PTPN11)) | (IL13R_Tyk2 & !(PTPN11)))
+STAT3, (CSF2RA_JAK2 | IL10R_JAK1_Tyk2 | IL13R_JAK2 | IL4R_JAK1 | pJAK2)
+STAT6, (IL13R_Tyk2 | IL4R_JAK1 | IL4R_JAK3)
+c_Jun_ATF2, (ATF2 & c_Jun)
+c_Jun_Fos, (Fos & c_Jun)
+CSF2RA_JAK2, (CSF2RA & JAK2)
+IFNGR_JAK1_2, (IFNGR & JAK1 & JAK2)
+IL10R_JAK1_Tyk2, (IL10R & JAK1 & TYK2)
+IL13R_JAK2, (IL13RA1 & JAK2)
+IL13R_Tyk2, (IL13RA1 & TYK2)
+IL4R_JAK1, (IL4R & JAK1)
+IL4R_JAK3, (IL4R & JAK3 & !(PTPN11))
+pJAK2, (JAK2 & TLR4)
+STAT1p749, (STAT1 & TBK1)
