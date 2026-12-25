@@ -1,4 +1,4 @@
-# \[295\] HAIR-FOLLICLE-CELL-FATE-TGFB
+# \[299\] HAIR-FOLLICLE-CELL-FATE-TGFB
 
  - Variables: 34
  - Inputs: 5
@@ -24,7 +24,7 @@ The printed supplement and the supplied code are not fully consistent. In partic
 ### Model citation
 
 ```
-@article{bbm-295,
+@article{bbm-299,
   title={A probabilistic Boolean model on hair follicle cell fate regulation by TGF-$\beta$},
   author={Dinh, Katherine and Wang, Qixuan},
   journal={Biophysical Journal},
