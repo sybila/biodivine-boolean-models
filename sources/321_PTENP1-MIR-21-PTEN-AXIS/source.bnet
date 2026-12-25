@@ -1,0 +1,42 @@
+ATM, DNA_Damage & (!Wip1 | E2F1 | (!BMI1 & !Cdc25))
+AMPK, ATM & !Wip1
+Mdm2, (!Wip1 | p53) & !ATM & !PTEN & AKT
+p53, ATM | (AMPK & !Mdm2 & !YY1)
+p53_A, !Sirt1 & !p53_K & (p53 | !p53INP1)
+p53INP1, p53_A | p53_K
+p53_K, !p53_A & (!Sirt1 | !Wip1) & p53
+miR_21, (E2F1 & AKT) | !PTENP1
+PTEN, (ATM | p53_K) & !miR_21 & !SNAIL & !YY1
+PTENP1, PTEN
+AKT, !PTEN | mTOR2
+BMI1, !PTEN
+p21, p53_A | (!(Myc | (AKT & Caspase3) | BMI1) & !E2F1 & AMPK)
+RKIP, p53_A & !SNAIL
+Wee1, !AKT
+Sirt1, E2F1
+Wip1, p53_A
+Myc, (E2F1 | AMPK | AKT) & !RB & !p21
+mTOR1, AKT & !(ULK1 & AMPK)
+mTOR2, AKT | (!PTEN & (!mTOR1 | !Sirt1 | !AMPK))
+RB, !(Cdk1_CycB & Cdc25 & Cdk2_CycA2)
+E2F1, (!RB & ((Cdc25 & ATM) | !Sirt1 | !PTEN)) | Myc
+Cdc25, (!ATM | !AMPK) & !Wee1 & !PTEN
+Cdk2_CycA2, Cdc25 & !p21 & !Wee1 & !PTENP1
+Cdk1_CycB, Cdc25 & !Wee1 & !PTEN & !p21
+BCL2, (E2F1 & !p53_K) | !PTEN
+BAX, !BCL2 & p53_K
+Caspase3, !(BCL2 & p21) & BAX
+ULK1, !mTOR2 & !mTOR1 & AMPK
+NFKB, !PTEN & !RKIP
+YY1, !PTENP1 & NFKB
+EZH2, YY1
+SNAIL, AKT & EZH2 & NFKB
+ZEB1, SNAIL
+VIM1, SNAIL & ZEB1
+CDH1, !ZEB1
+DRUG_RESISTANCE, E2F1 | BCL2
+CYCLE_ARREST, p21
+SENESCENCE, p21 & mTOR2
+AUTOPHAGY, ULK1
+APOPTOSIS, Caspase3 & !ULK1
+EMT, !CDH1 & VIM1
