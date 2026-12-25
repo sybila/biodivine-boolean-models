@@ -1,0 +1,10 @@
+v_CTNNB1* = (v_WNT4 or v_CTNNB1) and not (v_SRY or v_SOX9 and v_GATA4 and v_NR5A1 or v_DKK1)
+v_DKK1* = v_SRY or v_SOX9
+v_FGF9* = v_SOX9 and not v_WNT4
+v_GATA4* = v_WNT4 or v_NR5A1 or v_SRY
+v_NR0B1* = (v_GATA4 or v_WNT4 and v_CTNNB1) and not (v_NR5A1 and v_SOX9)
+v_NR5A1* = v_GATA4 and not (v_NR0B1 and v_WNT4)
+v_PGD2* = v_SOX9
+v_SOX9* = (v_SOX9 and v_FGF9 or v_SRY or v_PGD2 or v_GATA4 and v_NR5A1 and v_SRY) and not (v_WNT4 or v_CTNNB1)
+v_SRY* = (v_SOX9 or v_SRY) and not v_CTNNB1
+v_WNT4* = (v_GATA4 or v_CTNNB1 or v_WNT4 or v_NR0B1) and not (v_FGF9 or v_DKK1)

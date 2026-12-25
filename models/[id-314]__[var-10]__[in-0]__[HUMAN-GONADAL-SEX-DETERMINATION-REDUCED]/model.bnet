@@ -1,0 +1,11 @@
+targets,factors
+v_CTNNB1, ((v_WNT4 | v_CTNNB1) & !(v_SRY | ((v_SOX9 & (v_GATA4 & v_NR5A1)) | v_DKK1)))
+v_DKK1, (v_SRY | v_SOX9)
+v_FGF9, (v_SOX9 & !v_WNT4)
+v_GATA4, (v_WNT4 | (v_NR5A1 | v_SRY))
+v_NR0B1, ((v_GATA4 | (v_WNT4 & v_CTNNB1)) & !(v_NR5A1 & v_SOX9))
+v_NR5A1, (v_GATA4 & !(v_NR0B1 & v_WNT4))
+v_PGD2, v_SOX9
+v_SOX9, (((v_SOX9 & v_FGF9) | (v_SRY | (v_PGD2 | (v_GATA4 & (v_NR5A1 & v_SRY))))) & !(v_WNT4 | v_CTNNB1))
+v_SRY, ((v_SOX9 | v_SRY) & !v_CTNNB1)
+v_WNT4, ((v_GATA4 | (v_CTNNB1 | (v_WNT4 | v_NR0B1))) & !(v_FGF9 | v_DKK1))

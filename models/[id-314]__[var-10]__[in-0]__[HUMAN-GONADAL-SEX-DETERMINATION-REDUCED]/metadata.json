@@ -1,0 +1,29 @@
+{
+    "id": 314,
+    "name": "HUMAN-GONADAL-SEX-DETERMINATION-REDUCED",
+    "url-publication": "https://doi.org/10.1016/j.compbiolchem.2024.108225",
+    "url-model": "https://github.com/nopeless/human-gonadal-sex-determination/blob/1a079ab2dfd15a8b3b6e128f223881355753ee45/Network10.txt",
+    "keywords": [
+        "curated",
+        "repaired"
+    ],
+    "variables": 10,
+    "variable-names": [
+        "v_CTNNB1",
+        "v_DKK1",
+        "v_FGF9",
+        "v_GATA4",
+        "v_NR0B1",
+        "v_NR5A1",
+        "v_PGD2",
+        "v_SOX9",
+        "v_SRY",
+        "v_WNT4"
+    ],
+    "inputs": 0,
+    "input-names": [],
+    "output-names": [],
+    "regulations": 40,
+    "notes": "### Source and modifications\n\nThe update functions are unchanged from `Network10.txt` in the public reproduction repository linked above. That file identifies Table 4 of the publication as its source, and the repository documentation states that the researcher provided the file. The reduced network has 10 nodes, compared with 19 nodes in BBM model 055; it is included as a separate model variant. `source.raw.bnet` preserves the original text table.\n\n### Repairs\n\nIn the `SOX9` update function, `GATA4` and `NR5A1` have no effect: their only occurrence is in the term `(GATA4 & NR5A1 & SRY)`, which is subsumed by the separate `SRY` term. Accordingly, `source.aeon` marks the `GATA4`\u2013`SOX9` and `NR5A1`\u2013`SOX9` regulations as non-essential (written with unknown signs as `GATA4 -?? SOX9` and `NR5A1 -?? SOX9`). No update function was changed.\n",
+    "bib": "@article{bbm-314,\n  title={Dynamical robustness of a Boolean model for the human gonadal sex determination},\n  author={Vivanco, Erika and Goles, Eric and Montalva-Medel, Marco and Poupin, Mar{\\'i}a J.},\n  journal={Computational Biology and Chemistry},\n  volume={113},\n  pages={108225},\n  year={2024},\n  publisher={Elsevier}\n}\n"
+}
