@@ -1,0 +1,83 @@
+targets,factors
+v_AKT, (v_PI3K | (v_PDK1 | v_mTORC2))
+v_AP1, (v_FOS | v_JUN)
+v_APAF1, v_CYCS
+v_ATM, v_DSB
+v_ATR, (v_SSB | v_ICL)
+v_Apoptosis, v_CASP3
+v_BAD, !(v_RSK | v_AKT)
+v_BAX, (v_p53 & !v_BCL2)
+v_BCL2, ((v_ERK | v_NFkB) & !v_BAD)
+v_BER, v_PARP
+v_BRCA, (((v_ATM | v_CHEK2) & (v_MEK & (v_MYC & v_PI3K))) | (v_ROS & (v_MEK & (v_MYC & v_PI3K))))
+v_CASP3, (v_CASP9 | v_CASP8)
+v_CASP8, (v_FADD & !v_CFLAR)
+v_CASP9, v_APAF1
+v_CDC25A, ((v_MYC | v_E2F) & !(v_CHEK1 | v_CHEK2))
+v_CDK2_CycE, ((v_E2F | v_CDC25A) & !(v_p27 | (v_p21 | v_p16)))
+v_CDK4_6_CycD, (v_mTORC1 & ((v_AP1 | v_CDC25A) & !(v_p21 | v_p16)))
+v_CFLAR, v_NFkB
+v_CHEK1, v_ATR
+v_CHEK2, v_ATM
+v_CYCS, v_BAX
+v_DSB, (v_Fluorouracil | (v_SSB & !v_BER))
+v_E2F, (v_CDK4_6_CycD & !v_RB1)
+v_ERCC1_XPF, v_ICL
+v_ERK, v_MEK
+v_FADD, v_TRADD
+v_FOS, v_ERK
+v_FOXO, !(v_AKT | (v_NLK | v_IKK))
+v_G1_S_transition, v_CDK2_CycE
+v_GAB1, v_GRB2
+v_GRB2, (v_SHC | v_IRS1)
+v_GSK3, !v_AKT
+v_Growth_arrest, !v_CDK2_CycE
+v_HR, v_BRCA
+v_ICL, v_Oxaliplatin
+v_IKK, (v_TAK1 | v_AKT)
+v_IRS1, !(v_S6K | (v_JNK | v_IKK))
+v_JNK, v_MKK4_7
+v_JUN, v_JNK
+v_LEF1, !v_NLK
+v_MAPK14, v_MKK3_6
+v_MDM2, (v_AKT & !(v_ATM | v_ATR))
+v_MEK, v_RAF
+v_MKK3_6, v_TAK1
+v_MKK4_7, v_TAK1
+v_MLH1, v_MYC
+v_MMR, v_MLH1
+v_MSK, (v_ERK | v_MAPK14)
+v_MYC, ((v_ERK | v_LEF1) & !v_SMAD3)
+v_NER, v_ERCC1_XPF
+v_NFkB, (v_IKK | v_MSK)
+v_NLK, v_TAK1
+v_Non_rep_dam, ((v_ICL & !v_NER) | ((v_DSB & !v_HR) | (v_ROS & !(v_MMR | (v_BER | v_HR)))))
+v_PARP, ((v_SSB | (v_DSB | v_ROS)) & !v_CASP3)
+v_PDK1, v_PI3K
+v_PI3K, ((v_RAS | (v_IRS1 | v_GAB1)) & !v_PTEN)
+v_PRAS40, !v_AKT
+v_PTEN, !(v_GSK3 | (v_NFkB | v_IKK))
+v_RAF, v_RAS
+v_RAS, v_SOS
+v_RB1, !(v_CDK4_6_CycD | v_CDK2_CycE)
+v_RHEB, !v_TSC1_2
+v_RIP1, v_TRAF2
+v_ROS, v_TNFR
+v_RSK, v_ERK
+v_S6K, (v_PDK1 | v_mTORC1)
+v_SHC, !v_PTEN
+v_SMAD3, !v_JUN
+v_SOS, v_GRB2
+v_SSB, v_Fluorouracil
+v_TAK1, v_RIP1
+v_TNF, v_NFkB
+v_TNFR, v_TNF
+v_TRADD, v_TNFR
+v_TRAF2, v_TRADD
+v_TSC1_2, (v_GSK3 & !(v_AKT | (v_ERK | v_RSK)))
+v_mTORC1, (v_AKT | (v_RHEB | !v_PRAS40))
+v_mTORC2, (v_PI3K & !v_S6K)
+v_p16, v_Non_rep_dam
+v_p21, ((v_FOXO | v_p53) & !(v_AKT | v_MYC))
+v_p27, (v_FOXO & !(v_AKT | v_MYC))
+v_p53, ((v_ATM | (v_ATR | (v_CHEK2 | (v_CHEK1 | v_Non_rep_dam)))) & !v_MDM2)
