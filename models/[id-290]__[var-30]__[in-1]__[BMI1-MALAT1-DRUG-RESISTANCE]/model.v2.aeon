@@ -1,0 +1,122 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_BMI1 -? v_ATM
+v_DNA_Damage -? v_ATM
+v_E2F1 -? v_ATM
+v_HDAC1 -? v_ATM
+v_Wip1 -? v_ATM
+v_Caspase3 -? v_Apoptosis
+v_BCL2 -? v_BAX
+v_KLF4 -? v_BAX
+v_p53_K -? v_BAX
+v_PUMA -? v_BCL2
+v_miR145 -? v_BCL2
+v_E2F1 -? v_BMI1
+v_Myc -? v_BMI1
+v_BAX -? v_Caspase3
+v_BCL2 -? v_Caspase3
+v_p21 -? v_Caspase3
+v_ATM -? v_Cdc25A
+v_p38MAPK -? v_Cdc25A
+v_MALAT1 -? v_Drug_Resistance
+v_RB -? v_Drug_Resistance
+v_ATM -? v_E2F1
+v_Cdc25A -? v_E2F1
+v_MALAT1 -? v_E2F1
+v_Myc -? v_E2F1
+v_RB -? v_E2F1
+v_Sirt_1 -? v_E2F1
+v_DNA_Damage -? v_HDAC1
+v_Sirt_1 -? v_HDAC1
+v_E2F1 -? v_KLF4
+v_HDAC1 -? v_KLF4
+v_miR145 -? v_KLF4
+v_p53 -? v_KLF4
+v_Sp1 -? v_MALAT1
+v_ATM -? v_Mdm2
+v_Wip1 -? v_Mdm2
+v_miR145 -? v_Mdm2
+v_p53 -? v_Mdm2
+v_E2F1 -? v_Myc
+v_RB -? v_Myc
+v_miR145 -? v_Myc
+v_p21 -? v_Myc
+v_p38MAPK -? v_Myc
+v_p53_K -? v_PUMA
+v_cdk2_CycE -? v_Proliferation
+v_p53 -? v_Proliferation
+v_cdk2_CycE -? v_RB
+v_cdk46_CycD -? v_RB
+v_Myc -? v_Senescence
+v_p21 -? v_Senescence
+v_p53_A -? v_Senescence
+v_E2F1 -? v_Sirt_1
+v_HDAC1 -? v_Sirt_1
+v_miR145 -? v_Sirt_1
+v_BMI1 -? v_Sp1
+v_Myc -? v_Sp1
+v_miR145 -? v_Sp1
+v_miR145 -? v_Wip1
+v_p53_A -? v_Wip1
+v_Cdc25A -? v_cdk2_CycE
+v_E2F1 -? v_cdk2_CycE
+v_p21 -? v_cdk2_CycE
+v_Cdc25A -? v_cdk46_CycD
+v_miR145 -? v_cdk46_CycD
+v_p21 -? v_cdk46_CycD
+v_BMI1 -? v_miR145
+v_MALAT1 -? v_miR145
+v_p53 -? v_miR145
+v_BMI1 -? v_p21
+v_Caspase3 -? v_p21
+v_HDAC1 -? v_p21
+v_Myc -? v_p21
+v_p38MAPK -? v_p21
+v_p53_A -? v_p21
+v_ATM -? v_p38MAPK
+v_Wip1 -? v_p38MAPK
+v_ATM -? v_p53
+v_HDAC1 -? v_p53
+v_KLF4 -? v_p53
+v_MALAT1 -? v_p53
+v_Mdm2 -? v_p53
+v_p38MAPK -? v_p53
+v_Sirt_1 -? v_p53_A
+v_p53 -? v_p53_A
+v_p53_INP1 -? v_p53_A
+v_p53_K -? v_p53_A
+v_p53_A -? v_p53_INP1
+v_p53_K -? v_p53_INP1
+v_Sirt_1 -? v_p53_K
+v_Wip1 -? v_p53_K
+v_p53 -? v_p53_K
+v_p53_A -? v_p53_K
+$v_ATM: v_DNA_Damage & (!v_HDAC1 | !v_Wip1 | v_E2F1 | !v_BMI1)
+$v_Apoptosis: v_Caspase3
+$v_BAX: v_p53_K & (!v_BCL2 | !v_KLF4)
+$v_BCL2: !v_PUMA & !v_miR145
+$v_BMI1: v_Myc | v_E2F1
+$v_Caspase3: !(v_BCL2 & v_p21) & v_BAX
+$v_Cdc25A: !v_ATM & !v_p38MAPK
+$v_Drug_Resistance: v_MALAT1 & v_RB
+$v_E2F1: (!v_RB & ((v_Cdc25A & v_ATM) | !v_Sirt_1)) | v_MALAT1 | v_Myc
+$v_HDAC1: !v_Sirt_1 & !v_DNA_Damage
+$v_KLF4: !v_miR145 | (v_E2F1 & !v_HDAC1 & v_p53)
+$v_MALAT1: v_Sp1
+$v_Mdm2: (!v_Wip1 | v_p53) & !v_ATM & !v_miR145
+$v_Myc: (v_E2F1 | v_p38MAPK | !v_p21) & !v_RB & !v_miR145
+$v_PUMA: v_p53_K
+$v_Proliferation: v_cdk2_CycE & !v_p53
+$v_RB: !v_cdk46_CycD & !v_cdk2_CycE
+$v_Senescence: v_p53_A & v_p21 & !v_Myc
+$v_Sirt_1: v_E2F1 & !v_miR145 & !v_HDAC1
+$v_Sp1: (v_BMI1 & v_Myc) | !v_miR145
+$v_Wip1: v_p53_A & !v_miR145
+$v_cdk2_CycE: v_Cdc25A & v_E2F1 & !v_p21
+$v_cdk46_CycD: v_Cdc25A & !v_miR145 & !v_p21
+$v_miR145: v_p53 & !v_MALAT1 & !v_BMI1
+$v_p21: v_p53_A | (!v_HDAC1 & !v_Myc & !v_BMI1 & !v_Caspase3 & v_p38MAPK)
+$v_p38MAPK: v_ATM & !v_Wip1
+$v_p53: (v_ATM & !v_KLF4) | (!v_Mdm2 & v_p38MAPK & !v_HDAC1 & !v_MALAT1)
+$v_p53_A: !v_Sirt_1 & !v_p53_K & (v_p53 | !v_p53_INP1)
+$v_p53_INP1: v_p53_A | v_p53_K
+$v_p53_K: !v_p53_A & (!v_Sirt_1 | !v_Wip1) & v_p53
