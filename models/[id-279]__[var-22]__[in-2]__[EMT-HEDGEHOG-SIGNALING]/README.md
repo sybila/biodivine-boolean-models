@@ -3,7 +3,7 @@
  - Variables: 22
  - Inputs: 2
  - Regulations: 52
- - Publication: https://doi.org/10.1101/2024.09.05.611545 
+ - Publication: https://doi.org/10.1073/pnas.2424377123
  - Source: https://github.com/deriteidavid/models_of_hhip_driven_emt_in_copd/blob/main/HH_EMT.bnet
  - Keywords: curated
 
@@ -16,10 +16,14 @@ The model is provided without modifications. Onkly `Damage` and `neigbor` were t
 
 ```
 @article{bbm-279,
-  title={HHIP’s Dynamic Role in Epithelial Wound Healing Reveals a Potential Mechanism of COPD Susceptibility},
-  author={Deritei, D{\'a}vid and Anamika, Wardatul Jannat and Zhou, Xiaobo and Silverman, Edwin K and Regan, Erzs{\'e}bet Ravasz and Glass, Kimberly},
-  journal={bioRxiv},
-  year={2024}
+  title={HHIP’s dynamic role in epithelial wound healing reveals a potential mechanism of COPD susceptibility},
+  author={Deritei, D{\'a}vid and Anamika, Wardatul Jannat and Zhou, Anny Xiaobo and Yun, Jeong H and Sauler, Maor and Cho, Michael H and Silverman, Edwin K and Ravasz Regan, Erzs{\'e}bet and Glass, Kimberly},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={123},
+  number={22},
+  pages={e2424377123},
+  year={2026},
+  publisher={National Academy of Sciences}
 }
 
 ```
