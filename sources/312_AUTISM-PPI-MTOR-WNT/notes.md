@@ -8,20 +8,18 @@ The article's data-availability statement links to `https://github.com/lnezamuld
 
 The published rules use SPIDDOR's history-dependent `MOD_X` and `ANY_X` operators. SPIDDOR's `lastn.f` implements `MOD_X` as the conjunction of the regulator's states over the selected previous iterations, and `lastns.f` implements `ANY_X` as their disjunction. The paper gives a default window of 3 iterations; the same window is used for `neg_modulator` here.
 
-To retain that history in a standard BNET, `source.bnet` adds three synchronous delay registers for each of the eight affected nodes: `INTS6L`, `WIF1`, `BArrestin`, `SUMF1`, `ACTB`, `FLNA`, `FGF5`, and `USP9X`. For a node X, the registers are named `X_H1`, `X_H2`, and `X_H3`, with update functions `X_H1 = X`, `X_H2 = X_H1`, and `X_H3 = X_H2`. Thus the registers form a three-iteration history shift register.
+When computing X_(t+1), the synchronous three-iteration window is `[X_t, X_(t-1), X_(t-2)]`: the current BNET state X plus two preceding states. For the five MOD rules (`WIF1`, `ACTB`, `FLNA`, `FGF5`, and `USP9X`), `source.bnet` adds `X_H1 = X` and `X_H2 = X_H1`, so `[X, X_H1, X_H2]` is exactly that window. `MOD_X` is therefore `X & X_H1 & X_H2`.
 
-In the biological update rules, `MOD_X` is represented by `X_H1 & X_H2 & X_H3`, and `ANY_X` by `X_H1 | X_H2 | X_H3`. In particular, the published self-history rules become:
+The three self-ANY rules (`INTS6L`, `BArrestin`, and `SUMF1`) contain the current X both outside and inside the ANY window. Writing the window directly as `[X, X_H1, X_H2]` makes the history variables logically redundant, and AEON rejects those non-effective regulations. An equivalent current-state-copy encoding is used instead: each such node has `X_H0 = !X`, `X_H1 = X_H0`, and `X_H2 = X_H1`. On the intended synchronous trajectories, with X_H0 initialized equal to X and zero initial delays, X_H0 = X_t, X_H1 = X_(t-1), and X_H2 = X_(t-2). Thus `[X_H0, X_H1, X_H2]` is the required SPIDDOR window, and the biological rules are `!(X & (X_H0 | X_H1 | X_H2))`. The copy update `!X` is the logically equivalent next state of these self-ANY nodes.
 
-- `INTS6L`, `BArrestin`, and `SUMF1`: `!(X & (X_H1 | X_H2 | X_H3))`.
-- `WIF1`, `ACTB`, `FLNA`, and `FGF5`: the `& !MOD_X` component becomes `& !(X_H1 & X_H2 & X_H3)`.
-- `USP9X`: `!WNT | !(USP9X_H1 & USP9X_H2 & USP9X_H3)`.
+For the MOD rules, the published `& !MOD_X` component becomes `& !(X & X_H1 & X_H2)`. For USP9X, the rule is `!WNT | !(USP9X & USP9X_H1 & USP9X_H2)`.
 
-This is a synchronous history/delay unfolding, not a memoryless approximation. SPIDDOR's random asynchronous update scheduling is not itself encoded by a BNET; it remains a simulation-mode choice. The delay registers must be initialized to the desired initial history (zero history matches the paper's all-zero initial state).
+This is a synchronous history/delay unfolding, not a memoryless approximation. SPIDDOR's random asynchronous update scheduling is not itself encoded by a BNET; it remains a simulation-mode choice. All auxiliary registers must be initialized to the desired initial history/copy state (zero delays and X_H0 = X match the paper's all-zero initial state).
 
 Two apparent naming inconsistencies in Table A1 were repaired before conversion: `MOD_FLAN` was interpreted as `MOD_FLNA` for the FLNA rule, and `ERK12` in the RPS6KA6 rule was interpreted as the listed `ERK1/2` node. Names in `source.bnet` are uppercase BNET-compatible identifiers: `BArrestin` → `B_ARRESTIN`, `Dsh` → `DSH`, `F_actin` → `F_ACTIN`, `ERK1/2` → `ERK1_2`, `Cadherin` → `CADHERIN`, `Akt` → `AKT`, and `eIF4E` → `EIF4E`. All other logical connectives and the BCATENIN rule are retained.
 
-The BNET encodes update functions and the required history state only. SPIDDOR's stochastic polymorphism (including patient-specific 50% and 0% activity), simulation counts, confidence intervals, attractor probabilities, and knockout/sensitivity analyses are not encoded. No additional biological input nodes were invented; the 24 added variables are delay/history state.
+The BNET encodes update functions and the required history state only. SPIDDOR's stochastic polymorphism (including patient-specific 50% and 0% activity), simulation counts, confidence intervals, attractor probabilities, and knockout/sensitivity analyses are not encoded. No additional biological input nodes were invented; the 19 added variables are delay/current-copy state.
 
 ### Verification
 
-The source is parsed and statically analyzed with `python3 sync.py 312`; the generated model exports and metadata are checked after export. The delay shifts and the AND/OR history windows are checked against explicit previous-iteration histories.
+The source is parsed and statically analyzed with `python3 sync.py 312`; the generated model exports and metadata are checked after export. The history windows are checked directly against SPIDDOR's synchronous `lastn.f`/`lastns.f` indexing, including the case `[X1,X2,X3]=[1,1,0]`, and complete synchronous trajectories are compared with an explicit reference history implementation.
