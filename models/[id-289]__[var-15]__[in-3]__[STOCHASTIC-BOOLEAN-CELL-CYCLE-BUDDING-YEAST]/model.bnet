@@ -1,0 +1,16 @@
+targets,factors
+v_Cdc14, (v_Cdc5 & (!v_Clb2M & (!v_SAC & !v_SPOC)))
+v_Cdc20, (v_Mcm1 & !v_SAC)
+v_Cdc5, ((v_Clb2G & !v_Cdh1) | ((v_Clb2G & v_Clb2M) | (v_Clb2M & !v_Cdh1)))
+v_Cdh1, ((v_Cdc14 & !v_Clb2M) | ((v_Cdc14 & (!v_Clb5 & (!v_Cln2 & !v_Clb2G))) | (!v_Clb2M & (!v_Clb5 & (!v_Cln2 & !v_Clb2G)))))
+v_Clb2G, (!v_Cdh1 & !v_Sic1)
+v_Clb2M, (v_Mcm1 & !v_Cdc20)
+v_Clb5, ((v_SBF & !v_Sic1) | (v_MBF | (v_SBF & !v_Cdc20)))
+v_Cln2, (v_MBF & v_SBF)
+v_MBF, ((v_Clb5 & (v_Cln2 & !v_Nrm1)) | ((v_Cln3 & (!v_Clb2G & !v_Nrm1)) | ((v_Cln2 & (!v_Clb2G & !v_Nrm1)) | ((v_Clb5 & (v_Cln2 & (v_Cln3 & !v_Clb2G))) | (v_Clb5 & (!v_Clb2G & !v_Nrm1))))))
+v_Mcm1, (v_Clb2G | v_Clb2M)
+v_Nrm1, !v_Cdh1
+v_SBF, ((v_Cln3 & (!v_Clb2G & !v_Whi5)) | ((v_Cln2 & (!v_Clb2G & !v_Whi5)) | (v_Clb5 & (!v_Clb2G & !v_Whi5))))
+v_Sic1, ((v_Swi5 & (!v_Clb2M & (!v_Cln2 & !v_Clb2G))) | ((v_Swi5 & (!v_Clb2M & (!v_Clb5 & !v_Cln2))) | ((v_Swi5 & (!v_Clb5 & (!v_Cln2 & !v_Clb2G))) | ((v_Swi5 & (!v_Clb2M & (!v_Clb5 & !v_Clb2G))) | (!v_Clb2M & (!v_Clb5 & (!v_Cln2 & !v_Clb2G)))))))
+v_Swi5, ((v_Mcm1 & (!v_Clb2M & !v_Clb2G)) | ((v_Cdc14 & v_Mcm1) | (v_Cdc14 & (!v_Clb2M & !v_Clb2G))))
+v_Whi5, ((!v_Cln2 & !v_Cln3) | ((v_Cdc14 & !v_Cln2) | (v_Cdc14 & !v_Cln3)))

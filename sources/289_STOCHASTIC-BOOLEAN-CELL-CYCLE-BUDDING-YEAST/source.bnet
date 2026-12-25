@@ -1,0 +1,16 @@
+targets, factors,
+Whi5, (!Cln2 & !Cln3) | (Cdc14 & !Cln2) | (Cdc14 & !Cln3)
+SBF, (Cln3 & !Clb2G & !Whi5) | (Cln2 & !Clb2G & !Whi5) | (Clb5 & !Clb2G & !Whi5)
+MBF, (Clb5 & Cln2 & !Nrm1) | (Cln3 & !Clb2G & !Nrm1) | (Cln2 & !Clb2G & !Nrm1) | (Clb5 & Cln2 & Cln3 & !Clb2G) | (Clb5 & !Clb2G & !Nrm1)
+Nrm1, !Cdh1
+Clb5, (SBF & !Sic1) | MBF | (SBF & !Cdc20)
+Cln2, (MBF & SBF)
+Sic1, (Swi5 & !Clb2M & !Cln2 & !Clb2G) | (Swi5 & !Clb2M & !Clb5 & !Cln2) | (Swi5 & !Clb5 & !Cln2 & !Clb2G) | (Swi5 & !Clb2M & !Clb5 & !Clb2G) | (!Clb2M & !Clb5 & !Cln2 & !Clb2G)
+Cdh1, (Cdc14 & !Clb2M) | (Cdc14 & !Clb5 & !Cln2 & !Clb2G) | (!Clb2M & !Clb5 & !Cln2 & !Clb2G)
+Clb2G, (!Cdh1 & !Sic1)
+Clb2M, (Mcm1 & !Cdc20)
+Mcm1, Clb2G | Clb2M
+Cdc5, (Clb2G & !Cdh1) | (Clb2G & Clb2M) | (Clb2M & !Cdh1)
+Cdc20, (Mcm1 & !SAC)
+Cdc14, (Cdc5 & !Clb2M & !SAC & !SPOC)
+Swi5, (Mcm1 & !Clb2M & !Clb2G) | (Cdc14 & Mcm1) | (Cdc14 & !Clb2M & !Clb2G)
