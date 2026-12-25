@@ -1,0 +1,55 @@
+{
+    "id": 313,
+    "name": "SKM034-SORL1-NETWORK",
+    "url-publication": "https://doi.org/10.3390/cimb48020126",
+    "url-model": "https://www.mdpi.com/article/10.3390/cimb48020126/s1",
+    "keywords": [
+        "cellnetanalyzer",
+        "curated"
+    ],
+    "variables": 28,
+    "variable-names": [
+        "v_APOA5",
+        "v_APOE",
+        "v_APP",
+        "v_BACE1",
+        "v_BDNF",
+        "v_CLCF1",
+        "v_CLU",
+        "v_CNTFR",
+        "v_CRLF1",
+        "v_CTSD",
+        "v_EEA1",
+        "v_ERBB2",
+        "v_ERBB3",
+        "v_FURIN",
+        "v_GDNF",
+        "v_GFRA1",
+        "v_GGA3",
+        "v_IL6",
+        "v_PSEN1",
+        "v_RAB5A",
+        "v_SORL1",
+        "v_TREM2",
+        "v_VPS26B",
+        "v_VPS35"
+    ],
+    "inputs": 6,
+    "input-names": [
+        "v_ADRA2A",
+        "v_GGA1",
+        "v_HSPA12A",
+        "v_PACS1",
+        "v_PLD3",
+        "v_SNX27"
+    ],
+    "output-names": [
+        "v_GGA2",
+        "v_IL6R",
+        "v_LPL",
+        "v_PLAUR"
+    ],
+    "regulations": 92,
+    "notes": "### Source\n\nThe SKM034 model is the 34-node SORL1 interaction network reported by Montalbo et al. (2026). The article and its Supplementary File S1 describe 92 curated activation/inhibition interactions but do not provide a standalone executable Boolean update-function file or a CellNetAnalyzer project archive. `source.raw.interactions.csv` transcribes all interaction records and their PubMed evidence from Supplementary Tables S1A (44 primary-layer interactions) and S1B (48 second-layer interactions). `source.raw.supplementary.pdf` is the original, unmodified supplementary file.\n\n### Boolean conversion\n\nThe 2026 article does not explicitly state how converging interactions are combined. The conversion therefore follows the convention explicitly documented for the same CellNetAnalyzer modelling workflow by Bakker et al. (2017), DOI `10.1371/journal.pcbi.1005825`: converging interactions use OR logic by default, activation is represented by a positive literal, and inhibition is represented by a NOT literal. Each target rule in `source.aeon` is the OR of one literal per incoming interaction, and the regulation declarations retain the published activation/inhibition signs. No AND interactions, self-regulation, or additional edges were introduced.\n\nThe resulting network has 34 nodes: 28 regulated variables and six free inputs (`ADRA2A`, `GGA1`, `HSPA12A`, `PACS1`, `PLD3`, and `SNX27`), which are omitted from the update rules. All 92 directed signed interactions are preserved. This is a reconstruction from the published signed interaction tables using the authors' documented CellNetAnalyzer convention, rather than an original update-function export.\n\n### Checks\n\nThe interaction table contains 92 unique directed signed edges and no duplicates. It reproduces the node degrees reported in the article: SORL1 has 44 edges, APP 12, BACE1 10, ERBB2 8, and IL6 8.\n",
+    "bib": "@article{bbm-313,\n  title={Computational Modelling and Clinical Validation of an Alzheimer\u2019s-Related Network in Brain Cancer: The SKM034 Model},\n  author={Montalbo, Kristy and Stasik, Izabela and Smith, Christopher George Severin and Bakker, Emyr Yosef},\n  journal={Current Issues in Molecular Biology},\n  year={2026},\n  volume={48},\n  number={2},\n  pages={126},\n  publisher={MDPI AG},\n  doi={10.3390/cimb48020126},\n  url={https://doi.org/10.3390/cimb48020126}\n}\n"
+}

@@ -1,0 +1,121 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_ADRA2A -> v_SORL1
+v_APOE -| v_SORL1
+v_BDNF -> v_SORL1
+v_CLCF1 -> v_SORL1
+v_CRLF1 -> v_SORL1
+v_EEA1 -> v_SORL1
+v_ERBB2 -> v_SORL1
+v_ERBB3 -> v_SORL1
+v_FURIN -> v_SORL1
+v_GFRA1 -> v_SORL1
+v_GGA1 -| v_SORL1
+v_HSPA12A -| v_SORL1
+v_PACS1 -| v_SORL1
+v_PLD3 -| v_SORL1
+v_PSEN1 -| v_SORL1
+v_RAB5A -> v_SORL1
+v_SNX27 -> v_SORL1
+v_SORL1 -> v_APP
+v_SORL1 -| v_APOE
+v_SORL1 -| v_GGA2
+v_SORL1 -> v_VPS35
+v_SORL1 -| v_CLU
+v_SORL1 -> v_PSEN1
+v_SORL1 -| v_BACE1
+v_SORL1 -> v_TREM2
+v_SORL1 -| v_LPL
+v_SORL1 -| v_IL6
+v_SORL1 -> v_GFRA1
+v_SORL1 -| v_PLAUR
+v_SORL1 -> v_CTSD
+v_SORL1 -| v_VPS26B
+v_SORL1 -> v_GDNF
+v_SORL1 -> v_CRLF1
+v_SORL1 -| v_GGA3
+v_SORL1 -| v_APOA5
+v_SORL1 -> v_CNTFR
+v_SORL1 -> v_RAB5A
+v_SORL1 -| v_IL6R
+v_SORL1 -> v_CLCF1
+v_SORL1 -> v_ERBB2
+v_SORL1 -> v_ERBB3
+v_TREM2 -> v_SORL1
+v_VPS26B -> v_SORL1
+v_VPS35 -| v_SORL1
+v_APOA5 -| v_LPL
+v_APOE -> v_APP
+v_APP -| v_BACE1
+v_APP -> v_IL6
+v_BACE1 -> v_APP
+v_BACE1 -> v_PSEN1
+v_BACE1 -| v_IL6
+v_BDNF -> v_APP
+v_BDNF -| v_IL6
+v_BDNF -> v_ERBB2
+v_BDNF -| v_BACE1
+v_CLCF1 -> v_CRLF1
+v_CLCF1 -> v_CNTFR
+v_CLU -| v_IL6
+v_CNTFR -> v_CLCF1
+v_CNTFR -> v_CRLF1
+v_CRLF1 -> v_CLCF1
+v_CRLF1 -> v_CNTFR
+v_CTSD -> v_APP
+v_CTSD -> v_ERBB2
+v_ERBB2 -> v_ERBB3
+v_ERBB2 -> v_FURIN
+v_ERBB3 -> v_ERBB2
+v_FURIN -> v_BACE1
+v_FURIN -| v_LPL
+v_FURIN -> v_BDNF
+v_GDNF -> v_GFRA1
+v_GDNF -> v_PSEN1
+v_GFRA1 -> v_GDNF
+v_GGA1 -| v_BACE1
+v_GGA1 -| v_APP
+v_GGA1 -> v_RAB5A
+v_GGA3 -| v_BACE1
+v_IL6 -> v_IL6R
+v_IL6 -> v_ERBB2
+v_IL6 -| v_LPL
+v_PACS1 -> v_FURIN
+v_PACS1 -> v_GGA3
+v_PLD3 -| v_APP
+v_PSEN1 -> v_APP
+v_RAB5A -> v_EEA1
+v_RAB5A -> v_BACE1
+v_SNX27 -| v_APP
+v_TREM2 -> v_APOE
+v_TREM2 -> v_CLU
+v_TREM2 -> v_CTSD
+v_VPS35 -> v_CTSD
+v_VPS35 -| v_APP
+$v_APOA5: !v_SORL1
+$v_APOE: !v_SORL1 | v_TREM2
+$v_APP: v_SORL1 | v_APOE | v_BACE1 | v_BDNF | v_CTSD | !v_GGA1 | !v_PLD3 | v_PSEN1 | !v_SNX27 | !v_VPS35
+$v_BACE1: !v_SORL1 | !v_APP | !v_BDNF | v_FURIN | !v_GGA1 | !v_GGA3 | v_RAB5A
+$v_BDNF: v_FURIN
+$v_CLCF1: v_SORL1 | v_CNTFR | v_CRLF1
+$v_CLU: !v_SORL1 | v_TREM2
+$v_CNTFR: v_SORL1 | v_CLCF1 | v_CRLF1
+$v_CRLF1: v_SORL1 | v_CLCF1 | v_CNTFR
+$v_CTSD: v_SORL1 | v_TREM2 | v_VPS35
+$v_EEA1: v_RAB5A
+$v_ERBB2: v_SORL1 | v_BDNF | v_CTSD | v_ERBB3 | v_IL6
+$v_ERBB3: v_SORL1 | v_ERBB2
+$v_FURIN: v_ERBB2 | v_PACS1
+$v_GDNF: v_SORL1 | v_GFRA1
+$v_GFRA1: v_SORL1 | v_GDNF
+$v_GGA2: !v_SORL1
+$v_GGA3: !v_SORL1 | v_PACS1
+$v_IL6: !v_SORL1 | v_APP | !v_BACE1 | !v_BDNF | !v_CLU
+$v_IL6R: !v_SORL1 | v_IL6
+$v_LPL: !v_SORL1 | !v_APOA5 | !v_FURIN | !v_IL6
+$v_PLAUR: !v_SORL1
+$v_PSEN1: v_SORL1 | v_BACE1 | v_GDNF
+$v_RAB5A: v_SORL1 | v_GGA1
+$v_SORL1: v_ADRA2A | !v_APOE | v_BDNF | v_CLCF1 | v_CRLF1 | v_EEA1 | v_ERBB2 | v_ERBB3 | v_FURIN | v_GFRA1 | !v_GGA1 | !v_HSPA12A | !v_PACS1 | !v_PLD3 | !v_PSEN1 | v_RAB5A | v_SNX27 | v_TREM2 | v_VPS26B | !v_VPS35
+$v_TREM2: v_SORL1
+$v_VPS26B: !v_SORL1
+$v_VPS35: v_SORL1
