@@ -1,10 +1,12 @@
 ### Source
 
-The paper defines 15 update functions as `Heav(W_i)`, where `W_i` is a weighted sum of Boolean regulators and `Heav(x) = 1` exactly when `x > 0`. This entry uses the wild-type coefficients from the authors' final-article code repository at commit `a91ade6` (2024-09-21), which is linked from the published article. `source.raw.model_parameters.py` is an unmodified copy of that coefficient file. The January bioRxiv preprint contains an earlier coefficient set (Supplementary Table S1A); this entry follows the final-article code instead.
+This entry represents the January 2024 bioRxiv preprint (doi:10.1101/2024.01.04.574212), including its Table 1 update functions and Supplementary Table S1A wild-type coefficients. The equations and coefficients follow the authors' preprint-era repository commit `f51c5c97c730deea4f0bdad5fe54870f62540a37`: `simulate-Fig2.ipynb` and `model_parameters.py`. `source.raw.model_parameters.py` is an unmodified copy of that coefficient file.
+
+The paper defines 15 update functions as `Heav(W_i)`, where `W_i` is a weighted sum of Boolean regulators and `Heav(x) = 1` exactly when `x > 0`.
 
 ### Modifications
 
-Each weighted Heaviside rule was converted to an equivalent Boolean sum-of-products expression. The conversion was checked against the weighted rules for all 216 regulator valuations.
+Each weighted Heaviside rule was converted to an equivalent Boolean sum-of-products expression. The conversion was checked against the preprint-era weighted rules for all 204 regulator valuations.
 
 `Cln3`, `SAC`, and `SPOC` are free inputs. In the authors' stochastic simulator, these checkpoints are updated using continuous cell-size and spindle-progress variables. Those continuous dynamics and the derived `ORI` variable are therefore not represented in this core BNET. The 15 Boolean update functions themselves are retained.
 
