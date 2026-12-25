@@ -1,0 +1,126 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_O2 -| v_Anr
+v_Anr -> v_Dnr_b1
+v_Dnr_b1 -> v_Dnr_b1
+v_Dnr_b2 -> v_Dnr_b1
+v_Anr -> v_Dnr_b2
+v_Dnr_b1 -> v_Dnr_b2
+v_NarXL -> v_Dnr_b2
+v_PmrA -| v_Dnr_b2
+v_N2O_b1 -> v_N2O_b1
+v_N2O_b2 -> v_N2O_b1
+v_NO_b1 -> v_N2O_b1
+v_nor_b1 -> v_N2O_b1
+v_N2O_b1 -> v_N2O_b2
+v_NO_b1 -> v_N2O_b2
+v_NO_b2 -> v_N2O_b2
+v_nor_b1 -> v_N2O_b2
+v_nor_b2 -> v_N2O_b2
+v_N2O_b1 -> v_N2_b1
+v_N2_b1 -> v_N2_b1
+v_N2_b2 -> v_N2_b1
+v_nos_b1 -> v_N2_b1
+v_N2O_b1 -> v_N2_b2
+v_N2O_b2 -> v_N2_b2
+v_N2_b1 -> v_N2_b2
+v_nos_b1 -> v_N2_b2
+v_nos_b2 -> v_N2_b2
+v_NO2_b1 -> v_NO2_b1
+v_NO2_b2 -> v_NO2_b1
+v_NO3 -> v_NO2_b1
+v_nar_b1 -> v_NO2_b1
+v_NO2_b1 -> v_NO2_b2
+v_NO3 -> v_NO2_b2
+v_nar_b1 -> v_NO2_b2
+v_nar_b2 -> v_NO2_b2
+v_NO2_b1 -> v_NO_b1
+v_NO_b1 -> v_NO_b1
+v_NO_b2 -> v_NO_b1
+v_nir_b1 -> v_NO_b1
+v_NO2_b1 -> v_NO_b2
+v_NO2_b2 -> v_NO_b2
+v_NO_b1 -> v_NO_b2
+v_nir_b1 -> v_NO_b2
+v_nir_b2 -> v_NO_b2
+v_Anr -> v_NarXL
+v_NO3 -> v_NarXL
+v_Dnr_b1 -> v_NirQ_b1
+v_NarXL -> v_NirQ_b1
+v_NirQ_b1 -> v_NirQ_b1
+v_NirQ_b2 -> v_NirQ_b1
+v_Dnr_b1 -> v_NirQ_b2
+v_Dnr_b2 -> v_NirQ_b2
+v_NarXL -> v_NirQ_b2
+v_NirQ_b1 -> v_NirQ_b2
+v_PhoRB -> v_PhoPQ
+v_PO4 -| v_PhoRB
+v_PhoPQ -| v_PmrA
+v_Dnr_b1 -> v_nar_b1
+v_Dnr_b2 -> v_nar_b1
+v_NO_b1 -> v_nar_b1
+v_NO_b2 -> v_nar_b1
+v_NarXL -> v_nar_b1
+v_nar_b1 -> v_nar_b1
+v_nar_b2 -> v_nar_b1
+v_Dnr_b1 -> v_nar_b2
+v_NO_b1 -> v_nar_b2
+v_NarXL -> v_nar_b2
+v_nar_b1 -> v_nar_b2
+v_Dnr_b1 -> v_nir_b1
+v_NO_b1 -> v_nir_b1
+v_NirQ_b1 -> v_nir_b1
+v_nir_b1 -> v_nir_b1
+v_nir_b2 -> v_nir_b1
+v_Dnr_b1 -> v_nir_b2
+v_Dnr_b2 -> v_nir_b2
+v_NO_b1 -> v_nir_b2
+v_NO_b2 -> v_nir_b2
+v_NirQ_b1 -> v_nir_b2
+v_NirQ_b2 -> v_nir_b2
+v_nir_b1 -> v_nir_b2
+v_Dnr_b1 -> v_nor_b1
+v_NO_b1 -> v_nor_b1
+v_NirQ_b1 -> v_nor_b1
+v_nor_b1 -> v_nor_b1
+v_nor_b2 -> v_nor_b1
+v_Dnr_b1 -> v_nor_b2
+v_Dnr_b2 -> v_nor_b2
+v_NO_b1 -> v_nor_b2
+v_NO_b2 -> v_nor_b2
+v_NirQ_b1 -> v_nor_b2
+v_NirQ_b2 -> v_nor_b2
+v_nor_b1 -> v_nor_b2
+v_Dnr_b1 -> v_nos_b1
+v_NO_b1 -> v_nos_b1
+v_nos_b1 -> v_nos_b1
+v_nos_b2 -> v_nos_b1
+v_Dnr_b1 -> v_nos_b2
+v_Dnr_b2 -> v_nos_b2
+v_NO_b1 -> v_nos_b2
+v_NO_b2 -> v_nos_b2
+v_nos_b1 -> v_nos_b2
+$v_Anr: !v_O2
+$v_Dnr_b1: (!v_Anr & v_Dnr_b1 & v_Dnr_b2) | v_Anr
+$v_Dnr_b2: !v_PmrA & v_Anr & v_NarXL & v_Dnr_b1
+$v_N2O_b1: (!v_nor_b1 & v_N2O_b1 & v_N2O_b2) | (v_nor_b1 & !v_NO_b1 & v_N2O_b1 & v_N2O_b2) | (v_nor_b1 & v_NO_b1)
+$v_N2O_b2: v_nor_b1 & v_nor_b2 & v_NO_b1 & v_NO_b2 & v_N2O_b1
+$v_N2_b1: (!v_nos_b1 & v_N2_b1 & v_N2_b2) | (v_nos_b1 & !v_N2O_b1 & v_N2_b1 & v_N2_b2) | (v_nos_b1 & v_N2O_b1)
+$v_N2_b2: v_nos_b1 & v_nos_b2 & v_N2O_b1 & v_N2O_b2 & v_N2_b1
+$v_NO2_b1: (!v_nar_b1 & v_NO2_b1 & v_NO2_b2) | (v_nar_b1 & !v_NO2_b1 & v_NO3) | (v_nar_b1 & v_NO2_b1 & !v_NO2_b2 & v_NO3) | (v_nar_b1 & v_NO2_b1 & v_NO2_b2)
+$v_NO2_b2: v_nar_b1 & v_nar_b2 & v_NO2_b1 & v_NO3
+$v_NO_b1: (!v_nir_b1 & v_NO_b1 & v_NO_b2) | (v_nir_b1 & !v_NO2_b1 & v_NO_b1 & v_NO_b2) | (v_nir_b1 & v_NO2_b1)
+$v_NO_b2: v_nir_b1 & v_nir_b2 & v_NO2_b1 & v_NO2_b2 & v_NO_b1
+$v_NarXL: v_Anr & v_NO3
+$v_NirQ_b1: (!v_NarXL & !v_Dnr_b1 & v_NirQ_b1 & v_NirQ_b2) | (!v_NarXL & v_Dnr_b1) | v_NarXL
+$v_NirQ_b2: (!v_NarXL & v_Dnr_b1 & v_Dnr_b2 & v_NirQ_b1) | (v_NarXL & v_Dnr_b1 & v_NirQ_b1)
+$v_PhoPQ: v_PhoRB
+$v_PhoRB: !v_PO4
+$v_PmrA: !v_PhoPQ
+$v_nar_b1: (!v_NarXL & !v_Dnr_b1 & v_nar_b1 & v_nar_b2) | (!v_NarXL & v_Dnr_b1 & !v_Dnr_b2 & v_nar_b1 & v_nar_b2) | (!v_NarXL & v_Dnr_b1 & v_Dnr_b2 & !v_nar_b1 & v_NO_b1 & v_NO_b2) | (!v_NarXL & v_Dnr_b1 & v_Dnr_b2 & v_nar_b1 & !v_nar_b2 & v_NO_b1 & v_NO_b2) | (!v_NarXL & v_Dnr_b1 & v_Dnr_b2 & v_nar_b1 & v_nar_b2) | v_NarXL
+$v_nar_b2: v_NarXL & v_Dnr_b1 & v_nar_b1 & v_NO_b1
+$v_nir_b1: (!v_Dnr_b1 & !v_NirQ_b1 & v_nir_b1 & v_nir_b2) | (!v_Dnr_b1 & v_NirQ_b1) | (v_Dnr_b1 & !v_NirQ_b1 & !v_nir_b1 & v_NO_b1) | (v_Dnr_b1 & !v_NirQ_b1 & v_nir_b1 & !v_nir_b2 & v_NO_b1) | (v_Dnr_b1 & !v_NirQ_b1 & v_nir_b1 & v_nir_b2) | (v_Dnr_b1 & v_NirQ_b1)
+$v_nir_b2: (!v_Dnr_b1 & v_NirQ_b1 & v_NirQ_b2 & v_nir_b1) | (v_Dnr_b1 & !v_Dnr_b2 & v_NirQ_b1 & v_NirQ_b2 & v_nir_b1) | (v_Dnr_b1 & v_Dnr_b2 & !v_NirQ_b1 & v_nir_b1 & v_NO_b1 & v_NO_b2) | (v_Dnr_b1 & v_Dnr_b2 & v_NirQ_b1 & !v_NirQ_b2 & v_nir_b1 & v_NO_b1 & v_NO_b2) | (v_Dnr_b1 & v_Dnr_b2 & v_NirQ_b1 & v_NirQ_b2 & v_nir_b1)
+$v_nor_b1: (!v_Dnr_b1 & !v_NirQ_b1 & v_nor_b1 & v_nor_b2) | (!v_Dnr_b1 & v_NirQ_b1) | (v_Dnr_b1 & !v_NirQ_b1 & !v_nor_b1 & v_NO_b1) | (v_Dnr_b1 & !v_NirQ_b1 & v_nor_b1 & !v_nor_b2 & v_NO_b1) | (v_Dnr_b1 & !v_NirQ_b1 & v_nor_b1 & v_nor_b2) | (v_Dnr_b1 & v_NirQ_b1)
+$v_nor_b2: (!v_Dnr_b1 & v_NirQ_b1 & v_NirQ_b2 & v_nor_b1) | (v_Dnr_b1 & !v_Dnr_b2 & v_NirQ_b1 & v_NirQ_b2 & v_nor_b1) | (v_Dnr_b1 & v_Dnr_b2 & !v_NirQ_b1 & v_nor_b1 & v_NO_b1 & v_NO_b2) | (v_Dnr_b1 & v_Dnr_b2 & v_NirQ_b1 & !v_NirQ_b2 & v_nor_b1 & v_NO_b1 & v_NO_b2) | (v_Dnr_b1 & v_Dnr_b2 & v_NirQ_b1 & v_NirQ_b2 & v_nor_b1)
+$v_nos_b1: (!v_Dnr_b1 & v_nos_b1 & v_nos_b2) | (v_Dnr_b1 & !v_nos_b1 & v_NO_b1) | (v_Dnr_b1 & v_nos_b1 & !v_nos_b2 & v_NO_b1) | (v_Dnr_b1 & v_nos_b1 & v_nos_b2)
+$v_nos_b2: v_Dnr_b1 & v_Dnr_b2 & v_nos_b1 & v_NO_b1 & v_NO_b2

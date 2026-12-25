@@ -1,0 +1,3055 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" qual:required="true">
+  <model id="arat_denitrification_2015">
+    <notes><body xmlns="http://www.w3.org/1999/xhtml"><p>Arat, Bullerjahn and Laubenbacher (2015), Table 3 and S1-S5. Values are 0 (low), 1 (medium), and 2 (high) for ternary components. O2, PO4 and NO3 are free external inputs. Current-state inputs in ternary transition tables are intentional and are not claims of biological autoregulation.</p></body></notes>
+    <listOfCompartments>
+      <compartment id="cell" constant="true" size="1"/>
+    </listOfCompartments>
+    <qual:listOfQualitativeSpecies>
+      <qual:qualitativeSpecies qual:id="PhoRB" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="PhoPQ" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="PmrA" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="Anr" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="NarXL" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="Dnr" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="NirQ" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="nar" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="nir" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="nor" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="nos" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="NO2" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="NO" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="N2O" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="N2" qual:compartment="cell" qual:maxLevel="2" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="O2" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="PO4" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+      <qual:qualitativeSpecies qual:id="NO3" qual:compartment="cell" qual:maxLevel="1" qual:constant="false"/>
+    </qual:listOfQualitativeSpecies>
+    <qual:listOfTransitions>
+    <qual:transition qual:id="tr_PhoRB">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="PO4" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_PhoRB_in_0"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="PhoRB" qual:transitionEffect="assignmentLevel" qual:id="tr_PhoRB_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply><eq/><ci>PO4</ci><cn type="integer">0</cn></apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_PhoPQ">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="PhoRB" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_PhoPQ_in_0"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="PhoPQ" qual:transitionEffect="assignmentLevel" qual:id="tr_PhoPQ_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply><eq/><ci>PhoRB</ci><cn type="integer">1</cn></apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_PmrA">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="PhoPQ" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_PmrA_in_0"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="PmrA" qual:transitionEffect="assignmentLevel" qual:id="tr_PmrA_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply><eq/><ci>PhoPQ</ci><cn type="integer">0</cn></apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_Anr">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="O2" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_Anr_in_0"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="Anr" qual:transitionEffect="assignmentLevel" qual:id="tr_Anr_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply><eq/><ci>O2</ci><cn type="integer">0</cn></apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_NarXL">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="Anr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NarXL_in_0"/>
+        <qual:input qual:qualitativeSpecies="NO3" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NarXL_in_1"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="NarXL" qual:transitionEffect="assignmentLevel" qual:id="tr_NarXL_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_Dnr">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="PmrA" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_Dnr_in_0"/>
+        <qual:input qual:qualitativeSpecies="Anr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_Dnr_in_1"/>
+        <qual:input qual:qualitativeSpecies="NarXL" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_Dnr_in_2"/>
+        <qual:input qual:qualitativeSpecies="Dnr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_Dnr_in_3"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="Dnr" qual:transitionEffect="assignmentLevel" qual:id="tr_Dnr_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>PmrA</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Anr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_NirQ">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="NarXL" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NirQ_in_0"/>
+        <qual:input qual:qualitativeSpecies="Dnr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NirQ_in_1"/>
+        <qual:input qual:qualitativeSpecies="NirQ" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NirQ_in_2"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="NirQ" qual:transitionEffect="assignmentLevel" qual:id="tr_NirQ_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_nar">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="NarXL" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nar_in_0"/>
+        <qual:input qual:qualitativeSpecies="Dnr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nar_in_1"/>
+        <qual:input qual:qualitativeSpecies="NO" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nar_in_2"/>
+        <qual:input qual:qualitativeSpecies="nar" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nar_in_3"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="nar" qual:transitionEffect="assignmentLevel" qual:id="tr_nar_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NarXL</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_nir">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="Dnr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nir_in_0"/>
+        <qual:input qual:qualitativeSpecies="NO" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nir_in_1"/>
+        <qual:input qual:qualitativeSpecies="NirQ" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nir_in_2"/>
+        <qual:input qual:qualitativeSpecies="nir" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nir_in_3"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="nir" qual:transitionEffect="assignmentLevel" qual:id="tr_nir_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_nor">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="Dnr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nor_in_0"/>
+        <qual:input qual:qualitativeSpecies="NO" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nor_in_1"/>
+        <qual:input qual:qualitativeSpecies="NirQ" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nor_in_2"/>
+        <qual:input qual:qualitativeSpecies="nor" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nor_in_3"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="nor" qual:transitionEffect="assignmentLevel" qual:id="tr_nor_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NirQ</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_nos">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="Dnr" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nos_in_0"/>
+        <qual:input qual:qualitativeSpecies="NO" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nos_in_1"/>
+        <qual:input qual:qualitativeSpecies="nos" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_nos_in_2"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="nos" qual:transitionEffect="assignmentLevel" qual:id="tr_nos_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>Dnr</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_NO2">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="NO3" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NO2_in_0"/>
+        <qual:input qual:qualitativeSpecies="nar" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NO2_in_1"/>
+        <qual:input qual:qualitativeSpecies="NO2" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NO2_in_2"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="NO2" qual:transitionEffect="assignmentLevel" qual:id="tr_NO2_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>NO3</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>nar</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_NO">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="nir" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NO_in_0"/>
+        <qual:input qual:qualitativeSpecies="NO2" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NO_in_1"/>
+        <qual:input qual:qualitativeSpecies="NO" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_NO_in_2"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="NO" qual:transitionEffect="assignmentLevel" qual:id="tr_NO_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nir</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO2</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_N2O">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="nor" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_N2O_in_0"/>
+        <qual:input qual:qualitativeSpecies="NO" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_N2O_in_1"/>
+        <qual:input qual:qualitativeSpecies="N2O" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_N2O_in_2"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="N2O" qual:transitionEffect="assignmentLevel" qual:id="tr_N2O_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nor</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>NO</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    <qual:transition qual:id="tr_N2">
+      <qual:listOfInputs>
+        <qual:input qual:qualitativeSpecies="nos" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_N2_in_0"/>
+        <qual:input qual:qualitativeSpecies="N2O" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_N2_in_1"/>
+        <qual:input qual:qualitativeSpecies="N2" qual:transitionEffect="none" qual:sign="dual" qual:id="tr_N2_in_2"/>
+      </qual:listOfInputs>
+      <qual:listOfOutputs>
+        <qual:output qual:qualitativeSpecies="N2" qual:transitionEffect="assignmentLevel" qual:id="tr_N2_out"/>
+      </qual:listOfOutputs>
+      <qual:listOfFunctionTerms>
+        <qual:defaultTerm qual:resultLevel="0"/>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">0</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">1</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="1">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">0</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">1</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+        <qual:functionTerm qual:resultLevel="2">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+    <apply><and/>
+      <apply><eq/><ci>nos</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2O</ci><cn type="integer">2</cn></apply>
+      <apply><eq/><ci>N2</ci><cn type="integer">2</cn></apply>
+    </apply>
+          </math>
+        </qual:functionTerm>
+      </qual:listOfFunctionTerms>
+    </qual:transition>
+    </qual:listOfTransitions>
+  </model>
+</sbml>
