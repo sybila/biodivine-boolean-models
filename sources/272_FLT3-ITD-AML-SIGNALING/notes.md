@@ -8,7 +8,7 @@ among all presented models.
 Also, the .sbml model contained some syntax errors in update functions of model inputs `PTPN1`, `KIT`, `TNF`, `IGF1R`, `PDPK1`. These have been updated such that
 the input variable simply has no transition object.
 
-Furthermore, dual regulations have been declared as two regulations (`MAP2K1 -> FLT3`, `PIK3CA -> MAP2K1`, `TSC2 -> PTEN`). These have been changed to dual, as per SBML spec.
+Furthermore, dual regulations have been declared as two regulations (`MAP2K1 -> FLT3`, `PIK3CA -> MAP2K1`, `TSC2 -> PTEN`). These were initially changed to `dual`, as per SBML spec, but were changed back to `unknown` during the AEON v2 migration because the update functions do not satisfy the dual constraint (see below).
 
 Update functions of `RPS6`, `RPS6KA1`, `PTPN11`, `KRAS` and `RPS6KB1` contained doubly-nested `<apply>` which has been removed.
 
@@ -34,3 +34,11 @@ Finally, the following regulations were marked as non-essential:
  - RPS6 has no effect in PTEN.
  - GSK3B has no effect in TSC2.
  - GSK3B has no effect in CREB1.
+
+### AEON v2 migration
+
+The following regulations were changed from `dual` to `unknown` because their update functions do not satisfy the dual (non-monotonic) constraint:
+
+ - `MAP2K1 -> FLT3`
+ - `PIK3CA -> MAP2K1`
+ - `TSC2 -> PTEN`

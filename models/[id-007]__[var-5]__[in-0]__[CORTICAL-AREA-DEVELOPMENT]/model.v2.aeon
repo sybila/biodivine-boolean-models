@@ -1,0 +1,20 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_Sp8 -| v_Emx2
+v_Coup_fti -> v_Emx2
+v_Pax6 -| v_Emx2
+v_Fgf8 -| v_Emx2
+v_Emx2 -| v_Sp8
+v_Fgf8 -> v_Sp8
+v_Sp8 -| v_Coup_fti
+v_Fgf8 -| v_Coup_fti
+v_Sp8 -> v_Pax6
+v_Coup_fti -| v_Pax6
+v_Emx2 -| v_Pax6
+v_Sp8 -> v_Fgf8
+v_Emx2 -| v_Fgf8
+v_Fgf8 -> v_Fgf8
+$v_Coup_fti: !(v_Fgf8 | v_Sp8) | !(v_Sp8 | v_Fgf8)
+$v_Emx2: v_Coup_fti & !(v_Fgf8 | v_Sp8 | v_Pax6)
+$v_Fgf8: v_Fgf8 & v_Sp8 & !v_Emx2
+$v_Pax6: v_Sp8 & !(v_Emx2 | v_Coup_fti)
+$v_Sp8: v_Fgf8 & !v_Emx2

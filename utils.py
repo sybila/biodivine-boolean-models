@@ -1,6 +1,7 @@
 from pathlib import Path
 from biodivine_aeon import *
 import copy
+import re
 
 # Note that the methods assume that the model is in the "canonical" format,
 # i.e. with all inputs as free.
@@ -30,6 +31,40 @@ def inputs_identity(model: BooleanNetwork):
 
 	return new_model
 
+AEON_V2_COMMENT = "# New experimental AEON format (v2), with support for dual regulation signs.\n"
+
+
+def to_aeon_v2(model: BooleanNetwork):
+	"""Export the experimental AEON format, including dual regulation signs."""
+	return AEON_V2_COMMENT + model.to_aeon()
+
+
+def to_aeon_legacy(model: BooleanNetwork):
+	"""Export the established AEON format without changing regulation order."""
+	lines = model.to_aeon().splitlines(keepends=True)
+	for index, line in enumerate(lines):
+		if line.startswith('$'):
+			break
+		# Dual essential and non-essential regulations become unrestricted
+		# essential and non-essential regulations, respectively.
+		lines[index] = re.sub(
+			r' -\*(\?)? ',
+			lambda match: ' -?' + (match.group(1) or '') + ' ',
+			line,
+		)
+	return ''.join(lines)
+
+
+def relax_dual_regulations(model: BooleanNetwork):
+	"""Return a copy in which dual regulations have unrestricted monotonicity."""
+	model = copy.copy(model)
+	for regulation in model.regulations():
+		if regulation['sign'] == '*':
+			regulation['sign'] = None
+			model.ensure_regulation(regulation)
+	return model
+
+
 def output_model(dir: str, model: BooleanNetwork, id: int, format: str, suffix: str = "", infer_graph: bool = False):
 	if infer_graph:
 		model = model.infer_valid_graph()
@@ -37,8 +72,19 @@ def output_model(dir: str, model: BooleanNetwork, id: int, format: str, suffix: 
 	# Before printing, normalize variable names.
 	normalize_names(model)
 
-	if format == "aeon":
-		Path(f"{dir}/{id:03d}{suffix}.aeon").write_text(model.to_aeon())
+	if format == "aeon-v2":
+		Path(f"{dir}/{id:03d}{suffix}.v2.aeon").write_text(to_aeon_v2(model))
+	elif format == "aeon":
+		if infer_graph:
+			# Inferred variants use the new format directly, as in the model directory.
+			Path(f"{dir}/{id:03d}{suffix}.aeon").write_text(to_aeon_v2(model))
+		else:
+			# Textual relaxation preserves the order of regulations in the legacy output.
+			Path(f"{dir}/{id:03d}{suffix}.aeon").write_text(to_aeon_legacy(model))
+	else:
+		# Keep the established non-AEON formats unchanged as well.
+		model = relax_dual_regulations(model)
+
 	if format == "bnet":
 		Path(f"{dir}/{id:03d}{suffix}.bnet").write_text(model.to_bnet())
 	if format == "sbml":

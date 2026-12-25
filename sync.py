@@ -12,7 +12,7 @@ from os import listdir, mkdir
 from os.path import isfile, isdir, join
 from biodivine_aeon import *
 
-from utils import input_list, inputs_identity, normalize_names, output_list, variable_list
+from utils import input_list, inputs_identity, normalize_names, output_list, relax_dual_regulations, to_aeon_legacy, to_aeon_v2, variable_list
 
 if not isdir("sources"):
 	print("ERROR: Missing input `sources` directory.")
@@ -203,15 +203,24 @@ for model_dir in source_directories:
 
 	# Write model outputs
 
-	# (for BMA and booleannet, we have to use identity inputs)
-	model_identity = inputs_identity(model)
+	# Keep the original outputs compatible with AEON versions without dual signs.
+	# The v2 files retain the dual regulations and are experimental.
+	model_legacy = relax_dual_regulations(model)
+	model_inferred = model.infer_valid_graph()
 
-	Path(f'models/{output_directory}/model.aeon').write_text(model.to_aeon())
-	Path(f'models/{output_directory}/model.inferred-graph.aeon').write_text(model.infer_valid_graph().to_aeon())
-	Path(f'models/{output_directory}/model.sbml').write_text(model.to_sbml())
-	Path(f'models/{output_directory}/model.bnet').write_text(model.to_bnet())
+	# (for BMA and booleannet, we have to use identity inputs)
+	# Keep the original model for BMA to preserve its established regulation ordering.
+	model_identity = inputs_identity(model)
+	model_identity_legacy = inputs_identity(model_legacy)
+
+	Path(f'models/{output_directory}/model.aeon').write_text(to_aeon_legacy(model))
+	Path(f'models/{output_directory}/model.v2.aeon').write_text(to_aeon_v2(model))
+	# The inferred variant is less commonly consumed, so it uses the new format directly.
+	Path(f'models/{output_directory}/model.inferred-graph.aeon').write_text(to_aeon_v2(model_inferred))
+	Path(f'models/{output_directory}/model.sbml').write_text(model_legacy.to_sbml())
+	Path(f'models/{output_directory}/model.bnet').write_text(model_legacy.to_bnet())
 	Path(f'models/{output_directory}/model.bma.json').write_text(model_identity.to_bma_json(pretty=True))
-	Path(f'models/{output_directory}/model.booleannet.txt').write_text(model_identity.to_booleannet())
+	Path(f'models/{output_directory}/model.booleannet.txt').write_text(model_identity_legacy.to_booleannet())
 
 	with open(f'models/{output_directory}/metadata.json', "w") as file:
 		json.dump(metadata, file, indent=4)

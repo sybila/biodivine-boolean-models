@@ -1,3 +1,4 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
 v_PI3K -> v_AKT
 v_PTEN -| v_AKT
 v_AKT -| v_Apoptosis
@@ -75,7 +76,7 @@ v_FRS2 -> v_p53
 v_MSK -| v_p53
 v_TGFBR_stimulus -> v_p53
 v_p14 -> v_p53
-v_p53 -? v_p53
+v_p53 -* v_p53
 $v_AKT: v_PI3K & !v_PTEN
 $v_Apoptosis: (!v_TGFBR_stimulus & !v_DNA_damage & !v_ERK & v_p53 & !v_EGFR & !v_FGFR3 & !v_FRS2 & !v_AKT & !v_MSK) | (!v_TGFBR_stimulus & !v_DNA_damage & !v_ERK & v_p53 & !v_EGFR & !v_FGFR3 & v_FRS2 & !v_AKT) | (!v_TGFBR_stimulus & !v_DNA_damage & !v_ERK & v_p53 & !v_EGFR & v_FGFR3 & !v_AKT) | (!v_TGFBR_stimulus & !v_DNA_damage & !v_ERK & v_p53 & v_EGFR & !v_AKT) | (!v_TGFBR_stimulus & v_DNA_damage & !v_ERK & v_p53 & !v_AKT) | (v_TGFBR_stimulus & !v_ERK & v_p53 & !v_AKT)
 $v_EGFR: (!v_EGFR_stimulus & !v_TGFBR_stimulus & v_ERK & !v_EGFR & !v_FGFR3 & !v_FRS2) | (v_EGFR_stimulus & !v_TGFBR_stimulus & !v_EGFR & !v_FGFR3 & !v_FRS2)

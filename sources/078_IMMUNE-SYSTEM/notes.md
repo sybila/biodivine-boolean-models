@@ -15,3 +15,11 @@ The regulatory graph was modified to ensure consistency with the update function
  - Regulation `Cell_Th1_Mtb (S_105) -> Rep_Mtb (S_154)` sign set to `unknown`.
  - Regulation `Cell_CD8_Naive (S_155) -> Cell_CD8_Naive (S_155)` marked as non-essential.
  - Regulation `Cell_CD4_Naive (S_49) -> Cell_CD8_Mtb (S_160)` marked as non-essential.
+
+### AEON v2 migration
+
+The following regulations were changed from `dual` to `unknown` because their update functions do not satisfy the dual (non-monotonic) constraint:
+
+ - `Cell_CD8_Naive -> Cell_CD8_Naive`
+ - `Cell_Macrophage_PF -> Merozoites_PF`
+ - `Merozoites_PF -> Cell_Erythrocyte_PF`
