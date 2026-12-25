@@ -1,0 +1,15 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_SMAD3_SMAD4_JUN_FOS -? v_JUN
+v_E2F1 -? v_MYB
+v_JUN -? v_MYC
+v_MYB -? v_MYC
+v_MYC -? v_MYC_Max
+v_EGR1 -? v_PSAT1
+v_MYC_Max -? v_PSAT1
+v_SMAD3 -? v_SMAD3_SMAD4_JUN_FOS
+$v_JUN: v_SMAD3_SMAD4_JUN_FOS
+$v_MYB: v_E2F1
+$v_MYC: !v_MYB | v_JUN
+$v_MYC_Max: v_MYC
+$v_PSAT1: v_EGR1 | v_MYC_Max
+$v_SMAD3_SMAD4_JUN_FOS: v_SMAD3
