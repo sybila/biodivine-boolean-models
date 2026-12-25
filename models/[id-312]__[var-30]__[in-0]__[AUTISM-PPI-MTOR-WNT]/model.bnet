@@ -1,0 +1,31 @@
+targets,factors
+v_ACTB, (v_B_ARRESTIN & !v_ACTB)
+v_AKT, v_PDK
+v_BCATENIN, ((v_GSK3B & v_USP9X) | (v_WNT & !v_GSK3B))
+v_B_ARRESTIN, !v_B_ARRESTIN
+v_CADHERIN, (v_F_ACTIN & v_BCATENIN)
+v_DSH, (v_WNT & v_B_ARRESTIN)
+v_EIF4E, (v_MTORC1 | v_RPS6KA6)
+v_ERK1_2, (v_MEK | (v_B_ARRESTIN & v_FLNA))
+v_FGF5, (v_IDS & !v_FGF5)
+v_FGFR1, v_FGF5
+v_FLNA, (v_ACTB & !v_FLNA)
+v_F_ACTIN, (v_ACTB & v_FLNA)
+v_GSK3B, !(v_WNT | (v_RPS6KA6 | v_AKT))
+v_IDS, v_SUMF1
+v_INTS6L, !v_INTS6L
+v_MEK, (v_RAF | (v_B_ARRESTIN & v_FLNA))
+v_MTORC1, (v_RAPTOR & !v_TSC12)
+v_PDK, v_PI3K
+v_PI3K, (v_B_ARRESTIN | v_FGFR1)
+v_RAF, (v_RAS | v_B_ARRESTIN)
+v_RAPTOR, (v_USP9X | v_RPS6KA6)
+v_RAS, v_FGFR1
+v_RPS6, (v_MTORC1 | v_RPS6KA6)
+v_RPS6KA6, v_ERK1_2
+v_SMAD, v_FLNA
+v_SUMF1, !v_SUMF1
+v_TSC12, (v_GSK3B & !(v_RPS6KA6 | v_AKT))
+v_USP9X, (!v_WNT | !v_USP9X)
+v_WIF1, (v_INTS6L & !v_WIF1)
+v_WNT, !v_WIF1

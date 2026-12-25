@@ -1,0 +1,32 @@
+# Transcription of Table A1 in Nezamuldeen and Jafri (2024), Biology 13, 606.
+# Whitespace is normalized; the published operators and apparent name inconsistencies are retained.
+INTS6L = !(INTS6L & ANY_INTS6L[neg_modulator])
+WIF1 = INTS6L & !(MOD_WIF1)
+WNT = !WIF1
+BArrestin = !(BArrestin & ANY_BArrestin[neg_modulator])
+Dsh = WNT & BArrestin
+SUMF1 = !(SUMF1 & ANY_SUMF1[neg_modulator])
+IDS = SUMF1
+ACTB = BArrestin & !(MOD_ACTB)
+FLNA = ACTB & !(MOD_FLAN)
+F_actin = ACTB & FLNA
+FGF5 = IDS & !(MOD_FGF5)
+FGFR1 = FGF5
+PI3K = BArrestin | FGFR1
+PDK = PI3K
+Akt = PDK
+RAS = FGFR1
+RAF = RAS | BArrestin
+MEK = RAF | (BArrestin & FLNA)
+ERK1/2 = MEK | (BArrestin & FLNA)
+RPS6KA6 = ERK12
+GSK3B = !(WNT | RPS6KA6 | Akt)
+USP9X = !WNT | !(MOD_USP9X)
+BCATENIN = (GSK3B & USP9X) | (WNT & !GSK3B)
+Cadherin = F_actin & BCATENIN
+RAPTOR = USP9X | RPS6KA6
+TSC12 = GSK3B & !(RPS6KA6 | Akt)
+MTORC1 = RAPTOR & !TSC12
+RPS6 = MTORC1 | RPS6KA6
+eIF4E = MTORC1 | RPS6KA6
+SMAD = FLNA
