@@ -1,0 +1,32 @@
+v_BDNF -? v_ASCL1
+v_EDN3 -? v_ASCL1
+v_GDNF -? v_ASCL1
+v_PHOX2B -? v_ASCL1
+v_RET -? v_ASCL1
+v_ASCL1 -? v_BDNF
+v_EDN3 -? v_BDNF
+v_GDNF -? v_BDNF
+v_PHOX2B -? v_BDNF
+v_ASCL1 -? v_EDN3
+v_BDNF -? v_EDN3
+v_GDNF -? v_EDN3
+v_PHOX2B -? v_EDN3
+v_RET -? v_EDN3
+v_ASCL1 -? v_GDNF
+v_BDNF -? v_GDNF
+v_EDN3 -? v_GDNF
+v_PHOX2B -? v_GDNF
+v_ASCL1 -? v_PHOX2B
+v_BDNF -? v_PHOX2B
+v_EDN3 -? v_PHOX2B
+v_GDNF -? v_PHOX2B
+v_RET -? v_PHOX2B
+v_ASCL1 -? v_RET
+v_EDN3 -? v_RET
+v_PHOX2B -? v_RET
+$v_ASCL1: v_BDNF & v_EDN3 & v_GDNF & v_PHOX2B & v_RET
+$v_BDNF: (v_ASCL1 & v_PHOX2B) | (v_EDN3 & v_GDNF)
+$v_EDN3: (v_ASCL1 & v_BDNF & v_RET) | (v_GDNF & v_PHOX2B)
+$v_GDNF: v_PHOX2B | (v_ASCL1 & v_BDNF & v_EDN3)
+$v_PHOX2B: v_RET | (v_ASCL1 & v_BDNF & v_EDN3 & v_GDNF)
+$v_RET: (v_ASCL1 & v_EDN3) | (v_ASCL1 & v_PHOX2B)
