@@ -6,7 +6,7 @@ HDAC1, (!miR_34c & !Sirt_1) | !DNA_Damage
 Myc, (p38MAPK | !miR_34c) & !RB1 & !p21
 p53, (ATM | GAS5) & !Mdm2 & p38MAPK
 Mdm2, (!Wip1 | p53) & !ATM & !RB1 & !miR_34c
-p53_A, !Sirt_1 & !p53_K & (p53 | !p53_INP1)
+p53_A, !Sirt_1 & !p53_K & (p53 & p53_INP1)
 p53_K, !p53_A & (!Sirt_1 | !Wip1) & p53
 Sirt_1, E2F1 & !(miR_34c & HDAC1)
 p53_INP1, p53_A | p53_K
@@ -19,7 +19,7 @@ RB1, !Sirt_1 & !Cdc25A & !CDK46_CycD & !CDK2_CycE
 BCL2, Cdc25A & !miR_34c
 BAX, !BCL2 & p53_K
 E2F1, !GAS5 | (!RB1 & Cdc25A)
-Caspase, !(BCL2 & p21) & BAX
+Caspase, !(BCL2 | p21) | BAX
 Proliferation, CDK2_CycE
 Cycle_Arrest, p21 & !CDK2_CycE
 Apoptosis, Caspase
