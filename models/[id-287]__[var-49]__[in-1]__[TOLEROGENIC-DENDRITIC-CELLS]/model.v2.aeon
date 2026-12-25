@@ -1,0 +1,149 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_GAL4 -? v_ALDH2
+v_TFCP2L1 -? v_ALDH2
+v_CEBPB -? v_ARG1
+v_TCF7L2 -? v_ARG1
+v_CEBPB -? v_BTLA
+v_TCF7L2 -? v_BTLA
+v_STAT3 -? v_Bcl3
+v_GAL4 -? v_C1QA
+v_TCF7L2 -? v_C1QA
+v_TFCP2L1 -? v_C1QA
+v_IRF8 -? v_CCL18
+v_CEBPB -? v_CCL22
+v_TCF7L2 -? v_CCL22
+v_TFCP2L1 -? v_CCL22
+v_CEBPB -? v_CCR5
+v_TFCP2L1 -? v_CCR5
+v_CEBPB -? v_CCR7
+v_TFCP2L1 -? v_CCR7
+v_GAL4 -? v_CD1A
+v_TFCP2L1 -? v_CD1A
+v_CEBPB -? v_CD1B
+v_GAL4 -? v_CD1B
+v_IRF8 -? v_CD1B
+v_TCF7L2 -? v_CD1C
+v_TFCP2L1 -? v_CD1C
+v_CEBPB -? v_CD1E
+v_TFCP2L1 -? v_CD1E
+v_GAL4 -? v_CD40
+v_TCF7L2 -? v_CD40
+v_CEBPB -? v_CD80
+v_TCF7L2 -? v_CD80
+v_CEBPB -? v_CD86
+v_TCF7L2 -? v_CD86
+v_NFkB -? v_CEBPB
+v_GAL4 -? v_CTLA4
+v_IRF8 -? v_CTLA4
+v_TFCP2L1 -? v_CTLA4
+v_IRF8 -? v_CXCL1
+v_TCF7L2 -? v_CXCL1
+v_TFCP2L1 -? v_CXCL1
+v_GAL4 -? v_CXCR4
+v_IL10 -? v_ERK
+v_SOCS3 -? v_ERK
+v_CEBPB -? v_FASLG
+v_CEBPB -? v_GAL4
+v_TFCP2L1 -? v_GAL4
+v_CEBPB -? v_HLA_DR
+v_GAL4 -? v_HLA_DR
+v_TCF7L2 -? v_HLA_DR
+v_GAL4 -? v_HMOX1
+v_IRF8 -? v_HMOX1
+v_GAL4 -? v_ICOSLG
+v_TFCP2L1 -? v_ICOSLG
+v_CEBPB -? v_IDO1
+v_TCF7L2 -? v_IDO1
+v_IL10 -? v_IL10R
+v_Bcl3 -? v_IL10_gene
+v_NFkBp50p50 -? v_IL10_gene
+v_STAT6 -? v_IL10_gene
+v_GAL4 -? v_IL12
+v_STAT6 -? v_IL12
+v_TCF7L2 -? v_IL12
+v_TFCP2L1 -? v_IL12
+v_CEBPB -? v_IL1B
+v_GAL4 -? v_IL1B
+v_TCF7L2 -? v_IL1B
+v_TFCP2L1 -? v_IL1B
+v_IL1RN -? v_IL1R
+v_STAT3 -? v_IL1RN
+v_CEBPB -? v_IL6
+v_GAL4 -? v_IL6
+v_TCF7L2 -? v_IL6
+v_TFCP2L1 -? v_IL6
+v_NFkB -? v_INFsig
+v_GAL4 -? v_IRF4
+v_TCF7L2 -? v_IRF4
+v_TFCP2L1 -? v_IRF4
+v_ERK -? v_IRF8
+v_IL10R -? v_JAK1
+v_SOCS3 -? v_JAK1
+v_Bcl3 -? v_NFkB
+v_IL1R -? v_NFkB
+v_IL10 -? v_NFkBp50p50
+v_TCF7L2 -? v_PDCD1
+v_STAT3 -? v_SOCS3
+v_JAK1 -? v_STAT3
+v_Tyk2 -? v_STAT3
+v_STAT3 -? v_STAT6
+v_CEBPB -? v_TCF7L2
+v_IRF8 -? v_TCF7L2
+v_TFCP2L1 -? v_TCF7L2
+v_STAT3 -? v_TFCP2L1
+v_CEBPB -? v_THBS1
+v_GAL4 -? v_THBS1
+v_TFCP2L1 -? v_THBS1
+v_CEBPB -? v_TNF
+v_IRF8 -? v_TNF
+v_TFCP2L1 -? v_TNF
+v_IL10R -? v_Tyk2
+$v_ALDH2: v_TFCP2L1 & v_GAL4
+$v_ARG1: v_TCF7L2 & !v_CEBPB
+$v_BTLA: v_TCF7L2 & !v_CEBPB
+$v_Bcl3: v_STAT3
+$v_C1QA: v_TFCP2L1 & v_GAL4 & v_TCF7L2
+$v_CCL18: !v_IRF8
+$v_CCL22: !v_CEBPB & v_TFCP2L1 & v_TCF7L2
+$v_CCR5: v_TFCP2L1 & !v_CEBPB
+$v_CCR7: v_TFCP2L1 & !v_CEBPB
+$v_CD1A: !v_GAL4 & !v_TFCP2L1
+$v_CD1B: v_CEBPB & v_IRF8 & !v_GAL4
+$v_CD1C: !v_TFCP2L1 & !v_TCF7L2
+$v_CD1E: v_CEBPB & !v_TFCP2L1
+$v_CD40: v_GAL4 & v_TCF7L2
+$v_CD80: v_CEBPB & !v_TCF7L2
+$v_CD86: v_CEBPB & !v_TCF7L2
+$v_CEBPB: v_NFkB
+$v_CTLA4: v_TFCP2L1 & v_GAL4 & !v_IRF8
+$v_CXCL1: v_TFCP2L1 & v_TCF7L2 & !v_IRF8
+$v_CXCR4: v_GAL4
+$v_ERK: !v_IL10 & !v_SOCS3
+$v_FASLG: !v_CEBPB
+$v_GAL4: v_TFCP2L1 & !v_CEBPB
+$v_HLA_DR: v_CEBPB & !v_GAL4 & !v_TCF7L2
+$v_HMOX1: v_GAL4 & !v_IRF8
+$v_ICOSLG: v_TFCP2L1 & v_GAL4
+$v_IDO1: v_TCF7L2 & !v_CEBPB
+$v_IL10R: v_IL10
+$v_IL10_gene: v_NFkBp50p50 & v_Bcl3 & !v_STAT6
+$v_IL12: v_STAT6 & !v_TFCP2L1 & !v_GAL4 & !v_TCF7L2
+$v_IL1B: v_CEBPB & !v_TFCP2L1 & !v_TCF7L2 & !v_GAL4
+$v_IL1R: !v_IL1RN
+$v_IL1RN: v_STAT3
+$v_IL6: v_CEBPB & !v_TFCP2L1 & !v_TCF7L2 & !v_GAL4
+$v_INFsig: v_NFkB
+$v_IRF4: !v_GAL4 & !v_TFCP2L1 & !v_TCF7L2
+$v_IRF8: v_ERK
+$v_JAK1: v_IL10R & !v_SOCS3
+$v_NFkB: v_IL1R & !v_Bcl3
+$v_NFkBp50p50: v_IL10
+$v_PDCD1: v_TCF7L2
+$v_SOCS3: v_STAT3
+$v_STAT3: v_Tyk2 | v_JAK1
+$v_STAT6: !v_STAT3
+$v_TCF7L2: v_TFCP2L1 & !v_CEBPB & !v_IRF8
+$v_TFCP2L1: v_STAT3
+$v_THBS1: v_CEBPB & !v_TFCP2L1 & !v_GAL4
+$v_TNF: v_CEBPB & v_IRF8 & !v_TFCP2L1
+$v_Tyk2: v_IL10R
