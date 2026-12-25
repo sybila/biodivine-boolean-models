@@ -10,7 +10,7 @@
 
 ### Source
 
-The article and its supplementary material are available in PubMed Central (PMC9300639). Data S1 (`mmc2.zip`) contains the authors' Boolean code files `Bool1.txt` and `Bool2.txt`; the unmodified archive and both extracted text files are retained here as `source.raw.mmc2.zip`, `source.raw.Bool1.txt`, and `source.raw.Bool2.txt`.
+The article and its supplementary material are available in PubMed Central (PMC9300639). Data S1 (`mmc2.zip`) contains the authors' Boolean code files `Bool1.txt` and `Bool2.txt`; the unmodified archive and both extracted files are retained here as `source.raw.mmc2.zip`, `source.raw.Bool1.booleannet`, and `source.raw.Bool2.booleannet`. The `.booleannet` suffix is added only to the extracted copies so AEON's `from_file` can auto-detect their format; the archive retains the original filenames.
 
 This entry uses `Bool2.txt`, the associated deterministic network with separate `TGFB` and `StrTGFB` inputs and cross-inhibition among the three cell-fate nodes. The probabilistic update probabilities described in the paper are not representable in BNET and are not encoded in `source.bnet`.
 
