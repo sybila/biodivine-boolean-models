@@ -4,22 +4,24 @@ The model is the 30-node protein–protein interaction network in Table A1 of Ne
 
 The article's data-availability statement links to `https://github.com/lnezamuldeen/PPI_creation_models`, but that repository returned GitHub 404 during curation. No files from that repository were available or used. The rules were therefore reconstructed from the article itself.
 
-### Conversion and modifications
+### History/delay conversion
 
-The published rules use SPIDDOR's history-dependent `MOD_X` and `ANY_X` operators. In SPIDDOR, `MOD_X` tests whether X was active throughout a specified number of previous iterations (3 by default), while `ANY_X` tests whether X was active in any of those iterations. These are temporal operators, not ordinary memoryless Boolean variables. The BNET cannot reproduce their history exactly.
+The published rules use SPIDDOR's history-dependent `MOD_X` and `ANY_X` operators. SPIDDOR's `lastn.f` implements `MOD_X` as the conjunction of the regulator's states over the selected previous iterations, and `lastns.f` implements `ANY_X` as their disjunction. The paper gives a default window of 3 iterations; the same window is used for `neg_modulator` here.
 
-`source.bnet` therefore uses an explicitly documented **current-state approximation**: each `MOD_X` or `ANY_X` is replaced by the current state of X. Consequently, the affected published rules become:
+To retain that history in a standard BNET, `source.bnet` adds three synchronous delay registers for each of the eight affected nodes: `INTS6L`, `WIF1`, `BArrestin`, `SUMF1`, `ACTB`, `FLNA`, `FGF5`, and `USP9X`. For a node X, the registers are named `X_H1`, `X_H2`, and `X_H3`, with update functions `X_H1 = X`, `X_H2 = X_H1`, and `X_H3 = X_H2`. Thus the registers form a three-iteration history shift register.
 
-- `INTS6L`, `BArrestin`, and `SUMF1`: `!(X & ANY_X[neg_modulator])` becomes `!X`.
-- `WIF1`, `ACTB`, `FLNA`, and `FGF5`: the `& !MOD_X` component becomes `& !X`.
-- `USP9X`: `!WNT | !MOD_USP9X` becomes `!WNT | !USP9X`.
+In the biological update rules, `MOD_X` is represented by `X_H1 & X_H2 & X_H3`, and `ANY_X` by `X_H1 | X_H2 | X_H3`. In particular, the published self-history rules become:
 
-This approximation is not claimed to be equivalent to SPIDDOR's delayed or asynchronous dynamics. The raw transcription is retained so the original temporal rules can be studied separately.
+- `INTS6L`, `BArrestin`, and `SUMF1`: `!(X & (X_H1 | X_H2 | X_H3))`.
+- `WIF1`, `ACTB`, `FLNA`, and `FGF5`: the `& !MOD_X` component becomes `& !(X_H1 & X_H2 & X_H3)`.
+- `USP9X`: `!WNT | !(USP9X_H1 & USP9X_H2 & USP9X_H3)`.
+
+This is a synchronous history/delay unfolding, not a memoryless approximation. SPIDDOR's random asynchronous update scheduling is not itself encoded by a BNET; it remains a simulation-mode choice. The delay registers must be initialized to the desired initial history (zero history matches the paper's all-zero initial state).
 
 Two apparent naming inconsistencies in Table A1 were repaired before conversion: `MOD_FLAN` was interpreted as `MOD_FLNA` for the FLNA rule, and `ERK12` in the RPS6KA6 rule was interpreted as the listed `ERK1/2` node. Names in `source.bnet` are uppercase BNET-compatible identifiers: `BArrestin` → `B_ARRESTIN`, `Dsh` → `DSH`, `F_actin` → `F_ACTIN`, `ERK1/2` → `ERK1_2`, `Cadherin` → `CADHERIN`, `Akt` → `AKT`, and `eIF4E` → `EIF4E`. All other logical connectives and the BCATENIN rule are retained.
 
-The BNET encodes update functions only. SPIDDOR's asynchronous update order, stochastic polymorphism (including patient-specific 50% and 0% activity), simulation counts, confidence intervals, attractor probabilities, and knockout/sensitivity analyses are not encoded. No additional biological input nodes were invented.
+The BNET encodes update functions and the required history state only. SPIDDOR's stochastic polymorphism (including patient-specific 50% and 0% activity), simulation counts, confidence intervals, attractor probabilities, and knockout/sensitivity analyses are not encoded. No additional biological input nodes were invented; the 24 added variables are delay/history state.
 
 ### Verification
 
-The source is parsed and statically analyzed with `python3 sync.py 312`; the generated model exports and metadata are checked after export.
+The source is parsed and statically analyzed with `python3 sync.py 312`; the generated model exports and metadata are checked after export. The delay shifts and the AND/OR history windows are checked against explicit previous-iteration histories.
