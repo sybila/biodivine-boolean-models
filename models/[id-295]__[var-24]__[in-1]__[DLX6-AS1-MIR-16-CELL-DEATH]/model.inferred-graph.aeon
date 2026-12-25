@@ -1,0 +1,85 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_BMI1 -> v_AKT
+v_Stress_Signals -| v_AKT
+v_mTORC2 -> v_AKT
+v_ATM -> v_AMPK
+v_Stress_Signals -> v_AMPK
+v_ULK1 -| v_AMPK
+v_Caspase3 -> v_APOPTOSIS
+v_DRAM1 -> v_APOPTOSIS
+v_ULK1 -| v_APOPTOSIS
+v_BMI1 -| v_ATM
+v_E2F1 -> v_ATM
+v_Stress_Signals -> v_ATM
+v_ULK1 -> v_AUTOPHAGY
+v_BCL2 -| v_BAX
+v_DRAM1 -> v_BAX
+v_DRAM1 -| v_BCL2
+v_PUMA -| v_BCL2
+v_miR_16 -| v_BCL2
+v_E2F1 -> v_BMI1
+v_miR_16 -| v_BMI1
+v_Cdc25A -> v_CDK2_CycE
+v_E2F1 -> v_CDK2_CycE
+v_miR_16 -| v_CDK2_CycE
+v_Cdc25A -> v_CDK46_CycD
+v_miR_16 -| v_CDK46_CycD
+v_BAX -> v_Caspase3
+v_BCL2 -| v_Caspase3
+v_ATM -| v_Cdc25A
+v_miR_16 -| v_Cdc25A
+v_E2F1 -> v_DLX6_AS1
+v_p53 -> v_DRAM1
+v_ATM -> v_E2F1
+v_Cdc25A -> v_E2F1
+v_RB -| v_E2F1
+v_AKT -> v_Mdm2
+v_ATM -| v_Mdm2
+v_p53 -> v_Mdm2
+v_CDK46_CycD -> v_PROLIFERATION
+v_p53 -> v_PUMA
+v_CDK2_CycE -| v_RB
+v_CDK46_CycD -| v_RB
+v_AMPK -> v_ULK1
+v_DRAM1 -> v_ULK1
+v_mTORC1 -| v_ULK1
+v_mTORC2 -| v_ULK1
+v_AKT -> v_mTORC1
+v_AMPK -| v_mTORC1
+v_DRAM1 -| v_mTORC1
+v_ULK1 -| v_mTORC1
+v_miR_16 -| v_mTORC1
+v_AKT -> v_mTORC2
+v_AMPK -| v_mTORC2
+v_DRAM1 -| v_mTORC2
+v_mTORC1 -| v_mTORC2
+v_miR_16 -| v_mTORC2
+v_ATM -> v_miR_16
+v_DLX6_AS1 -| v_miR_16
+v_AMPK -> v_p53
+v_ATM -> v_p53
+v_Mdm2 -| v_p53
+$v_AKT: !v_Stress_Signals | v_mTORC2 | v_BMI1
+$v_AMPK: (v_ATM | v_Stress_Signals) & !v_ULK1
+$v_APOPTOSIS: (v_Caspase3 | v_DRAM1) & !v_ULK1
+$v_ATM: v_Stress_Signals & (v_E2F1 | !v_BMI1)
+$v_AUTOPHAGY: v_ULK1
+$v_BAX: !v_BCL2 & v_DRAM1
+$v_BCL2: !v_PUMA & !v_miR_16 & !v_DRAM1
+$v_BMI1: v_E2F1 | !v_miR_16
+$v_CDK2_CycE: v_Cdc25A & v_E2F1 & !v_miR_16
+$v_CDK46_CycD: v_Cdc25A & !v_miR_16
+$v_Caspase3: !v_BCL2 & v_BAX
+$v_Cdc25A: !v_ATM & !v_miR_16
+$v_DLX6_AS1: v_E2F1
+$v_DRAM1: v_p53
+$v_E2F1: !v_RB | (v_Cdc25A & v_ATM)
+$v_Mdm2: (v_p53 & v_AKT) | !v_ATM
+$v_PROLIFERATION: v_CDK46_CycD
+$v_PUMA: v_p53
+$v_RB: !v_CDK46_CycD & !v_CDK2_CycE
+$v_ULK1: (v_DRAM1 | v_AMPK) & !v_mTORC2 & !v_mTORC1
+$v_mTORC1: v_AKT | !((v_ULK1 & v_DRAM1 & v_miR_16) | v_AMPK)
+$v_mTORC2: !v_miR_16 | v_AKT | !(v_DRAM1 | v_mTORC1 | v_AMPK)
+$v_miR_16: v_ATM & !v_DLX6_AS1
+$v_p53: v_ATM & (!v_Mdm2 | v_AMPK)
