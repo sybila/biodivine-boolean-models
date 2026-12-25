@@ -1,6 +1,6 @@
 ### Source
 
-This model is reference 53 in de León and Resendis-Antonio, *Macrophage Boolean networks in the time of SARS-CoV-2* (2022), https://doi.org/10.3389/fimmu.2022.997434. That article is an opinion piece and does not present a model or supplementary files itself. This entry incorporates the distinct macrophage differentiation network from its reference 53, Ordaz-Arias et al. (2022).
+The model is the reduced macrophage regulatory network published by Ordaz-Arias et al. (2022).
 
 The original reduced network is distributed as `model/MP_reduced_network.csv` in the authors' repository. The publication describes the resulting network as having 29 nodes and 52 interactions (excluding self-regulations and the identity functions of environmental inputs). `source.raw.network.csv` retains the original CSV unchanged.
 
