@@ -1,0 +1,83 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_PI3K -? v_AKT
+v_SRC -? v_AKT
+v_EIF2A -? v_ATF4
+v_MTORC1 -? v_ATG14
+v_BCL2 -? v_BAX
+v_BIM -? v_BAX
+v_CASP8 -? v_BAX
+v_AKT -? v_BCL2
+v_BIM -? v_BCL2
+v_ERK -? v_BCL2
+v_ATF4 -? v_BECLIN1
+v_ATG14 -? v_BECLIN1
+v_BCL2 -? v_BECLIN1
+v_AKT -? v_BIM
+v_CHOP -? v_BIM
+v_ERK -? v_BIM
+v_NFKB -? v_BIM
+v_CASP7 -? v_CASP7
+v_CASP8 -? v_CASP7
+v_CASP9 -? v_CASP7
+v_FADD -? v_CASP8
+v_AKT -? v_CASP9
+v_CASP8 -? v_CASP9
+v_CYCS -? v_CASP9
+v_MYC -? v_CCND1
+v_ESR1 -? v_CEBPB
+v_ATF4 -? v_CHOP
+v_BAX -? v_CYCS
+v_PERK -? v_EIF2A
+v_PP1 -? v_EIF2A
+v_SRC -? v_ERK
+v_AKT -? v_ESR1
+v_E2 -? v_ESR1
+v_ERK -? v_ESR1
+v_SRC -? v_ESR1
+v_TNFR1 -? v_FADD
+v_PI3K -? v_MAPK8
+v_AKT -? v_MTORC1
+v_ERK -? v_MYC
+v_ESR1 -? v_MYC
+v_MAPK8 -? v_MYC
+v_MTORC1 -? v_MYC
+v_STAT3 -? v_MYC
+v_CEBPB -? v_NFKB
+v_CHOP -? v_NFKB
+v_STAT3 -? v_NFKB
+v_TNFA -? v_NFKB
+v_GL -? v_PERK
+v_PERK -? v_PERK
+v_ESR1 -? v_PI3K
+v_MAPK8 -? v_STAT3
+v_PERK -? v_STAT3
+v_MAPK8 -? v_TNFA
+v_NFKB -? v_TNFA
+v_TNFA -? v_TNFR1
+$v_AKT: v_PI3K & v_SRC
+$v_ATF4: v_EIF2A
+$v_ATG14: !v_MTORC1
+$v_BAX: v_BIM | (v_CASP8 & !v_BCL2)
+$v_BCL2: !v_BIM | (v_AKT & v_ERK)
+$v_BECLIN1: v_ATG14 | (!v_BCL2 & v_ATF4)
+$v_BIM: v_CHOP | (v_NFKB & !v_AKT & !v_ERK)
+$v_CASP7: v_CASP9 | v_CASP8 | v_CASP7
+$v_CASP8: v_FADD
+$v_CASP9: v_CYCS | (v_CASP8 & !v_AKT)
+$v_CCND1: v_MYC
+$v_CEBPB: v_ESR1
+$v_CHOP: v_ATF4
+$v_CYCS: v_BAX
+$v_EIF2A: !v_PP1 | v_PERK
+$v_ERK: v_SRC
+$v_ESR1: (v_E2 & v_AKT) | (v_E2 & v_SRC) | (v_AKT & v_SRC) | (v_E2 & v_ERK) | (v_AKT & v_ERK) | (v_SRC & v_ERK)
+$v_FADD: v_TNFR1
+$v_MAPK8: v_PI3K
+$v_MTORC1: v_AKT
+$v_MYC: (v_ESR1 & v_STAT3) | (v_STAT3 & v_MTORC1) | (v_STAT3 & v_MAPK8) | (v_STAT3 & v_ERK) | (v_ESR1 & v_MTORC1 & v_MAPK8 & v_ERK)
+$v_NFKB: (!v_CEBPB & v_STAT3) | (v_STAT3 & v_TNFA) | (v_STAT3 & v_CHOP)
+$v_PERK: v_GL | v_PERK
+$v_PI3K: v_ESR1
+$v_STAT3: v_PERK & v_MAPK8
+$v_TNFA: !v_MAPK8 | v_NFKB
+$v_TNFR1: v_TNFA
