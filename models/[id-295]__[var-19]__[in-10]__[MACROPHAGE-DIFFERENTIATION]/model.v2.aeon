@@ -1,0 +1,75 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_IC_e -? v_FCGR
+v_IL1B_e -? v_FCGR
+v_LPS_e -? v_FCGR
+v_IL10_e -? v_IL10R
+v_IL10_out -? v_IL10R
+v_FCGR -? v_IL10_out
+v_PPARG -? v_IL10_out
+v_STAT1 -? v_IL10_out
+v_STAT3_IL10 -? v_IL10_out
+v_STAT6 -? v_IL10_out
+v_NFKB -? v_IL12_out
+v_STAT1 -? v_IL12_out
+v_STAT3_IL10 -? v_IL12_out
+v_STAT5 -? v_IL12_out
+v_IL1B_e -? v_IL1R
+v_IL6_e -? v_IL6R
+v_IL6_out -? v_IL6R
+v_SOCS3 -? v_IL6R
+v_NFKB -? v_IL6_out
+v_STAT3_IL6 -? v_IL6_out
+v_STAT6 -? v_KLF4
+v_FCGR -? v_NFKB
+v_IL1R -? v_NFKB
+v_KLF4 -? v_NFKB
+v_PPARG -? v_NFKB
+v_STAT3_IL10 -? v_NFKB
+v_TLR4 -? v_NFKB
+v_STAT6 -? v_PPARG
+v_STAT1 -? v_SOCS1
+v_STAT5 -? v_SOCS1
+v_STAT6 -? v_SOCS1
+v_EGFR_e -? v_SOCS3
+v_STAT1 -? v_SOCS3
+v_STAT3_IL10 -? v_SOCS3
+v_STAT3_IL6 -? v_SOCS3
+v_STAT6 -? v_SOCS3
+v_IFNG_e -? v_STAT1
+v_SOCS1 -? v_STAT1
+v_SOCS3 -? v_STAT1
+v_STAT1 -? v_STAT1
+v_FCGR -? v_STAT3_IL10
+v_IL10R -? v_STAT3_IL10
+v_IL6R -? v_STAT3_IL6
+v_GMCSF_e -? v_STAT5
+v_SOCS1 -? v_STAT5
+v_STAT3_IL10 -? v_STAT5
+v_STAT5 -? v_STAT5
+v_IL4_e -? v_STAT6
+v_SOCS1 -? v_STAT6
+v_STAT6 -? v_STAT6
+v_FCGR -? v_TLR4
+v_LPS_e -? v_TLR4
+v_NECA_e -? v_VEGF_out
+v_STAT1 -? v_VEGF_out
+v_TLR4 -? v_VEGF_out
+$v_FCGR: (v_IC_e & v_LPS_e) | (v_IC_e & v_IL1B_e)
+$v_IL10R: v_IL10_e | v_IL10_out
+$v_IL10_out: (v_STAT3_IL10 | (v_PPARG & v_STAT6) | v_FCGR) & !v_STAT1
+$v_IL12_out: v_STAT1 & (v_STAT5 | v_NFKB) & !v_STAT3_IL10
+$v_IL1R: v_IL1B_e
+$v_IL6R: (v_IL6_e | v_IL6_out) & !v_SOCS3
+$v_IL6_out: v_NFKB & v_STAT3_IL6
+$v_KLF4: v_STAT6
+$v_NFKB: (v_IL1R | v_TLR4 | v_FCGR) & !(v_PPARG | v_STAT3_IL10 | v_KLF4)
+$v_PPARG: v_STAT6
+$v_SOCS1: v_STAT1 | v_STAT5 | v_STAT6
+$v_SOCS3: (v_STAT1 | v_STAT3_IL6 | v_STAT3_IL10 | v_STAT6) & !v_EGFR_e
+$v_STAT1: v_IFNG_e & !((v_SOCS1 | v_SOCS3) & !v_STAT1)
+$v_STAT3_IL10: v_IL10R & !v_FCGR
+$v_STAT3_IL6: v_IL6R
+$v_STAT5: v_GMCSF_e & !(v_STAT3_IL10 | (v_SOCS1 & !v_STAT5))
+$v_STAT6: v_IL4_e & !(v_SOCS1 & !v_STAT6)
+$v_TLR4: v_LPS_e & !v_FCGR
+$v_VEGF_out: v_TLR4 & v_NECA_e & !v_STAT1
