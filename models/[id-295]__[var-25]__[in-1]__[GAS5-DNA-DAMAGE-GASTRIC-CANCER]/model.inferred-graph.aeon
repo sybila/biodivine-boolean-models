@@ -1,0 +1,99 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_DNA_Damage -> v_ATM
+v_HDAC1 -| v_ATM
+v_Wip1 -| v_ATM
+v_Caspase -> v_Apoptosis
+v_BCL2 -| v_BAX
+v_p53_K -> v_BAX
+v_Cdc25A -> v_BCL2
+v_miR_34c -| v_BCL2
+v_Cdc25A -> v_CDK2_CycE
+v_E2F1 -> v_CDK2_CycE
+v_miR_34c -| v_CDK2_CycE
+v_p21 -| v_CDK2_CycE
+v_Cdc25A -> v_CDK46_CycD
+v_GAS5 -| v_CDK46_CycD
+v_miR_34c -| v_CDK46_CycD
+v_p21 -| v_CDK46_CycD
+v_BAX -> v_Caspase
+v_BCL2 -| v_Caspase
+v_p21 -| v_Caspase
+v_ATM -| v_Cdc25A
+v_Myc -> v_Cdc25A
+v_miR_34c -| v_Cdc25A
+v_p38MAPK -| v_Cdc25A
+v_CDK2_CycE -| v_Cycle_Arrest
+v_p21 -> v_Cycle_Arrest
+v_Cdc25A -> v_E2F1
+v_GAS5 -| v_E2F1
+v_RB1 -| v_E2F1
+v_DNA_Damage -> v_GAS5
+v_DNA_Damage -| v_HDAC1
+v_Sirt_1 -| v_HDAC1
+v_miR_34c -| v_HDAC1
+v_ATM -| v_Mdm2
+v_RB1 -| v_Mdm2
+v_Wip1 -| v_Mdm2
+v_miR_34c -| v_Mdm2
+v_p53 -> v_Mdm2
+v_RB1 -| v_Myc
+v_miR_34c -| v_Myc
+v_p21 -| v_Myc
+v_p38MAPK -> v_Myc
+v_CDK2_CycE -> v_Proliferation
+v_CDK2_CycE -| v_RB1
+v_CDK46_CycD -| v_RB1
+v_Cdc25A -| v_RB1
+v_Sirt_1 -| v_RB1
+v_E2F1 -> v_Sirt_1
+v_HDAC1 -| v_Sirt_1
+v_miR_34c -| v_Sirt_1
+v_p53_A -> v_Wip1
+v_ATM -> v_miR_34c
+v_E2F1 -| v_miR_34c
+v_p38MAPK -> v_miR_34c
+v_Caspase -| v_p21
+v_HDAC1 -| v_p21
+v_Myc -| v_p21
+v_p38MAPK -> v_p21
+v_p53_A -> v_p21
+v_ATM -> v_p38MAPK
+v_ATM -> v_p53
+v_GAS5 -> v_p53
+v_Mdm2 -| v_p53
+v_p38MAPK -> v_p53
+v_Sirt_1 -| v_p53_A
+v_p53 -> v_p53_A
+v_p53_INP1 -| v_p53_A
+v_p53_K -| v_p53_A
+v_p53_A -> v_p53_INP1
+v_p53_K -> v_p53_INP1
+v_Sirt_1 -| v_p53_K
+v_Wip1 -| v_p53_K
+v_p53 -> v_p53_K
+v_p53_A -| v_p53_K
+$v_ATM: v_DNA_Damage & (!v_HDAC1 | !v_Wip1)
+$v_Apoptosis: v_Caspase
+$v_BAX: !v_BCL2 & v_p53_K
+$v_BCL2: v_Cdc25A & !v_miR_34c
+$v_CDK2_CycE: v_Cdc25A & v_E2F1 & !v_miR_34c & !v_p21
+$v_CDK46_CycD: v_Cdc25A & !v_miR_34c & !v_p21 & !v_GAS5
+$v_Caspase: !(v_BCL2 & v_p21) & v_BAX
+$v_Cdc25A: (!v_ATM & !v_miR_34c & v_Myc) | !v_p38MAPK
+$v_Cycle_Arrest: v_p21 & !v_CDK2_CycE
+$v_E2F1: !v_GAS5 | (!v_RB1 & v_Cdc25A)
+$v_GAS5: v_DNA_Damage
+$v_HDAC1: (!v_miR_34c & !v_Sirt_1) | !v_DNA_Damage
+$v_Mdm2: (!v_Wip1 | v_p53) & !v_ATM & !v_RB1 & !v_miR_34c
+$v_Myc: (v_p38MAPK | !v_miR_34c) & !v_RB1 & !v_p21
+$v_Proliferation: v_CDK2_CycE
+$v_RB1: !v_Sirt_1 & !v_Cdc25A & !v_CDK46_CycD & !v_CDK2_CycE
+$v_Sirt_1: v_E2F1 & !(v_miR_34c & v_HDAC1)
+$v_Wip1: v_p53_A
+$v_miR_34c: (v_ATM | v_p38MAPK) & !v_E2F1
+$v_p21: v_p53_A | ((!v_HDAC1 | !v_Myc) & !v_Caspase & v_p38MAPK)
+$v_p38MAPK: v_ATM
+$v_p53: (v_ATM | v_GAS5) & !v_Mdm2 & v_p38MAPK
+$v_p53_A: !v_Sirt_1 & !v_p53_K & (v_p53 | !v_p53_INP1)
+$v_p53_INP1: v_p53_A | v_p53_K
+$v_p53_K: !v_p53_A & (!v_Sirt_1 | !v_Wip1) & v_p53

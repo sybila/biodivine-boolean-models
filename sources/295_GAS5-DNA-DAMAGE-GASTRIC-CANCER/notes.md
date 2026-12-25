@@ -1,0 +1,13 @@
+### Modifications
+
+The paper links to `https://github.com/pritampanda15/lncRNA-GAS5`, but that repository is no longer publicly accessible. `source.raw.xlsx` is the published Supplementary Table S1 (SHA-256 `a19d88320f15720a85725ec74e1e90a9ceab44382cdafae05a417e2be9618600`). `source.bnet` was reconstructed from its 25 update rules; `DNA_Damage` is a free input, represented by omitting its update rule as required by the dataset convention.
+
+Identifiers were normalized to `DNA_Damage`, `GAS5`, `miR_34c`, `p38MAPK`, `Sirt_1`, `p53_INP1`, `Caspase`, and `Cycle_Arrest`. In particular, `miR_34a` in the CDK46_CycD and CDK2_CycE rules was corrected to `miR_34c`, consistently with the interaction list and the paper's focus on miR-34c.
+
+Two regulations omitted from the spreadsheet's interaction list but present in its rules/descriptions were included: `Cdc25A -> CDK2_CycE` and `CDK2_CycE -| Cycle_Arrest`. The resulting network has 26 nodes and 73 regulations, matching the count reported in the paper.
+
+The following source inconsistencies were repaired or interpreted as documented here:
+
+- `BAX`: the printed rule `NOT BCL2 AND NOT p53_K` was changed to `!BCL2 & p53_K`, because the interaction list and description state that p53-K activates BAX.
+- `CDK46_CycD`: the rule was written as `Cdc25A & !miR_34c & !p21 & !GAS5`, following the description that Cdc25A is present and miR-34c, p21, and GAS5 are absent.
+- `Caspase`: the printed `NOT (BCL2 OR p21) OR BAX` was interpreted as `!(BCL2 & p21) & BAX`, requiring BAX and at least one of the inhibitory BCL2/p21 signals to be absent. This also agrees with the non-apoptotic proliferative fixed point reported in the paper.
