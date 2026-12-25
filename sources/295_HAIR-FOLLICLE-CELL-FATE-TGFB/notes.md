@@ -1,0 +1,11 @@
+### Source
+
+The article and its supplementary material are available in PubMed Central (PMC9300639). Data S1 (`mmc2.zip`) contains the authors' Boolean code files `Bool1.txt` and `Bool2.txt`; the unmodified archive and both extracted text files are retained here as `source.raw.mmc2.zip`, `source.raw.Bool1.txt`, and `source.raw.Bool2.txt`.
+
+This entry uses `Bool2.txt`, the associated deterministic network with separate `TGFB` and `StrTGFB` inputs and cross-inhibition among the three cell-fate nodes. The probabilistic update probabilities described in the paper are not representable in BNET and are not encoded in `source.bnet`.
+
+### Modifications
+
+The authors' `*=` assignments and `and`/`or`/`not` syntax were converted to BNET `,` and `&`/`|`/`!` syntax. The constant rules for `Smad4` (1), `BMP` (1), `TGFB` (0), and `TNF` (0), together with the absent rule for `StrTGFB`, are represented as free inputs following the dataset convention; their original values remain in the raw file. No other logical changes were made.
+
+The printed supplement and the supplied code are not fully consistent. In particular, the PDF prints `CASP3/7 = CASP8/10 AND CASP9`, whereas both code files use `CASP37 = CASP810 OR CASP9`; the PDF also describes `TGF-β = Str-TGF-β`, whereas `Bool2.txt` sets `TGFB = 0`. This entry follows the supplied code files and documents these discrepancies rather than silently repairing them.

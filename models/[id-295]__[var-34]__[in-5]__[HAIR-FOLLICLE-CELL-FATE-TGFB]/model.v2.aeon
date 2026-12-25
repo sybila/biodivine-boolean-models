@@ -1,0 +1,91 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_CASP37 -? v_Apoptosis
+v_Cycle -? v_Apoptosis
+v_Differentiation -? v_Apoptosis
+v_p53 -? v_Bax_Bak
+v_NFkB -? v_BclXL2
+v_CASP810 -? v_Bid
+v_CASP810 -? v_CASP37
+v_CASP9 -? v_CASP37
+v_FADD -? v_CASP810
+v_FLIP -? v_CASP810
+v_MOMP -? v_CASP9
+v_Apoptosis -? v_Cycle
+v_Differentiation -? v_Cycle
+v_pSmad23Smad4 -? v_Cycle
+v_StrTGFB -? v_DAXX
+v_Apoptosis -? v_Differentiation
+v_Cycle -? v_Differentiation
+v_pSmad158Smad4 -? v_Differentiation
+v_TRADD -? v_FADD
+v_NFkB -? v_FLIP
+v_MEK12 -? v_IKK
+v_Smad7 -? v_IKK
+v_TRAF25_RIP -? v_IKK
+v_DAXX -? v_JNK
+v_TRAF25_RIP -? v_JNK
+v_RAF -? v_MEK12
+v_TRADD -? v_MEK12
+v_mBax_Bak -? v_MOMP
+v_mBclXL2 -? v_MOMP
+v_IKK -? v_NFkB
+v_RAS -? v_RAF
+v_StrTGFB -? v_RAS
+v_BMP -? v_Smad158
+v_StrTGFB -? v_Smad23
+v_TGFB -? v_Smad23
+v_pSmad158Smad4 -? v_Smad6
+v_NFkB -? v_Smad7
+v_TNF -? v_TRADD
+v_TRADD -? v_TRAF25_RIP
+v_pSmad23Smad4 -? v_Tmeff1
+v_Bax_Bak -? v_mBax_Bak
+v_mBclXL2 -? v_mBax_Bak
+v_BclXL2 -? v_mBclXL2
+v_tBid -? v_mBclXL2
+v_JNK -? v_p53
+v_Smad158 -? v_pSmad158
+v_Smad7 -? v_pSmad158
+v_Tmeff1 -? v_pSmad158
+v_Smad4 -? v_pSmad158Smad4
+v_pSmad158 -? v_pSmad158Smad4
+v_Smad23 -? v_pSmad23
+v_Smad6 -? v_pSmad23
+v_Smad7 -? v_pSmad23
+v_Smad4 -? v_pSmad23Smad4
+v_pSmad23 -? v_pSmad23Smad4
+v_Bid -? v_tBid
+$v_Apoptosis: v_CASP37 & !v_Cycle & !v_Differentiation
+$v_Bax_Bak: v_p53
+$v_BclXL2: v_NFkB
+$v_Bid: v_CASP810
+$v_CASP37: v_CASP810 | v_CASP9
+$v_CASP810: v_FADD & !v_FLIP
+$v_CASP9: v_MOMP
+$v_Cycle: v_pSmad23Smad4 & !v_Differentiation & !v_Apoptosis
+$v_DAXX: v_StrTGFB
+$v_Differentiation: v_pSmad158Smad4 & !v_Cycle & !v_Apoptosis
+$v_FADD: v_TRADD
+$v_FLIP: v_NFkB
+$v_IKK: (v_MEK12 | v_TRAF25_RIP) & !v_Smad7
+$v_JNK: v_TRAF25_RIP | v_DAXX
+$v_MEK12: v_RAF | v_TRADD
+$v_MOMP: v_mBax_Bak & !v_mBclXL2
+$v_NFkB: v_IKK
+$v_RAF: v_RAS
+$v_RAS: v_StrTGFB
+$v_Smad158: v_BMP
+$v_Smad23: v_TGFB | v_StrTGFB
+$v_Smad6: v_pSmad158Smad4
+$v_Smad7: v_NFkB
+$v_TRADD: v_TNF
+$v_TRAF25_RIP: v_TRADD
+$v_Tmeff1: v_pSmad23Smad4
+$v_mBax_Bak: v_Bax_Bak & !v_mBclXL2
+$v_mBclXL2: v_BclXL2 & !v_tBid
+$v_p53: v_JNK
+$v_pSmad158: v_Smad158 & !v_Smad7 & !v_Tmeff1
+$v_pSmad158Smad4: v_pSmad158 & v_Smad4
+$v_pSmad23: v_Smad23 & !v_Smad7 & !v_Smad6
+$v_pSmad23Smad4: v_pSmad23 & v_Smad4
+$v_tBid: v_Bid
