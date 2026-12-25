@@ -1,0 +1,369 @@
+targets,factors
+ACVR2_muscle, MSTN_secreted
+ADIPOQ_secreted, cirrhosis_liver
+AGRP_secreted, (!LEP_secreted & GHRL_secreted)
+AKT1_muscle, (!(smad2_3_muscle | (AMPK_muscle | CRP_secreted)) & (PDK1_muscle | (IL6R_muscle | (ursolic_acid_muscle | GHRL_secreted))))
+ALB_secreted, (!(intestinal_dysfunction_enterocyte | cirrhosis_liver) & IGF1_secreted)
+AMPK_muscle, (!(FST_secreted | leucine_muscle) & (SCFA_secreted | (CRP_secreted | (IL15_secreted | atp_shortage_muscle))))
+ARG_liver, (!acetaldehyde_liver & (N_acetylglutamate_liver | (Zn2_secreted | NH4_liver)))
+ARG_secreted, cirrhosis_liver
+ATP_liver, ((Glucose_liver & glycolysis_liver) | ((Pyruvate_liver & PDH_liver) | ((Fatty_Acids_liver & beta_oxidation_liver) | acetaldehyde_liver)))
+ATP_muscle, ((Glucose_muscle & glycolysis_muscle) | ((Pyruvate_muscle & LDH_muscle) | ((Pyruvate_muscle & PDH_muscle) | ((Fatty_Acids_muscle & fatty_acid_oxidation_muscle) | (alpha_KG_muscle & oxidative_phosphorylation_muscle)))))
+Acetyl_CoA_liver, ((Pyruvate_liver & PDH_liver) | ((Fatty_Acids_liver & beta_oxidation_liver) | (acetaldehyde_liver | ((leucine_liver & usage_of_aa_liver) | ((lysine_liver & usage_of_aa_liver) | ((isoleucin_liver & usage_of_aa_liver) | ((tryptophan_liver & usage_of_aa_liver) | ((phenylalanin_liver & usage_of_aa_liver) | (tyrosin_liver & usage_of_aa_liver)))))))))
+Acetyl_CoA_muscle, ((Pyruvate_muscle & PDH_muscle) | ((Fatty_Acids_muscle & fatty_acid_oxidation_muscle) | ((valine_muscle & tca_by_bcaas_muscle) | ((isoleucine_muscle & tca_by_bcaas_muscle) | ((leucine_muscle & tca_by_bcaas_muscle) | ((beta_Hydroxybutyrat_muscle & ketolysis_muscle) | (acetoacetate_muscle & ketolysis_muscle)))))))
+Alanin_liver, Alanin_secreted
+Alanin_muscle, (glutamate_muscle & (Pyruvate_muscle & GPT_muscle))
+Alanin_secreted, Alanin_muscle
+BAIBA_muscle, exercise_secreted
+C1QTNF15_muscle, exercise_secreted
+C1QTNF15_secreted, (BAIBA_muscle | C1QTNF15_muscle)
+CCL2_secreted, CCL2_liver
+CELA1_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CELA2A_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CELA2B_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CELA3A_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CELA3B_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CRP_liver, (cirrhosis_liver | (IL6_secreted | (IL1B_secreted | (TNF_secreted | (IL18_secreted | (IL17_secreted | (IL33_secreted | IFNG_secreted)))))))
+CRP_secreted, CRP_liver
+CTRB1_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CTRB2_intestinallumen, (PRSS1_intestinallumen | (PRSS2_intestinallumen | PRSS3_intestinallumen))
+CYP19A1_liver, !cirrhosis_liver
+Ca2_intestinallumen, food_intake_intestinallumen
+Ca2_secreted, (!intestinal_dysfunction_enterocyte & (Vitamin_D_secreted | Ca2_intestinallumen))
+Chylomicron_secreted, Fatty_Acids_enterocyte
+DCN_muscle, exercise_secreted
+DCN_secreted, DCN_muscle
+DHA_enterocyte, ((DHA_intestinallumen & bile_salt_intestinallumen) | (EPA_intestinallumen & bile_salt_intestinallumen))
+DHA_intestinallumen, food_intake_intestinallumen
+EPA_intestinallumen, food_intake_intestinallumen
+ERK1_2_muscle, (IRS1_muscle | (IL6R_muscle | VDR_muscle))
+FFAR2_muscle, SCFA_muscle
+FFAR3_muscle, SCFA_muscle
+FGF21_muscle, (!palmitate_secreted & exercise_secreted)
+FGF21_secreted, (FGF21_liver | (BAIBA_muscle | (FGF21_muscle | mitochondrial_desintegrety_muscle)))
+FNDC5_muscle, (!(palmitate_secreted | MSTN_secreted) & (PPARGC1A_muscle | (LEP_secreted | exercise_secreted)))
+FNDC5_secreted, (BAIBA_muscle | FNDC5_muscle)
+FOXO1_muscle, (!AKT1_muscle & (ROS_muscle | AMPK_muscle))
+FOXO3_muscle, (!(AKT1_muscle | PPARGC1A_muscle) & (ROS_muscle | AMPK_muscle))
+FST_muscle, (Testosterone_secreted | DCN_secreted)
+FST_secreted, (!cirrhosis_liver & (FST_liver | FST_muscle))
+Fatty_Acids_enterocyte, (fatty_acid_intestinallumen & bile_salt_intestinallumen)
+Fatty_Acids_liver, (Chylomicron_secreted | (Acetyl_CoA_liver & (ATP_liver & lipogenesis_liver)))
+Fatty_Acids_muscle, (Fatty_Acids_secreted | VLDL_secreted)
+Fatty_Acids_secreted, Fatty_Acids_enterocyte
+Folic_Acid_intestinallumen, food_intake_intestinallumen
+Folic_Acid_secreted, (!intestinal_dysfunction_enterocyte & Folic_Acid_intestinallumen)
+Fructose_enterocyte, (Fructose_intestinallumen & SLC2A5_enterocyte)
+Fructose_intestinallumen, (Sucrose_intestinallumen & SI_intestinallumen)
+Fructose_secreted, (Fructose_enterocyte & SLC2A2_enterocyte)
+GAA_liver, (glycin_liver & GATM_liver)
+GCG_secreted, !Glucose_secreted
+GGT_secreted, cirrhosis_liver
+GHRL_enterocyte, !(valine_enterocyte | (isoleucine_enterocyte | (alanine_enterocyte | (leucine_enterocyte | (tyrosine_enterocyte | (tryptophan_enterocyte | (histidine_enterocyte | (phenylalanine_enterocyte | (proline_enterocyte | (glycine_enterocyte | (threonine_enterocyte | (serine_enterocyte | (methionine_enterocyte | (cysteine_enterocyte | (glutamine_enterocyte | (asparagine_enterocyte | (glutamate_enterocyte | (aspartate_enterocyte | (v_2_Aminohexanedioic_acid_enterocyte | (v_1_methylhistidine_enterocyte | (v_2_aminobutanoic_acid_enterocyte | (hydroxy_proline_enterocyte | (v_3_methylhistidine_enterocyte | (ornithine_enterocyte | (citrulline_enterocyte | (arginine_enterocyte | (lysine_enterocyte | Glucose_enterocyte)))))))))))))))))))))))))))
+GHRL_secreted, (!LEP_secreted & GHRL_enterocyte)
+GH_secreted, (!cirrhosis_liver & (!(palmitate_secreted | (Fatty_Acids_secreted | IGF1_secreted)) & (arginine_secreted | (lysine_secreted | (valine_secreted | (isoleucine_secreted | (alanine_secreted | (leucine_secreted | (tyrosine_secreted | (histidine_secreted | (phenylalanine_secreted | (proline_secreted | (threonine_secreted | (serine_secreted | (methionine_secreted | (cysteine_secreted | (glutamine_secreted | (asparagine_secreted | (glutamate_secreted | (aspartate_secreted | (v_2_Aminohexanedioic_acid_secreted | (v_1_methylhistidine_secreted | (v_3_methylhistidine_secreted | (v_2_aminobutanoic_acid_secreted | (hydroxy_proline_secreted | (citrulline_secreted | (ornithine_secreted | (tryptophan_secreted | glycine_secreted))))))))))))))))))))))))))))
+GLP1_secreted, IL6_secreted
+GLS2_liver, (NH4_liver | N_acetylglutamate_liver)
+GLUL_liver, (cirrhosis_liver | (!(glutamine_liver | IGF1_secreted) & (Testosterone_liver | INS_secreted)))
+GOT2_liver, cirrhosis_liver
+Galactose_enterocyte, (Galactose_intestinallumen & SLC5A1_enterocyte)
+Galactose_intestinallumen, (Lactose_intestinallumen & LCT_intestinallumen)
+Galactose_secreted, (Galactose_enterocyte & SLC2A2_enterocyte)
+Glucose_enterocyte, (Glucose_intestinallumen & SLC5A1_enterocyte)
+Glucose_intestinallumen, ((Maltose_intestinallumen & MGAM_intestinallumen) | ((amylopectin_intestinallumen & alpha_Amylase_intestinallumen) | ((amylopectin_intestinallumen & pancreatic_Amylase_intestinallumen) | ((amylopectin_intestinallumen & AMY2A_intestinallumen) | ((amylopectin_intestinallumen & AMY2B_intestinallumen) | ((amylopectin_intestinallumen & salvia_Amylase_intestinallumen) | ((amylopectin_intestinallumen & AMY1A_intestinallumen) | ((amylopectin_intestinallumen & AMY1B_intestinallumen) | ((amylopectin_intestinallumen & AMY1C_intestinallumen) | ((Sucrose_intestinallumen & SI_intestinallumen) | (Lactose_intestinallumen & LCT_intestinallumen)))))))))))
+Glucose_liver, ((Glucose_secreted & SLC2A2_import_liver) | ((Pyruvate_liver & (ATP_liver & gluconeogenesis_liver)) | (Glycogen_liver & glycogenolysis_liver)))
+Glucose_muscle, ((Glucose_secreted & SLC2A4_muscle) | (Glycogen_muscle & glycogenolysis_muscle))
+Glucose_secreted, ((Glucose_enterocyte & SLC2A2_enterocyte) | (Fructose_secreted | (Glucose_liver & SLC2A2_export_liver)))
+Glycerol_intestinallumen, ((TAG_intestinallumen & PNLIP_intestinallumen) | (TAG_intestinallumen & CLPS_intestinallumen))
+Glycerol_secreted, Glycerol_intestinallumen
+Glycogen_liver, (!cirrhosis_liver & (!glycogenolysis_liver & ((Glucose_liver & glycogen_synthesis_liver) | Glycogen_liver)))
+Glycogen_muscle, (!glycogenolysis_muscle & ((Glucose_muscle & glycogen_synthesis_muscle) | Glycogen_muscle))
+HMB_muscle, leucine_muscle
+IFNG_secreted, (nfkb_pathway_liver | IL12_secreted)
+IGF1R_muscle, (!(insulin_resistance_secreted | LEP_secreted) & IGF1_secreted)
+IGF1_liver, (!cirrhosis_liver & (!ethanol_liver & GH_secreted))
+IGF1_secreted, (carnitine_liver | (IGF1_liver | Testosterone_secreted))
+IL10_secreted, METRNL_secreted
+IL13_secreted, METRNL_secreted
+IL17_secreted, nfkb_pathway_liver
+IL18_secreted, nfkb_pathway_liver
+IL1B_secreted, (PAMPs_secreted | nfkb_pathway_liver)
+IL33_secreted, nfkb_pathway_liver
+IL4_secreted, METRNL_secreted
+IL6R_muscle, IL6_secreted
+IL6_muscle, (!Glucose_muscle & exercise_secreted)
+IL6_secreted, (!PUFA_muscle & (PAMPs_secreted | (nfkb_pathway_liver | (IL6_muscle | (BAIBA_muscle | LEP_secreted)))))
+INFG_secreted, PAMPs_secreted
+INHBA_secreted, (!FST_secreted & (nfkb_pathway_liver | (TGFB1_secreted | (IL1B_secreted | TNF_secreted))))
+INSR_muscle, (!(insulin_resistance_secreted | Testosterone_secreted) & (INS_secreted | (FGF21_secreted | LEP_secreted)))
+INS_secreted, (GLP1_secreted | Glucose_secreted)
+IRS1_muscle, (!(ethanol_muscle | IL1B_secreted) & (IGF1R_muscle | (INSR_muscle | BAIBA_secreted)))
+JNK_muscle, IL6_secreted
+K_intestinallumen, food_intake_intestinallumen
+K_secreted, (!intestinal_dysfunction_enterocyte & K_intestinallumen)
+LDH_muscle, !(Lactate_muscle | oxidative_phosphorylation_muscle)
+LGALS3_secreted, cirrhosis_liver
+Lactate_liver, Lactate_secreted
+Lactate_muscle, (Pyruvate_muscle & LDH_muscle)
+Lactate_secreted, Lactate_muscle
+Lactose_intestinallumen, food_intake_intestinallumen
+Lactulose_enterocyte, (!endothelial_integrity_enterocyte & Lactulose_intestinallumen)
+Lactulose_intestinallumen, food_intake_intestinallumen
+Lactulose_secreted, (!glomerula_filtration_kidney & Lactulose_enterocyte)
+METRNL_muscle, exercise_secreted
+METRNL_secreted, (BAIBA_muscle | METRNL_muscle)
+MSTN_muscle, (!(IGF1_secreted | (Testosterone_secreted | (FNDC5_secreted | LEP_secreted))) & (NFKB_muscle | (ethanol_muscle | hyperammonemia_secreted)))
+MSTN_secreted, (!(FST_secreted | DCN_secreted) & MSTN_muscle)
+Maltose_intestinallumen, ((Starch_intestinallumen & alpha_Amylase_intestinallumen) | ((Starch_intestinallumen & pancreatic_Amylase_intestinallumen) | ((Starch_intestinallumen & AMY2A_intestinallumen) | ((Starch_intestinallumen & AMY2B_intestinallumen) | ((Starch_intestinallumen & salvia_Amylase_intestinallumen) | ((Starch_intestinallumen & AMY1A_intestinallumen) | ((Starch_intestinallumen & AMY1B_intestinallumen) | ((Starch_intestinallumen & AMY1C_intestinallumen) | ((amylopectin_intestinallumen & alpha_Amylase_intestinallumen) | ((amylopectin_intestinallumen & pancreatic_Amylase_intestinallumen) | ((amylopectin_intestinallumen & AMY2A_intestinallumen) | ((amylopectin_intestinallumen & AMY2B_intestinallumen) | ((amylopectin_intestinallumen & salvia_Amylase_intestinallumen) | ((amylopectin_intestinallumen & AMY1A_intestinallumen) | ((amylopectin_intestinallumen & AMY1B_intestinallumen) | ((amylopectin_intestinallumen & AMY1C_intestinallumen) | food_intake_intestinallumen))))))))))))))))
+Mannitol_intestinallumen, food_intake_intestinallumen
+Mg2_intestinallumen, food_intake_intestinallumen
+Mg2_secreted, (!intestinal_dysfunction_enterocyte & Mg2_intestinallumen)
+NFKB_muscle, (!PPARG_muscle & (TLR2_muscle | (TLR4_muscle | (TLR5_muscle | (TLR9_muscle | (TNFSF12_secreted | (hyperammonemia_secreted | TNF_secreted)))))))
+NH4_enterocyte, (glutamine_enterocyte & GLS2_enterocyte)
+NH4_intestinallumen, (oligopeptides_intestinallumen & bacteria_intestinallumen)
+NH4_liver, ((glutamine_liver & GLS2_liver) | (glutamate_liver & GLUD1_liver))
+NH4_muscle, (hyperammonemia_secreted | proteolysis_muscle)
+NH4_secreted, (NH4_intestinallumen | (NH4_enterocyte | NH4_liver))
+NOD2_enterocyte, VDR_enterocyte
+NO_liver, (arginine_liver & NOS_liver)
+NPY_secreted, (!LEP_secreted & GHRL_secreted)
+N_acetylglutamate_liver, glutamate_liver
+Na2_secreted, (!cirrhosis_liver & ALB_secreted)
+OTC_liver, (!acetaldehyde_liver & (N_acetylglutamate_liver | (Zn2_secreted | NH4_liver)))
+PAMPs_enterocyte, (!endothelial_integrity_enterocyte & bacteria_intestinallumen)
+PAMPs_secreted, PAMPs_enterocyte
+PDH_liver, (!cirrhosis_liver & !(Acetyl_CoA_liver | ATP_liver))
+PDH_muscle, !(Acetyl_CoA_muscle | ATP_muscle)
+PDK1_muscle, PIP3_muscle
+PI3K_muscle, (!JNK_muscle & (IRS1_muscle | (FGF21_secreted | C1QTNF15_secreted)))
+PIP3_muscle, (PIP2_muscle & PI3K_muscle)
+PPARGC1A_muscle, (!smad2_3_muscle & (SCFA_secreted | (exercise_secreted | (n_3_PUFAs_muscle | AMPK_muscle))))
+PPARG_muscle, n_3_PUFAs_muscle
+PRSS1_intestinallumen, TMPRSS15_enterocyte
+PRSS2_intestinallumen, TMPRSS15_enterocyte
+PRSS3_intestinallumen, TMPRSS15_enterocyte
+Plasma_Proteins_secreted, Plasma_Proteins_liver
+Proteins_intestinallumen, food_intake_intestinallumen
+Pyruvate_liver, ((Glucose_liver & glycolysis_liver) | ((Lactate_liver & LDH_liver) | (Alanin_liver & (alpha_KG_liver & GPT_liver))))
+Pyruvate_muscle, (Glucose_muscle & glycolysis_muscle)
+RETN_secreted, cirrhosis_liver
+ROS_muscle, (!(VDR_muscle | Zn2_secreted) & (TNFR_muscle | hyperammonemia_secreted))
+SCFA_intestinallumen, (food_intake_intestinallumen & (high_fiber_diet_intestinallumen & bacteria_intestinallumen))
+SCFA_muscle, SCFA_secreted
+SLC2A2_export_liver, !Glucose_secreted
+SLC2A2_import_liver, !(SLC2A2_export_liver & Glucose_liver)
+SLC2A4_muscle, (INSR_muscle | atp_shortage_muscle)
+SLC2A5_enterocyte, !intestinal_dysfunction_enterocyte
+SLC5A1_enterocyte, !intestinal_dysfunction_enterocyte
+STAT3_muscle, IL6R_muscle
+Starch_intestinallumen, food_intake_intestinallumen
+Sucrose_intestinallumen, food_intake_intestinallumen
+TAG_intestinallumen, food_intake_intestinallumen
+TAG_liver, (!vldl_production_liver & ((Fatty_Acids_liver & tag_synthesis_liver) | TAG_liver))
+TGFB1_secreted, (PAMPs_secreted | METRNL_secreted)
+TLR2_muscle, PAMPs_secreted
+TLR4_muscle, PAMPs_secreted
+TLR5_muscle, PAMPs_secreted
+TLR9_muscle, PAMPs_secreted
+TMPRSS15_enterocyte, !intestinal_dysfunction_enterocyte
+TNFR_muscle, TNF_secreted
+TNF_secreted, (PAMPs_secreted | (TNF_liver | (nfkb_pathway_liver | (IL12_secreted | LEP_secreted))))
+TRIM63_muscle, (!(FNDC5_secreted | (LEP_secreted | DCN_secreted)) & NFKB_muscle)
+Testosterone_liver, Testosterone_secreted
+Testosterone_muscle, Testosterone_secreted
+Testosterone_secreted, (!cirrhosis_liver & (!ethanol_liver & exercise_secreted))
+VDR_enterocyte, Vitamin_D_secreted
+VDR_muscle, Vitamin_D_secreted
+VLDL_secreted, (TAG_liver & vldl_production_liver)
+Vitamin_A_intestinallumen, food_intake_intestinallumen
+Vitamin_A_secreted, (Vitamin_A_intestinallumen & bile_salt_intestinallumen)
+Vitamin_B12_intestinallumen, food_intake_intestinallumen
+Vitamin_B12_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B12_intestinallumen)
+Vitamin_B1_intestinallumen, food_intake_intestinallumen
+Vitamin_B1_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B1_intestinallumen)
+Vitamin_B2_intestinallumen, food_intake_intestinallumen
+Vitamin_B2_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B2_intestinallumen)
+Vitamin_B3_intestinallumen, food_intake_intestinallumen
+Vitamin_B3_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B3_intestinallumen)
+Vitamin_B5_intestinallumen, food_intake_intestinallumen
+Vitamin_B5_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B5_intestinallumen)
+Vitamin_B6_intestinallumen, food_intake_intestinallumen
+Vitamin_B6_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B6_intestinallumen)
+Vitamin_B7_intestinallumen, food_intake_intestinallumen
+Vitamin_B7_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_B7_intestinallumen)
+Vitamin_C_intestinallumen, food_intake_intestinallumen
+Vitamin_C_secreted, (!intestinal_dysfunction_enterocyte & Vitamin_C_intestinallumen)
+Vitamin_D_intestinallumen, food_intake_intestinallumen
+Vitamin_D_secreted, (Vitamin_D_intestinallumen & bile_salt_intestinallumen)
+Vitamin_E_intestinallumen, food_intake_intestinallumen
+Vitamin_E_secreted, (Vitamin_E_intestinallumen & bile_salt_intestinallumen)
+Vitamin_K_intestinallumen, food_intake_intestinallumen
+Vitamin_K_secreted, (Vitamin_K_intestinallumen & bile_salt_intestinallumen)
+Zn2_intestinallumen, food_intake_intestinallumen
+Zn2_secreted, (!(intestinal_dysfunction_enterocyte | cirrhosis_liver) & Zn2_intestinallumen)
+acetaldehyde_liver, ethanol_liver
+acetoacetate_liver, (Acetyl_CoA_liver & (ATP_liver & ketogenesis_liver))
+acetoacetate_muscle, acetoacetate_secreted
+acetoacetate_secreted, acetoacetate_liver
+acidosis_secreted, Lactate_secreted
+alanine_enterocyte, alanine_intestinallumen
+alanine_intestinallumen, ((oligopeptides_intestinallumen & Carboxypeptidase_A_intestinallumen) | ((oligopeptides_intestinallumen & CPA1_intestinallumen) | ((oligopeptides_intestinallumen & CPA2_intestinallumen) | (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen))))
+alanine_secreted, alanine_enterocyte
+alpha_KG_liver, (glutamate_liver & GLUD1_liver)
+alpha_KG_muscle, (!hyperammonemia_secreted & ((glutamate_muscle & (Pyruvate_muscle & GPT_muscle)) | Acetyl_CoA_muscle))
+amylopectin_intestinallumen, food_intake_intestinallumen
+anabolism_muscle, ((ATP_muscle & Anabolic_Processes_muscle) | ((ATP_muscle & protein_synthesis_muscle) | (ATP_muscle & cell_proliferation_muscle)))
+apoptosis_muscle, mitochondrial_desintegrety_muscle
+appetite_hypothalamicnuclei, (!(LEP_secreted | (CCK_secreted | (PPY_secreted | (GLP1_secreted | (OXM_secreted | (PP_secreted | (IL1B_secreted | (IL6_secreted | (TNF_secreted | INFG_secreted))))))))) & AGRP_secreted)
+arginine_enterocyte, (!intestinal_dysfunction_enterocyte & arginine_intestinallumen)
+arginine_intestinallumen, ((oligopeptides_intestinallumen & Aminopeptidase_intestinallumen) | (oligopeptides_intestinallumen & CPB1_intestinallumen))
+arginine_liver, (citrulline_liver | (glycin_liver & GATM_liver))
+arginine_secreted, (!ARG_secreted & (arginine_enterocyte | citrulline_enterocyte))
+asparagine_enterocyte, asparagine_intestinallumen
+asparagine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+asparagine_secreted, asparagine_enterocyte
+aspartate_enterocyte, aspartate_intestinallumen
+aspartate_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+aspartate_secreted, aspartate_enterocyte
+atp_shortage_muscle, !ATP_muscle
+autophagy_muscle, (!mTORC1_muscle & TRIM63_muscle)
+beta_Hydroxybutyrat_liver, (Acetyl_CoA_liver & (ATP_liver & ketogenesis_liver))
+beta_Hydroxybutyrat_muscle, beta_Hydroxybutyrat_secreted
+beta_Hydroxybutyrat_secreted, beta_Hydroxybutyrat_liver
+beta_oxidation_liver, (cirrhosis_liver | !(Acetyl_CoA_liver | ATP_liver))
+bile_acid_intestinallumen, cholestasis_liver
+bile_salt_intestinallumen, (!intestinal_dysfunction_enterocyte & !cholestasis_liver)
+carbomyl_phosphate_liver, (NH4_liver & OTC_liver)
+catabolism_muscle, (proteolysis_muscle | apoptosis_muscle)
+cell_proliferation_muscle, (ERK1_2_muscle | STAT3_muscle)
+cholestasis_liver, cirrhosis_liver
+citrulline_enterocyte, (!intestinal_dysfunction_enterocyte & ornithine_enterocyte)
+citrulline_liver, (ornithine_liver | (arginine_liver & NOS_liver))
+citrulline_secreted, citrulline_enterocyte
+creatine_liver, (arginine_liver | (glycin_liver | (methionine_liver | GAA_liver)))
+creatine_secreted, creatine_liver
+cysteine_enterocyte, cysteine_intestinallumen
+cysteine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+cysteine_secreted, cysteine_enterocyte
+endothelial_integrity_enterocyte, !(portal_hypertension_secreted | sibo_intestinallumen)
+ethanol_liver, ethanol_secreted
+ethanol_muscle, ethanol_secreted
+ethanol_secreted, alcohol_consumption_intestinallumen
+exercise_secreted, high_intensity_exercise_secreted
+fatty_acid_intestinallumen, ((TAG_intestinallumen & PNLIP_intestinallumen) | (TAG_intestinallumen & CLPS_intestinallumen))
+fatty_acid_oxidation_muscle, !(mitochondrial_desintegrety_muscle | (Acetyl_CoA_muscle | hypoxia_muscle))
+glucocorticoids_muscle, glucocorticoids_secreted
+gluconeogenesis_liver, (cirrhosis_liver | !(Glucose_liver | INS_secreted))
+glutamate_enterocyte, (glutamate_intestinallumen | (glutamine_enterocyte & GLS2_enterocyte))
+glutamate_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+glutamate_liver, ((Alanin_liver & (alpha_KG_liver & GPT_liver)) | (glutamine_liver & GLS2_liver))
+glutamate_muscle, (proteolysis_muscle | (alpha_KG_muscle & NH4_muscle))
+glutamate_secreted, glutamate_enterocyte
+glutamine_enterocyte, (!Lactulose_enterocyte & glutamine_intestinallumen)
+glutamine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+glutamine_liver, (glutamine_secreted | (glutamate_liver & GLUL_liver))
+glutamine_muscle, (glutamate_muscle & (NH4_muscle & GLUL_muscle))
+glutamine_secreted, (glutamine_enterocyte | glutamine_muscle)
+glycin_liver, glycin_secreted
+glycine_enterocyte, glycine_intestinallumen
+glycine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+glycine_secreted, glycine_enterocyte
+glycogen_synthesis_liver, (!GCG_secreted & (INS_secreted | ATP_liver))
+glycogen_synthesis_muscle, INS_secreted
+glycogenolysis_liver, (!cirrhosis_liver & (!INS_secreted & GCG_secreted))
+glycogenolysis_muscle, !Glucose_muscle
+glycolysis_liver, !(Pyruvate_liver | (ATP_liver | GCG_secreted))
+glycolysis_muscle, !ATP_muscle
+histidine_enterocyte, histidine_intestinallumen
+histidine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+histidine_secreted, histidine_enterocyte
+hydroxy_proline_enterocyte, hydroxy_proline_intestinallumen
+hydroxy_proline_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+hydroxy_proline_secreted, hydroxy_proline_enterocyte
+hyperammonemia_secreted, cirrhosis_liver
+hypoxia_muscle, high_intensity_exercise_secreted
+insulin_resistance_secreted, (LECT2_secreted | (FGL1_secreted | (IL6_secreted | (TNF_secreted | (IL1B_secreted | (ADIPOQ_secreted | RETN_secreted))))))
+isoleucin_liver, isoleucin_secreted
+isoleucine_enterocyte, isoleucine_intestinallumen
+isoleucine_intestinallumen, ((oligopeptides_intestinallumen & Carboxypeptidase_A_intestinallumen) | ((oligopeptides_intestinallumen & CPA1_intestinallumen) | ((oligopeptides_intestinallumen & CPA2_intestinallumen) | (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen))))
+isoleucine_muscle, isoleucine_secreted
+isoleucine_secreted, (!cirrhosis_liver & isoleucine_enterocyte)
+ketogenesis_liver, (!INS_secreted & GCG_secreted)
+ketolysis_muscle, !(ATP_muscle | Acetyl_CoA_muscle)
+leucine_enterocyte, leucine_intestinallumen
+leucine_intestinallumen, ((oligopeptides_intestinallumen & Carboxypeptidase_A_intestinallumen) | ((oligopeptides_intestinallumen & CPA1_intestinallumen) | ((oligopeptides_intestinallumen & CPA2_intestinallumen) | (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen))))
+leucine_liver, leucine_secreted
+leucine_muscle, leucine_secreted
+leucine_secreted, (!cirrhosis_liver & leucine_enterocyte)
+lipogenesis_liver, !(BAIBA_secreted | (GH_secreted | Fatty_Acids_liver))
+lysine_enterocyte, lysine_intestinallumen
+lysine_intestinallumen, ((oligopeptides_intestinallumen & Aminopeptidase_intestinallumen) | (oligopeptides_intestinallumen & CPB1_intestinallumen))
+lysine_liver, lysine_secreted
+lysine_secreted, lysine_enterocyte
+mTORC1_muscle, (AKT1_muscle | (leucine_muscle | (valine_muscle | (isoleucine_muscle | (PUFA_muscle | VDR_muscle)))))
+manganese_liver, cirrhosis_liver
+methionine_enterocyte, methionine_intestinallumen
+methionine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+methionine_liver, methionine_secreted
+methionine_secreted, methionine_enterocyte
+mitochondrial_activity_muscle, (FFAR2_muscle | FFAR3_muscle)
+mitochondrial_desintegrety_muscle, (!(PPARGC1A_muscle | FNDC5_secreted) & (ROS_muscle | (IL6_secreted | (TNF_secreted | (IL1B_secreted | (TNFR_muscle | STAT3_muscle))))))
+n_3_PUFAs_muscle, (EPA_secreted | DHA_secreted)
+nfkb_pathway_liver, cirrhosis_liver
+oligopeptides_intestinallumen, ((polypeptides_intestinallumen & Trypsin_intestinallumen) | ((polypeptides_intestinallumen & PRSS1_intestinallumen) | ((polypeptides_intestinallumen & PRSS2_intestinallumen) | ((polypeptides_intestinallumen & PRSS3_intestinallumen) | ((polypeptides_intestinallumen & Chymotrypsin_intestinallumen) | ((polypeptides_intestinallumen & CTRB1_intestinallumen) | ((polypeptides_intestinallumen & CTRB2_intestinallumen) | ((polypeptides_intestinallumen & Elastase_intestinallumen) | ((polypeptides_intestinallumen & CELA1_intestinallumen) | ((polypeptides_intestinallumen & CELA2A_intestinallumen) | ((polypeptides_intestinallumen & CELA2B_intestinallumen) | ((polypeptides_intestinallumen & CELA3A_intestinallumen) | (polypeptides_intestinallumen & CELA3B_intestinallumen)))))))))))))
+ornithine_enterocyte, (arginine_enterocyte | glutamate_enterocyte)
+ornithine_liver, ((glycin_liver & GATM_liver) | ((arginine_liver & urea_cycle_enzymes_liver) | ((arginine_liver & OTC_liver) | (arginine_liver & ARG_liver))))
+ornithine_secreted, (ornithine_enterocyte | citrulline_enterocyte)
+oxidative_phosphorylation_muscle, !(mitochondrial_desintegrety_muscle | hypoxia_muscle)
+palmitate_secreted, Fatty_Acids_enterocyte
+phenylalanin_liver, phenylalanin_secreted
+phenylalanine_enterocyte, phenylalanine_intestinallumen
+phenylalanine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+phenylalanine_secreted, (cirrhosis_liver | phenylalanine_enterocyte)
+polypeptides_intestinallumen, ((Proteins_intestinallumen & Pepsin_intestinallumen) | ((Proteins_intestinallumen & PGA3_intestinallumen) | ((Proteins_intestinallumen & PGA4_intestinallumen) | (Proteins_intestinallumen & PGA5_intestinallumen))))
+portal_hypertension_secreted, cirrhosis_liver
+proline_enterocyte, proline_intestinallumen
+proline_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+proline_secreted, proline_enterocyte
+protein_synthesis_muscle, mTORC1_muscle
+proteolysis_muscle, (ubiquitin_proteasome_system_muscle | (FOXO1_muscle | (FOXO3_muscle | autophagy_muscle)))
+sarcopenia_muscle, (!anabolism_muscle & catabolism_muscle)
+serine_enterocyte, serine_intestinallumen
+serine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+serine_secreted, serine_enterocyte
+sibo_intestinallumen, cirrhosis_liver
+smad2_3_muscle, (ACVR2_muscle | TGFB1_secreted)
+tag_synthesis_liver, (INS_secreted | Fatty_Acids_liver)
+tca_by_bcaas_muscle, !alpha_KG_muscle
+threonine_enterocyte, threonine_intestinallumen
+threonine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+threonine_secreted, threonine_enterocyte
+tryptophan_enterocyte, tryptophan_intestinallumen
+tryptophan_intestinallumen, ((oligopeptides_intestinallumen & Aminopeptidase_intestinallumen) | (food_intake_intestinallumen & bacteria_intestinallumen))
+tryptophan_liver, tryptophan_secreted
+tryptophan_secreted, (cirrhosis_liver | tryptophan_enterocyte)
+tyrosin_liver, tyrosin_secreted
+tyrosine_enterocyte, tyrosine_intestinallumen
+tyrosine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+tyrosine_secreted, tyrosine_enterocyte
+ubiquitin_proteasome_system_muscle, (!IL15_secreted & (smad2_3_muscle | (NFKB_muscle | (ethanol_muscle | (IL6_secreted | (glucocorticoids_muscle | TRIM63_muscle))))))
+urea_liver, (!cirrhosis_liver & ((arginine_liver & urea_cycle_enzymes_liver) | ((arginine_liver & OTC_liver) | (arginine_liver & ARG_liver))))
+urea_secreted, urea_liver
+usage_of_aa_liver, !ATP_liver
+v_1_methylhistidine_enterocyte, v_1_methylhistidine_intestinallumen
+v_1_methylhistidine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+v_1_methylhistidine_secreted, v_1_methylhistidine_enterocyte
+v_2_Aminohexanedioic_acid_enterocyte, (v_2_Aminohexanedioic_acid_intestinallumen | (EPA_intestinallumen & bile_salt_intestinallumen))
+v_2_Aminohexanedioic_acid_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+v_2_Aminohexanedioic_acid_secreted, v_2_Aminohexanedioic_acid_enterocyte
+v_2_aminobutanoic_acid_enterocyte, v_2_aminobutanoic_acid_intestinallumen
+v_2_aminobutanoic_acid_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+v_2_aminobutanoic_acid_secreted, v_2_aminobutanoic_acid_enterocyte
+v_3_methylhistidine_enterocyte, v_3_methylhistidine_intestinallumen
+v_3_methylhistidine_intestinallumen, (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen)
+v_3_methylhistidine_secreted, v_3_methylhistidine_enterocyte
+valine_enterocyte, valine_intestinallumen
+valine_intestinallumen, ((oligopeptides_intestinallumen & Carboxypeptidase_A_intestinallumen) | ((oligopeptides_intestinallumen & CPA1_intestinallumen) | ((oligopeptides_intestinallumen & CPA2_intestinallumen) | (oligopeptides_intestinallumen & Aminopeptidase_intestinallumen))))
+valine_muscle, valine_secreted
+valine_secreted, (!cirrhosis_liver & valine_enterocyte)
+vldl_production_liver, (!cirrhosis_liver & !INS_secreted)
