@@ -1,4 +1,4 @@
-# \[295\] MACROPHAGE-DIFFERENTIATION
+# \[297\] MACROPHAGE-DIFFERENTIATION
 
  - Variables: 19
  - Inputs: 10
@@ -22,7 +22,7 @@ The 19 non-input update rules were converted to `source.bnet` without logical ch
 ### Model citation
 
 ```
-@article{bbm-295,
+@article{bbm-297,
   title={Cyclic attractors are critical for macrophage differentiation, heterogeneity, and plasticity},
   author={Ordaz-Arias, Manuel Azaid and Díaz-Alvarez, Laura and Zúñiga, Joaquín and Martinez-Sánchez, Mariana Esther and Balderas-Martínez, Yalbi Itzel},
   journal={Frontiers in Molecular Biosciences},
