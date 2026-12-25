@@ -1,0 +1,29 @@
+{
+    "id": 293,
+    "name": "PREIMPLANTATION-EMBRYO-MEDIUM-TE",
+    "url-publication": "https://hal.science/hal-04206397",
+    "url-model": "https://github.com/mathieubolteau/scRNA2BoNI/blob/480b7c27671a111ed6adc94e6528864109180dc5/ISBRA_2023_Supp/medium_late_TE_discrimination/raw_results/raw_results.zip",
+    "keywords": [
+        "curated"
+    ],
+    "variables": 6,
+    "variable-names": [
+        "v_JUN",
+        "v_MYB",
+        "v_MYC",
+        "v_MYC_Max",
+        "v_SMAD3_SMAD4_JUN_FOS"
+    ],
+    "inputs": 3,
+    "input-names": [
+        "v_E2F1",
+        "v_EGR1",
+        "v_SMAD3"
+    ],
+    "output-names": [
+        "v_PSAT1"
+    ],
+    "regulations": 8,
+    "notes": "### Source\n\nThe paper reports a family of two inferred Boolean networks for the medium TE trophectoderm stage. This entry is row 1 of `medium_TE/networks.csv` in the supplementary `raw_results.zip` archive. The published row reports MSE 0.1420978807073762 and Caspo size 8.\n\nThe selected mappings are retained in `logical_rules.txt`, and the complete family table is retained as `source.raw.networks.csv`. Only this representative is included as a separate BBM model; the other published variants remain available in the raw table.\n\n### Modifications\n\nThe selected mappings were converted to `source.bnet` using `convert_sciborg_to_bnet.py`: `+` inside a mapping denotes AND, mappings targeting the same variable are OR-ed, and `/` and `-` in variable names were replaced by `_`. Input variables without update rules are left free, following the dataset convention. No other logical changes were made.\n",
+    "bib": "@inproceedings{bbm-293,\n  title={Inferring Boolean Networks from Single-Cell Human Embryo Datasets},\n  author={Bolteau, Mathieu and Bourdon, J{\\'e}r{\\'e}mie and David, Laurent and Guziolowski, Carito},\n  booktitle={Bioinformatics Research and Applications},\n  series={Lecture Notes in Computer Science},\n  pages={431--441},\n  publisher={Springer Nature Singapore},\n  year={2023},\n  doi={10.1007/978-981-99-7074-2_34},\n  note={HAL Id: hal-04206397}\n}\n"
+}
