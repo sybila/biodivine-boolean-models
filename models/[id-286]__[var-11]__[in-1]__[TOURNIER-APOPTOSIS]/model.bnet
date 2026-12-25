@@ -1,0 +1,12 @@
+targets,factors
+v_A20a, (v_TNF & v_NFkBnuc)
+v_C3a, (!v_IAP & v_C8a)
+v_C8a, ((v_T2 & !v_CARP) | (!v_CARP & v_C3a))
+v_CARP, ((!v_TNF & v_NFkB) | ((!v_TNF & !v_C3a) | (v_NFkBnuc & !v_C3a)))
+v_FLIP, v_NFkBnuc
+v_IAP, ((!v_TNF & v_NFkBnuc) | ((!v_TNF & !v_C3a) | (v_NFkBnuc & !v_C3a)))
+v_IKKa, (v_TNF & (!v_C3a & !v_A20a))
+v_IkB, ((!v_TNF & v_NFkBnuc) | ((!v_TNF & !v_IKKa) | (v_NFkBnuc & !v_IKKa)))
+v_NFkB, !v_IkB
+v_NFkBnuc, (v_NFkB & !v_IkB)
+v_T2, (v_TNF & !v_FLIP)
