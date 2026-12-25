@@ -1,0 +1,52 @@
+{
+    "id": 311,
+    "name": "STOCHASTIC-BOOLEAN-DEATH-SIGNALING-MCF75C",
+    "url-publication": "https://doi.org/10.64898/2026.09.05.749284",
+    "url-model": "https://github.com/Ktaoma/Stochastic-Boolean-Model-of-Death-Signaling-in-MCF7-5C-Predicts-Cell-Death-Inducers-and-Inhibitors/tree/e17f4a54c31b9ec3d216f6dc7fbb5080cb27b3d4",
+    "keywords": [
+        "curated",
+        "repaired"
+    ],
+    "variables": 27,
+    "variable-names": [
+        "v_AKT",
+        "v_ATF4",
+        "v_ATG14",
+        "v_BAX",
+        "v_BCL2",
+        "v_BIM",
+        "v_CASP7",
+        "v_CASP8",
+        "v_CASP9",
+        "v_CEBPB",
+        "v_CHOP",
+        "v_CYCS",
+        "v_EIF2A",
+        "v_ERK",
+        "v_ESR1",
+        "v_FADD",
+        "v_MAPK8",
+        "v_MTORC1",
+        "v_MYC",
+        "v_NFKB",
+        "v_PERK",
+        "v_PI3K",
+        "v_STAT3",
+        "v_TNFA",
+        "v_TNFR1"
+    ],
+    "inputs": 4,
+    "input-names": [
+        "v_E2",
+        "v_GL",
+        "v_PP1",
+        "v_SRC"
+    ],
+    "output-names": [
+        "v_BECLIN1",
+        "v_CCND1"
+    ],
+    "regulations": 55,
+    "notes": "### Source\n\nThe preprint (DOI `10.64898/2026.09.05.749284`) defines 29 protein update functions as `Heav(W_i)`, where `W_i` is a weighted sum of Boolean regulators. `source.raw.pdf` is an unmodified copy of the preprint. `source.raw.MCF75C_Simulation.ipynb` is an unmodified copy of the authors' executable simulator at commit `e17f4a54c31b9ec3d216f6dc7fbb5080cb27b3d4`; its calibrated coefficients are `k1`-`k88`. The BNET follows this executable parameterization, as detailed below. Variable names in `source.bnet` are normalized to uppercase BNET-compatible names; `EIF2A` denotes phosphorylated eIF2\u03b1, `BECLIN1` denotes BECN1, `NFKB` denotes NF\u03baB, and `TNFA` denotes TNF\u03b1.\n\n### Source discrepancies\n\nThe preprint's S2 table and the executable notebook differ in six Heaviside coefficients (signs shown as used in the weighted sums):\n\n- CCND1 baseline: preprint `-0.5`, notebook `k18 = -0.9`.\n- EIF2A baseline: preprint `+0.5`, notebook `k30 = +0.9`; PERK coefficient: preprint `2.5`, notebook `k31 = 3.5`.\n- BIM baseline: preprint `-0.5`, notebook `k46 = -0.9`.\n- BAX baseline: preprint `-0.5`, notebook `k55 = -0.6`.\n- CYCS baseline: preprint `-0.5`, notebook `k78 = -0.9`.\n\nThe executable notebook was used because the preprint's EIF2A values, together with the constitutively active PP1 rule, make EIF2A inactive and contradict the paper's PERK-to-eIF2\u03b1 signaling description. The preprint and notebook are both retained for reference; no attempt was made to reconcile the stochastic or continuous parameters, which are outside the BNET.\n\n### Conversion and omitted dynamics\n\n- Each weighted Heaviside rule from the executable notebook was converted to an equivalent minimized Boolean sum-of-products expression, using `Heav(x) = 0` for `x <= 0` and `1` otherwise. Every converted rule was checked against its weighted rule over all regulator valuations (180 valuations in total).\n- `E2` and `GL` are free inputs. `GL` is the Boolean threshold of the continuous global protein-loading variable, not one of the 29 proteins. The continuous loading dynamics, its threshold crossing, and the time-dependent E2 treatment are therefore not represented; `PERK` retains the published Boolean dependence `GL | PERK`.\n- The weighted rules for `SRC` and `PP1` simplify to constant `true`. They are explicit `true` functions in `source.bnet`; the dataset's canonical input handling makes regulator-free nodes free inputs in the generated files. Fix `SRC = 1` and `PP1 = 1` when reproducing the unperturbed simulations, and set `E2` and `GL` to the desired condition-specific values.\n- Stochastic asynchronous variable selection, propensities, gamma-distributed delays, continuous protein loading, and the sigmoid death readout are simulation semantics or non-Boolean outputs and are not encoded in the BNET. The notebook's commented-out time-50 PI3K inhibition (`pi3k = 0`, `k1 = -10`) and other treatment-specific perturbations are also not encoded; E2 remains a free input. The 29 protein update functions themselves are retained.\n\n### Verification\n\n- All 29 converted update rules were exhaustively compared with the notebook's weighted Heaviside rules (180 valuations), and all 88 notebook coefficients were cross-checked against an independent index mapping.\n- The source was parsed with AEON and checked as an asynchronous graph; the dataset export was generated with `sync.py 311`.\n",
+    "bib": "@article{bbm-311,\n  title={Stochastic Boolean Model of Death Signaling in MCF7:5C Predicts Cell Death Inducers and Inhibitors},\n  author={Taoma, Kittisak and Laomettachit, Teeraphan and Sengupta, Surojeet and Wang, Yue and Clarke, Robert and Kraikivski, Pavel},\n  journal={bioRxiv},\n  year={2026},\n  note={Posted September 10, 2026},\n  doi={10.64898/2026.09.05.749284}\n}\n"
+}
