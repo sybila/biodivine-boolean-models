@@ -1,0 +1,46 @@
+{
+    "id": 295,
+    "name": "DLX6-AS1-MIR-16-CELL-DEATH",
+    "url-publication": "https://doi.org/10.1016/j.ncrna.2023.08.003",
+    "url-model": "https://github.com/GuptaShan/Boolean-model-of-Cell-Death",
+    "keywords": [
+        "ginsim",
+        "curated"
+    ],
+    "variables": 24,
+    "variable-names": [
+        "v_AKT",
+        "v_AMPK",
+        "v_ATM",
+        "v_BAX",
+        "v_BCL2",
+        "v_BMI1",
+        "v_CDK2_CycE",
+        "v_CDK46_CycD",
+        "v_Caspase3",
+        "v_Cdc25A",
+        "v_DLX6_AS1",
+        "v_DRAM1",
+        "v_E2F1",
+        "v_Mdm2",
+        "v_PUMA",
+        "v_RB",
+        "v_ULK1",
+        "v_mTORC1",
+        "v_mTORC2",
+        "v_miR_16",
+        "v_p53"
+    ],
+    "inputs": 1,
+    "input-names": [
+        "v_Stress_Signals"
+    ],
+    "output-names": [
+        "v_APOPTOSIS",
+        "v_AUTOPHAGY",
+        "v_PROLIFERATION"
+    ],
+    "regulations": 60,
+    "notes": "### Source\n\nThe authors provide their model in the GitHub repository linked in the paper's Code Availability section. `source.raw.ginml` is an unmodified copy of `Cell death Boolean Model.ginml` from that repository. `source.supplementary.pdf` is Supplementary Table S1 from the open-access article (PMC10520667).\n\n### Modifications\n\nThe model was converted from GINML to `source.aeon`. The GINML auto-regulation of `Stress_Signals` and its identity update were removed so that `Stress_Signals` is represented as a free input, following the dataset convention. No other update rules were changed. Every transcribed update rule was checked exhaustively against all parameter rows in the GINML file.\n\n### Source discrepancies\n\nSupplementary Table S1 prints the BMI1 rule as `E2F1 AND NOT miR-16`, whereas the GINML parameter truth table corresponds to `E2F1 OR NOT miR_16`. The AEON source preserves the authors' GINML model. The supplementary BCL2 rule also mentions `miR-145` once, but its description and the GINML file use miR-16; the AEON source preserves `miR_16`.\n",
+    "bib": "@article{bbm-295,\n  title={The lncRNA DLX6-AS1/miR-16-5p axis regulates autophagy and apoptosis in non-small cell lung cancer: A Boolean model of cell death},\n  author={Gupta, Shantanu and Silveira, Daner A. and Mombach, Jos{\\'e} Carlos M. and Hashimoto, Ronaldo F.},\n  journal={Non-coding RNA Research},\n  volume={8},\n  number={4},\n  pages={605--614},\n  year={2023},\n  publisher={Elsevier},\n  doi={10.1016/j.ncrna.2023.08.003}\n}\n"
+}
