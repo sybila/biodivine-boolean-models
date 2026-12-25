@@ -1,0 +1,30 @@
+ATM, DNA_Damage & (!HDAC1 | !Wip1 | E2F1 | !BMI1)
+p38MAPK, ATM & !Wip1
+Mdm2, (!Wip1 | p53) & !ATM & !miR145
+p53, (ATM & !KLF4) | (!Mdm2 & p38MAPK & !HDAC1 & !MALAT1)
+p53_A, !Sirt_1 & !p53_K & (p53 | !p53_INP1)
+p53_K, !p53_A & (!Sirt_1 | !Wip1) & p53
+p53_INP1, p53_A | p53_K
+MALAT1, Sp1
+miR145, p53 & !MALAT1 & !BMI1
+Myc, (E2F1 | p38MAPK | !p21) & !RB & !miR145
+Sp1, (BMI1 & Myc) | !miR145
+BMI1, Myc | E2F1
+KLF4, !miR145 | (E2F1 & !HDAC1 & p53)
+p21, p53_A | (!HDAC1 & !Myc & !BMI1 & !Caspase3 & p38MAPK)
+Wip1, p53_A & !miR145
+Cdc25A, !ATM & !p38MAPK
+cdk46_CycD, Cdc25A & !miR145 & !p21
+cdk2_CycE, Cdc25A & E2F1 & !p21
+RB, !cdk46_CycD & !cdk2_CycE
+E2F1, (!RB & ((Cdc25A & ATM) | !Sirt_1)) | MALAT1 | Myc
+Sirt_1, E2F1 & !miR145 & !HDAC1
+HDAC1, !Sirt_1 & !DNA_Damage
+PUMA, p53_K
+BCL2, !PUMA & !miR145
+BAX, p53_K & (!BCL2 | !KLF4)
+Caspase3, !(BCL2 & p21) & BAX
+Senescence, p53_A & p21 & !Myc
+Apoptosis, Caspase3
+Drug_Resistance, MALAT1 & RB
+Proliferation, cdk2_CycE & !p53
