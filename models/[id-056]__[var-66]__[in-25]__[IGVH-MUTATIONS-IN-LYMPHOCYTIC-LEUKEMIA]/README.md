@@ -40,6 +40,12 @@ Additionally, the regulatory graph was modified to ensure consistency with the u
  - Regulation `TNF (S_51) -> PRF1 (S_82)` marked as non-essential.
  - Regulation `TGFBR3 (S_61) -> ALOX5 (S_86)` marked as non-essential.
 
+### AEON v2 migration
+
+The following regulations were changed from `dual` to `unknown` because their update functions do not satisfy the dual (non-monotonic) constraint:
+
+ - `BMI1 -> PTEN`
+
 
 ### Model citation
 

@@ -1,3 +1,4 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
 v_FYN -> v_ABL1
 v_LCK_activity -> v_ABL1
 v_f_PRDX1 -| v_ABL1
@@ -274,10 +275,10 @@ v_PI3K_b1 -> v_PI3K_b2
 v_TXK -> v_PI3K_b2
 v_DAG -| v_PIP2
 v_IP3 -| v_PIP2
-v_PI3K_b1 -? v_PIP2
+v_PI3K_b1 -* v_PIP2
 v_PIP2 -> v_PIP2
-v_PIP3 -? v_PIP2
-v_PLCG1 -? v_PIP2
+v_PIP3 -* v_PIP2
+v_PLCG1 -* v_PIP2
 v_PTEN -> v_PIP2
 v_INPP5D -| v_PIP3
 v_PI3K_b1 -> v_PIP3
@@ -355,10 +356,10 @@ v_BCL2L1 -> v_Survival
 v_Caspase9 -| v_Survival
 v_IL2 -> v_Survival
 v_PTPN11 -| v_TCRalphabeta
-v_i_pMHCII_affinity -? v_TCRalphabeta
+v_i_pMHCII_affinity -* v_TCRalphabeta
 v_i_pMHCII_agonist -> v_TCRalphabeta
 v_i_pMHCII_binding -> v_TCRalphabeta
-v_i_pMHCII_dose -? v_TCRalphabeta
+v_i_pMHCII_dose -* v_TCRalphabeta
 v_f_BAT3 -| v_TIM3
 v_f_Th1 -> v_TIM3
 v_i_LGALS9 -> v_TIM3

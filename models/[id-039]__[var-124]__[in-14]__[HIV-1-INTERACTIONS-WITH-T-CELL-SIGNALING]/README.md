@@ -30,6 +30,15 @@ The following regulations were modified to ensure the update functions are consi
  - Regulation `PXN (S_54) -> MAP4K1_Hpk1 (S_131)` marked as non-essential.
  - Regulation `PTK2B_Pyk2 (S_115) -> MAP4K1_Hpk1 (S_131)` marked as non-essential.
 
+### AEON v2 migration
+
+The following regulations were changed from `dual` to `unknown` because their update functions do not satisfy the dual (non-monotonic) constraint:
+
+ - `PAK -> BAD`
+ - `gp120 -> LCK`
+ - `gp160 -> CD4`
+
+
 ### Model citation
 
 ```

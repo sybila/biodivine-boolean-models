@@ -16,7 +16,7 @@ import json
 import random
 import argparse
 
-format_choices = ["bnet", "aeon", "sbml", "bma", "booleannet"]
+format_choices = ["bnet", "aeon", "aeon-v2", "sbml", "bma", "booleannet"]
 input_choices = ["true", "false", "identity", "free", "random"]
 graph_choices = ["original", "inferred"]
 filter_help_text = """Enter filter expression satisfied by the desired models [default: no filter].
@@ -47,7 +47,7 @@ while True:
 	if args.format is not None:
 		user_format = args.format
 	else:
-		print("Choose model format [aeon/bnet/sbml/bma/booleannet; default: aeon]")
+		print("Choose model format [aeon/aeon-v2/bnet/sbml/bma/booleannet; default: aeon]")
 		print(BOLD, end="")
 		user_format = input().lower()
 		print(ENDC, end="")
@@ -148,7 +148,8 @@ model_directories.sort()
 model_directories = list(filter(lambda d: isdir("models/"+d), model_directories))
 
 def check_filter(filter, model_dir):
-	model = BooleanNetwork.from_aeon(Path(f"models/{model_dir}/model.aeon").read_text())	
+	model_file = "model.v2.aeon" if FORMAT == "aeon-v2" or GRAPH == "inferred" else "model.aeon"
+	model = BooleanNetwork.from_aeon(Path(f"models/{model_dir}/{model_file}").read_text())
 	variables = []
 	inputs = []
 	regulations = []
@@ -240,7 +241,8 @@ meta_csv_summary = "ID, name, variables, inputs, regulations\n"
 for model_dir in model_directories:
 	if check_filter(FILTER, model_dir):
 		print(f" > Outputting {model_dir}")
-		model = BooleanNetwork.from_aeon(Path(f"models/{model_dir}/model.aeon").read_text())
+		model_file = "model.v2.aeon" if FORMAT == "aeon-v2" or GRAPH == "inferred" else "model.aeon"
+		model = BooleanNetwork.from_aeon(Path(f"models/{model_dir}/{model_file}").read_text())
 
 		metadata = {}
 		with open(f"models/{model_dir}/metadata.json") as file:

@@ -33,3 +33,64 @@ The following changes have been made to make sure the regulatory graph is consis
  - Regulation `Fak (S_121) -> Csk (S_243)` set as non-essential.
  - Regulation `Src (S_190) -> Csk (S_243)` set as non-essential.
  - Regulation `Spry2 (S_78) -> Cbl_RTK (S_245)` sign set to `unknown`.
+
+### AEON v2 migration
+
+The following regulations were changed from `dual` to `unknown` because their update functions do not satisfy the dual (non-monotonic) constraint:
+
+ - `ARF -> PLD`
+ - `CaM -> IP3R1`
+ - `Cdc42 -> Cdc42`
+ - `Crk -> WASP`
+ - `DOCK180 -> Rac`
+ - `EGFR_EGFR -> PP2A`
+ - `EGFR_EGFR_EGF_CCP -> PP2A`
+ - `EGFR_EGFR_EGF_CCV -> PP2A`
+ - `EGFR_EGFR_EGF_End -> PP2A`
+ - `EGFR_EGFR_EGF_MVB -> PP2A`
+ - `EGFR_EGFR_EGF_PM -> PP2A`
+ - `EGFR_EGFR_TGFa_CCP -> PP2A`
+ - `EGFR_EGFR_TGFa_CCV -> PP2A`
+ - `EGFR_EGFR_TGFa_End -> PP2A`
+ - `EGFR_EGFR_TGFa_PM -> PP2A`
+ - `EGFR_ErbB2 -> PP2A`
+ - `EGFR_ErbB3 -> PP2A`
+ - `EGFR_ErbB4 -> PP2A`
+ - `Ga_1213 -> Gbg_1213`
+ - `Gai -> Gbg_i`
+ - `Gaq -> Gbg_q`
+ - `Gaq -> PLC_B`
+ - `Gas -> Gbg_s`
+ - `Gbg_1213 -> Csk`
+ - `Gbg_i -> Csk`
+ - `Gbg_i -> Rac`
+ - `Gbg_q -> Csk`
+ - `Graf -> Cdc42`
+ - `ILK -> Integrins`
+ - `IP3 -> IP3R1`
+ - `IP3R1 -> IP3R1`
+ - `IQGAP1 -> Actin`
+ - `Nck -> Sos`
+ - `PAK -> Rac`
+ - `PIP2_45 -> ARF`
+ - `PKA -> Csk`
+ - `PKA -> IP3R1`
+ - `PKC -> PKC_primed`
+ - `PP2A -> PP2A`
+ - `Pix_Cool -> Cdc42`
+ - `Raf_DeP -> Raf_Rest`
+ - `RalBP1 -> Cdc42`
+ - `Ras -> Raf`
+ - `RasGRF_GRP -> Rac`
+ - `Src -> Src`
+ - `Tiam -> Rac`
+ - `alpha_1213L -> alpha_1213R`
+ - `alpha_1213R -> alpha_1213R`
+ - `alpha_iL -> alpha_iR`
+ - `alpha_iR -> alpha_iR`
+ - `alpha_qL -> alpha_qR`
+ - `alpha_qR -> alpha_qR`
+ - `alpha_sL -> alpha_sR`
+ - `alpha_sR -> alpha_sR`
+ - `p190RhoGAP -> Cdc42`
+ - `p190RhoGAP -> p190RhoGAP`
