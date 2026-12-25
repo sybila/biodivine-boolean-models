@@ -1,0 +1,35 @@
+targets, factors
+Smad158, BMP
+Smad23, TGFB | StrTGFB
+pSmad23, Smad23 & !Smad7 & !Smad6
+pSmad23Smad4, pSmad23 & Smad4
+pSmad158, Smad158 & !Smad7 & !Tmeff1
+pSmad158Smad4, pSmad158 & Smad4
+RAS, StrTGFB
+RAF, RAS
+MEK12, RAF | TRADD
+TRADD, TNF
+TRAF25_RIP, TRADD
+FADD, TRADD
+CASP810, FADD & !FLIP
+CASP37, CASP810 | CASP9
+IKK, (MEK12 | TRAF25_RIP) & !Smad7
+NFkB, IKK
+Bid, CASP810
+tBid, Bid
+JNK, TRAF25_RIP | DAXX
+DAXX, StrTGFB
+p53, JNK
+mBax_Bak, Bax_Bak & !mBclXL2
+mBclXL2, BclXL2 & !tBid
+CASP9, MOMP
+Tmeff1, pSmad23Smad4
+Smad6, pSmad158Smad4
+Smad7, NFkB
+FLIP, NFkB
+BclXL2, NFkB
+Bax_Bak, p53
+MOMP, mBax_Bak & !mBclXL2
+Apoptosis, CASP37 & !Cycle & !Differentiation
+Differentiation, pSmad158Smad4 & !Cycle & !Apoptosis
+Cycle, pSmad23Smad4 & !Differentiation & !Apoptosis
