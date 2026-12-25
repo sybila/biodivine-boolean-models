@@ -1,4 +1,4 @@
-# \[287\] STOCHASTIC-BOOLEAN-CELL-CYCLE-BUDDING-YEAST
+# \[289\] STOCHASTIC-BOOLEAN-CELL-CYCLE-BUDDING-YEAST
 
  - Variables: 15
  - Inputs: 3
@@ -26,7 +26,7 @@ Uniform asynchronous selection of variables and gamma-distributed update delays 
 ### Model citation
 
 ```
-@misc{bbm-287,
+@misc{bbm-289,
   title={Normal and Aberrant Cell Cycles Characterized by a Continuous-Time Stochastic Boolean Model of Cell Cycle Regulation in Budding Yeast},
   author={Taoma, Kittisak and Tyson, John J. and Laomettachit, Teeraphan and Kraikivski, Pavel},
   year={2024},
