@@ -1,4 +1,4 @@
-# \[295\] GAS5-DNA-DAMAGE-GASTRIC-CANCER
+# \[308\] GAS5-DNA-DAMAGE-GASTRIC-CANCER
 
  - Variables: 25
  - Inputs: 1
@@ -31,7 +31,7 @@ Using biodivine-aeon 1.3.5, forcing `p53=0` and `DNA_Damage=1` gives two fixed p
 ### Model citation
 
 ```
-@article{bbm-295,
+@article{bbm-308,
   title={Network analysis reveals that the tumor suppressor lncRNA GAS5 acts as a double-edged sword in response to DNA damage in gastric cancer},
   author={Gupta, Shantanu and Panda, Pritam Kumar and Luo, Wei and Hashimoto, Ronaldo F. and Ahuja, Rajeev},
   journal={Scientific Reports},
