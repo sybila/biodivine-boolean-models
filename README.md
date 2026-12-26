@@ -58,4 +58,10 @@ When working with the dataset, you may want to consider the following limitation
 - [ ] Extra metadata available in `.sbml` models is erased by the static analysis workflow ([Issue 60](https://github.com/sybila/biodivine-boolean-models/issues/60)).
 - [ ] In the future, we may incorporate more structural metadata; SCCs of the regulatory graph, feedback vertex set, positive/negative edges, etc. ([Issue 59](https://github.com/sybila/biodivine-boolean-models/issues/59)).
 
+### Auditing Boolean GINsim models
+
+Run `python3 check_ginsim.py MODEL.zginml` after installing the repository requirements. The checker reads the original `.ginml` or `.zginml` file and reports declared regulators that cannot change their target's update rule. It uses binary decision diagrams to analyze parameter tables and logical expressions. Add `--witnesses` to see an assignment that demonstrates each effective regulation.
+
+Use `--sbml EXPORT.sbml` to compare the update rules with a Boolean SBML-qual file that uses the same node IDs. The command exits with status 1 if the rules differ and 2 if it cannot analyze the inputs. Multivalued GINML currently returns status 2. The checker reports findings without modifying model files.
+
 > Copyright of all models belongs to their respective authors and/or publishers. All other information is provided as is for free reproduction.
