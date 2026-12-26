@@ -18,6 +18,8 @@ jobs:
         run: rm -rf models/*   
       - name: Run a fresh model sync.
         run: python3 sync.py
+      - name: Test the GINsim regulation checker.
+        run: python3 -m unittest discover -s tests
       - name: Check for changes
         id: check_changes
         run: |
