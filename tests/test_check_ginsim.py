@@ -233,9 +233,6 @@ EXPECTED_MULTIVALUED_INACTIVE = {
         ("PI3KAkt_H", "NfkB_H", "PI3KAkt_H:NfkB_H:1"),
         ("PI3KAkt_MK", "TGFb_MK", "PI3KAkt_MK:TGFb_MK:1"),
     },
-    "sources/179_MICROENVIRONMENT-CONTROL/source.ginsim.zginml": {
-        ("ITG_AB", "FA", "ITG_AB:FA"),
-    },
     "sources/182_BOOLEAN-CELL-CYCLE/source.ginsim.zginml": {
         ("p27_1", "E2F", "p27_1:E2F"),
     },
@@ -342,6 +339,12 @@ EXPECTED_CONFLICTS = {
     },
 }
 
+EXPECTED_UNDETERMINED = {
+    "sources/179_MICROENVIRONMENT-CONTROL/source.ginsim.zginml": {
+        ("ITG_AB", "FA", "ITG_AB:FA"),
+    },
+}
+
 
 class GinsimAuditTests(unittest.TestCase):
     def test_published_boolean_models(self):
@@ -370,22 +373,28 @@ class GinsimAuditTests(unittest.TestCase):
             multivalued = any(node.get("maxvalue", "1") != "1" for node in graph.findall("node"))
             if multivalued:
                 multivalued_files += 1
-                inactive, conflicts = audit_multivalued(path)
+                inactive, undetermined, conflicts = audit_multivalued(path)
                 expected = EXPECTED_MULTIVALUED_INACTIVE.get(relative, set())
             else:
                 boolean_files += 1
                 inactive = audit(*load_model(path))
                 expected = EXPECTED_INACTIVE.get(relative, set())
+                undetermined = []
                 conflicts = []
             seen.add(relative)
             with self.subTest(model=relative):
                 self.assertEqual(inactive, expected)
                 notes = (path.parent / "notes.md").read_text()
                 if multivalued:
+                    self.assertEqual(undetermined, EXPECTED_UNDETERMINED.get(relative, set()))
                     self.assertEqual(conflict_signature(conflicts), EXPECTED_CONFLICTS.get(relative, set()))
                     for source, target, edge_id in inactive:
                         self.assertIn(f"`{source} -> {target}`", notes)
                         self.assertIn(edge_id, notes)
+                    for source, target, edge_id in undetermined:
+                        self.assertIn(f"`{source} -> {target}`", notes)
+                        self.assertIn(edge_id, notes)
+                        self.assertIn("undetermined", notes)
                     for conflict in conflicts:
                         self.assertIn(str(conflict), notes)
                 else:
@@ -393,7 +402,12 @@ class GinsimAuditTests(unittest.TestCase):
                         self.assertIn(f"`{source} -> {target}`", notes)
         self.assertEqual(boolean_files, 42)
         self.assertEqual(multivalued_files, 52)
-        expected_paths = set(EXPECTED_INACTIVE) | set(EXPECTED_MULTIVALUED_INACTIVE) | set(EXPECTED_CONFLICTS)
+        expected_paths = (
+            set(EXPECTED_INACTIVE)
+            | set(EXPECTED_MULTIVALUED_INACTIVE)
+            | set(EXPECTED_CONFLICTS)
+            | set(EXPECTED_UNDETERMINED)
+        )
         self.assertEqual(expected_paths - seen, set())
 
     def test_confirmed_multivalued_examples(self):
@@ -418,7 +432,7 @@ class GinsimAuditTests(unittest.TestCase):
             with self.subTest(model=model_id):
                 source = next((ROOT / "sources").glob(f"{model_id}_*"))
                 path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
-                inactive, _ = audit_multivalued(path)
+                inactive, _, _ = audit_multivalued(path)
                 self.assertEqual(inactive, expected)
 
     def test_counterfactual_interaction_masks(self):
@@ -426,14 +440,22 @@ class GinsimAuditTests(unittest.TestCase):
             with self.subTest(model=model_id):
                 source = next((ROOT / "sources").glob(f"{model_id}_*"))
                 path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
-                inactive, _ = audit_multivalued(path)
+                inactive, _, _ = audit_multivalued(path)
                 self.assertNotIn(("Hb", "Kr", "Hb:Kr:2"), inactive)
 
         source = ROOT / "sources" / "196_T-LYMPHOCYTE-SPECIFICATION"
-        inactive, _ = audit_multivalued(source / "source.ginsim.zginml")
+        inactive, _, _ = audit_multivalued(source / "source.ginsim.zginml")
         self.assertIn(("Pu1", "Id3", "Pu1:Id3:2"), inactive)
         for target in ["HEB_gene", "Ikaros", "Myb"]:
             self.assertNotIn(("Pu1", target, f"Pu1:{target}:2"), inactive)
+
+    def test_conflicted_edge_is_undetermined(self):
+        source = ROOT / "sources" / "179_MICROENVIRONMENT-CONTROL"
+        inactive, undetermined, conflicts = audit_multivalued(source / "source.ginsim.zginml")
+        self.assertNotIn(("ITG_AB", "FA", "ITG_AB:FA"), inactive)
+        self.assertIn(("ITG_AB", "FA", "ITG_AB:FA"), undetermined)
+        self.assertTrue(conflicts)
+        self.assertIn("undetermined", (source / "notes.md").read_text())
 
     def test_conflicts_are_reported(self):
         cases = [("146", "Swe1"), ("179", "FA"), ("187", "Sox9"), ("188", "Sox9_p"), ("188", "Sox9_c")]
@@ -453,7 +475,7 @@ class GinsimAuditTests(unittest.TestCase):
     def test_identity_self_regulations_and_sbml_inputs(self):
         source = ROOT / "sources" / "194_VULVAR-PRECURSOR-CELLS"
         path = source / "source.ginsim.ginml"
-        inactive, _ = audit_multivalued(path)
+        inactive, _, _ = audit_multivalued(path)
         self.assertEqual(inactive, {("GAP1", "LET60", "GAP1:LET60")})
         notes = (source / "notes.md").read_text()
         self.assertIn("effective identity updates", notes)

@@ -376,6 +376,7 @@ class _MultivaluedTargetRule:
             valid_records.append((values, mask, output))
 
         inactive = set()
+        undetermined = set()
         for i, edge in enumerate(self.edges):
             effective = False
             for values, mask, output in valid_records:
@@ -390,8 +391,13 @@ class _MultivaluedTargetRule:
                     effective = True
                     break
             if not effective:
-                inactive.add(edge.get("id"))
-        return inactive, conflicts
+                if conflicts:
+                    # Missing a nonconflicting witness is not proof of
+                    # inactivity when relevant assignments are conflicts.
+                    undetermined.add(edge.get("id"))
+                else:
+                    inactive.add(edge.get("id"))
+        return inactive, undetermined, conflicts
 
 
 def audit_multivalued(path):
@@ -402,6 +408,8 @@ def audit_multivalued(path):
     other regulator levels and interaction states are held fixed.  Conflicting
     outputs in reachable assignments are returned separately and are not used
     as effectiveness witnesses; no maximum-level conflict resolution is done.
+    Edges without a nonconflicting witness in a conflict-bearing target are
+    returned as undetermined rather than inactive.
     """
     graph = read_graph(path)
     nodes = graph.findall("node")
@@ -411,18 +419,22 @@ def audit_multivalued(path):
         incoming[edge.get("to")].append(edge)
 
     inactive = set()
+    undetermined = set()
     conflicts = {}
     for node in nodes:
         target = node.get("id")
         rule = _MultivaluedTargetRule(node, incoming[target], levels)
-        inactive_ids, target_conflicts = rule.inactive_edge_ids()
+        inactive_ids, undetermined_ids, target_conflicts = rule.inactive_edge_ids()
         for conflict in target_conflicts:
             key = (conflict.target, tuple(sorted(conflict.levels.items())), conflict.mask, conflict.outputs)
             conflicts[key] = conflict
         for edge_id in inactive_ids:
             edge = next(edge for edge in incoming[target] if edge.get("id") == edge_id)
             inactive.add((edge.get("from"), target, edge_id))
-    return inactive, list(conflicts.values())
+        for edge_id in undetermined_ids:
+            edge = next(edge for edge in incoming[target] if edge.get("id") == edge_id)
+            undetermined.add((edge.get("from"), target, edge_id))
+    return inactive, undetermined, list(conflicts.values())
 
 
 def audit(context, aliases, declared, rules, witnesses=False):
@@ -485,17 +497,20 @@ def main():
         if any(node.get("maxvalue", "1") != "1" for node in graph.findall("node")):
             if args.witnesses or args.sbml:
                 raise ValueError("witnesses and explicit SBML comparison are only available for Boolean GINML")
-            inactive, conflicts = audit_multivalued(args.model)
+            inactive, undetermined, conflicts = audit_multivalued(args.model)
             for source, target, edge_id in sorted(inactive):
                 print(f"{source} -> {target} ({edge_id}): inactive")
+            for source, target, edge_id in sorted(undetermined):
+                print(f"UNDETERMINED: {source} -> {target} ({edge_id})")
             for conflict in conflicts:
                 print(f"CONFLICT: {conflict}", file=sys.stderr)
             total = len(graph.findall("edge"))
             print(
                 f"{len(graph.findall('node'))} nodes, {total} declared edges, "
-                f"{len(inactive)} inactive interactions, {len(conflicts)} rule conflicts (original GINML)"
+                f"{len(inactive)} inactive interactions, {len(undetermined)} undetermined interactions, "
+                f"{len(conflicts)} rule conflicts (original GINML)"
             )
-            return 2 if conflicts else 0
+            return 2 if conflicts or undetermined else 0
 
         context, aliases, declared, rules = load_model(args.model)
         inactive = audit(context, aliases, declared, rules, args.witnesses)

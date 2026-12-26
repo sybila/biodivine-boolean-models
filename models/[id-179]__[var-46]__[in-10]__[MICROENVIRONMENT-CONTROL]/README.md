@@ -12,9 +12,9 @@
 
 The model is provided without modifications.
 
-### Declared and effective regulators
+### Undetermined interactions
 
-The exact audit of the original GINML update rules found 1 inactive declared interaction: `ITG_AB -> FA` (`ITG_AB:FA`). Each listed interaction was checked by toggling it with the other regulator levels and interaction states held fixed.
+`ITG_AB -> FA` (`ITG_AB:FA`) is undetermined because its relevant assignments are rule conflicts and no nonconflicting witness proves inactivity. It is not classified as an inactive original edge.
 
 ### Rule conflicts
 
