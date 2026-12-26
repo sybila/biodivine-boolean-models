@@ -1,6 +1,7 @@
 """Audit declared regulators in GINsim models before export."""
 
 import argparse
+import itertools
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -86,6 +87,11 @@ def boolean_level(element, target):
 
 
 def load_model(path):
+    """Load the native Boolean GINML representation.
+
+    Multivalued files are handled separately by ``audit_multivalued`` using
+    their original update rules.
+    """
     graph = read_graph(path)
     nodes = graph.findall("node")
     names = [node.attrib["id"] for node in nodes]
@@ -120,129 +126,242 @@ def load_model(path):
     return context, aliases, declared, rules
 
 
-def _boolean_variable_mapping(nodes, network):
-    """Map GINML node IDs to variables in a Booleanized SBML network.
+def _parse_ginsim_expression(text):
+    """Parse the Boolean expression syntax used by GINML value elements."""
+    tokens = re.findall(r"[^\s!&|()]+|[!&|()]", text)
+    if not tokens:
+        # GINsim uses an empty expression for a constant-true rule.
+        return ("const", True)
+    position = 0
 
-    BioLQM/GINsim exports use ``_b1``, ``_b2``, ... for the components of a
-    multivalued node.  Some exports also normalize punctuation in identifiers
-    and spell an ``_out`` suffix as ``_output``.  Try the exact spelling first,
-    then those export conventions, rather than silently dropping an edge when
-    a name does not match literally.
-    """
-    names = set(network.variable_names())
-    mapping = {}
-    missing = set()
-    for node in nodes:
-        name = node.attrib["id"]
-        maxvalue = int(node.get("maxvalue", "1"))
-        if maxvalue < 1:
-            raise ValueError(f"{name}: expected a positive maximum level")
+    def parse_or():
+        nonlocal position
+        node = parse_and()
+        while position < len(tokens) and tokens[position] == "|":
+            position += 1
+            node = ("or", node, parse_and())
+        return node
 
-        bases = [name]
-        normalized = re.sub(r"[^A-Za-z0-9_]", "_", name)
-        if normalized not in bases:
-            bases.append(normalized)
-        if name.endswith("_out"):
-            output_name = f"{name[:-4]}_output"
-            if output_name not in bases:
-                bases.append(output_name)
+    def parse_and():
+        nonlocal position
+        node = parse_unary()
+        while position < len(tokens) and tokens[position] == "&":
+            position += 1
+            node = ("and", node, parse_unary())
+        return node
 
-        if maxvalue == 1:
-            for candidate in bases:
-                if candidate in names:
-                    mapping[name] = [candidate]
-                    break
-            else:
-                missing.add(name)
+    def parse_unary():
+        nonlocal position
+        if position < len(tokens) and tokens[position] == "!":
+            position += 1
+            return ("not", parse_unary())
+        return parse_primary()
+
+    def parse_primary():
+        nonlocal position
+        if position >= len(tokens):
+            raise ValueError("unexpected end of expression")
+        token = tokens[position]
+        position += 1
+        if token == "(":
+            node = parse_or()
+            if position >= len(tokens) or tokens[position] != ")":
+                raise ValueError("missing closing parenthesis")
+            position += 1
+            return node
+        if token in {"!", "&", "|", ")"}:
+            raise ValueError(f"unexpected token {token}")
+        if ":" in token:
+            name, level = token.rsplit(":", 1)
+            return ("eq", name, int(level))
+        if "#" in token:
+            name, level = token.rsplit("#", 1)
+            return ("eq", name, int(level))
+        # A bare multivalued operand means that at least one interaction from
+        # that regulator to this target is active.  The target-specific ranges
+        # are supplied when the expression is evaluated.
+        return ("bare", token)
+
+    result = parse_or()
+    if position != len(tokens):
+        raise ValueError(f"extra tokens in {text!r}")
+    return result
+
+
+def _eval_ginsim_expression(node, levels, bare_ranges):
+    op = node[0]
+    if op == "const":
+        return node[1]
+    if op == "or":
+        return _eval_ginsim_expression(node[1], levels, bare_ranges) or _eval_ginsim_expression(
+            node[2], levels, bare_ranges
+        )
+    if op == "and":
+        return _eval_ginsim_expression(node[1], levels, bare_ranges) and _eval_ginsim_expression(
+            node[2], levels, bare_ranges
+        )
+    if op == "not":
+        return not _eval_ginsim_expression(node[1], levels, bare_ranges)
+    if op == "eq":
+        return levels[node[1]] == node[2]
+    if op == "bare":
+        return any(minimum <= levels[node[1]] <= maximum for minimum, maximum in bare_ranges[node[1]])
+    raise ValueError(f"unknown expression operator {op}")
+
+
+def _expanded_ginsim_edges(graph):
+    """Expand level-specific ``effects`` edges into their declared interactions."""
+    for edge in graph.findall("edge"):
+        if "effects" not in edge.attrib:
+            yield edge
             continue
+        effects = re.findall(r"(\d+):([A-Za-z]+)", edge.get("effects", ""))
+        if not effects:
+            yield edge
+            continue
+        for level, sign in effects:
+            expanded = dict(edge.attrib)
+            expanded["id"] = f"{edge.get('id')}:{level}"
+            expanded["original_id"] = edge.get("id")
+            expanded["minvalue"] = level
+            expanded["maxvalue"] = level
+            expanded["sign"] = sign
+            yield expanded
 
-        for base in bases:
-            bits = [f"{base}_b{i}" for i in range(1, maxvalue + 1)]
-            if all(bit in names for bit in bits):
-                mapping[name] = bits
-                break
-        else:
-            missing.add(name)
-    return mapping, missing
+
+class _MultivaluedTargetRule:
+    """The exact update rule of one multivalued GINML target."""
+
+    def __init__(self, node, edges, levels):
+        self.node = node
+        self.target = node.attrib["id"]
+        self.levels = levels
+        self.identity = (
+            node.get("input", "").lower() in {"true", "1"}
+            and node.get("basevalue") is None
+            and not node.findall("parameter")
+            and not node.findall("value")
+        )
+        self.edges = list(edges)
+        sources = list(dict.fromkeys(edge.get("from") for edge in self.edges))
+        if self.identity and self.target not in sources:
+            sources.append(self.target)
+        self.variables = sources
+        self.source_index = {name: i for i, name in enumerate(sources)}
+        self.edge_indices = {edge.get("id"): i for i, edge in enumerate(self.edges)}
+        if len(self.edge_indices) != len(self.edges):
+            raise ValueError(f"{self.target}: duplicate edge IDs")
+        self.edge_aliases = {}
+        for i, edge in enumerate(self.edges):
+            original_id = edge.get("original_id")
+            if original_id and original_id not in self.edge_indices:
+                self.edge_aliases.setdefault(original_id, []).append(i)
+
+        self.edge_data = []
+        self.bare_ranges = {}
+        for edge in self.edges:
+            source = edge.get("from")
+            maximum_text = edge.get("maxvalue")
+            minimum = int(edge.get("minvalue", "1"))
+            maximum = (
+                levels[source]
+                if maximum_text is None or maximum_text in {"-1", "max"}
+                else int(maximum_text)
+            )
+            self.edge_data.append((self.source_index[source], minimum, maximum))
+            self.bare_ranges.setdefault(source, []).append((minimum, maximum))
+
+        self.parameter_outputs = {}
+        for parameter in node.findall("parameter"):
+            mask = 0
+            for edge_id in parameter.get("idActiveInteractions", "").split():
+                if edge_id in self.edge_indices:
+                    mask |= 1 << self.edge_indices[edge_id]
+                elif edge_id in self.edge_aliases:
+                    for index in self.edge_aliases[edge_id]:
+                        mask |= 1 << index
+                else:
+                    raise ValueError(f"{self.target}: unknown parameter edge {edge_id}")
+            value = int(parameter.attrib["val"])
+            # Overlapping rules are resolved in favour of the highest level.
+            self.parameter_outputs[mask] = max(value, self.parameter_outputs.get(mask, 0))
+        self.basevalue = int(node.get("basevalue", "0"))
+        self.expressions = [
+            (int(value.attrib["val"]), _parse_ginsim_expression(expression.attrib["str"]))
+            for value in node.findall("value")
+            for expression in value.findall("exp")
+        ]
+
+    def evaluate(self, values):
+        levels = dict(zip(self.variables, values))
+        mask = 0
+        for i, (source_index, minimum, maximum) in enumerate(self.edge_data):
+            level = values[source_index]
+            if minimum <= level <= maximum:
+                mask |= 1 << i
+        if self.identity:
+            return levels[self.target], mask
+
+        outputs = []
+        if mask == 0 and self.basevalue != 0:
+            outputs.append(self.basevalue)
+        if mask in self.parameter_outputs:
+            outputs.append(self.parameter_outputs[mask])
+        for value, expression in self.expressions:
+            if _eval_ginsim_expression(expression, levels, self.bare_ranges):
+                outputs.append(value)
+        return max(outputs, default=0), mask
+
+    def records(self):
+        ranges = [range(self.levels[name] + 1) for name in self.variables]
+        for values in itertools.product(*ranges):
+            output, mask = self.evaluate(values)
+            yield values, mask, output
+
+    def inactive_edge_ids(self):
+        """Find edges with no output-changing toggle in the raw truth table."""
+        records = list(self.records())
+        inactive = set()
+        for i, edge in enumerate(self.edges):
+            source_index = self.edge_data[i][0]
+            seen = {}
+            effective = False
+            for values, mask, output in records:
+                other_values = values[:source_index] + values[source_index + 1:]
+                other_mask = mask & ~(1 << i)
+                active = (mask >> i) & 1
+                key = (other_values, other_mask, active)
+                opposite = (other_values, other_mask, 1 - active)
+                if opposite in seen and any(previous != output for previous in seen[opposite]):
+                    effective = True
+                    break
+                seen.setdefault(key, set()).add(output)
+            if not effective:
+                inactive.add(edge.get("id"))
+        return inactive
 
 
-def _audit_booleanized_export(path, export_path, allow_missing=False):
-    """Return inactive GINML node pairs for one Boolean SBML export.
+def audit_multivalued(path):
+    """Audit declared interactions using the original multivalued GINML rules.
 
-    The returned mapping is used by the caller to distinguish variables that
-    were removed by a later export from names it simply cannot understand.
+    Every target is evaluated exhaustively over its regulator levels.  An edge
+    is effective only when toggling it, with other regulator levels and other
+    interaction states held fixed, can change the target's output level.
     """
     graph = read_graph(path)
     nodes = graph.findall("node")
-    network = BooleanNetwork.from_sbml(export_path.read_text())
-    mapping, missing = _boolean_variable_mapping(nodes, network)
-    if missing and not allow_missing:
-        raise ValueError(
-            f"{export_path}: cannot map GINML nodes to Boolean variables: {', '.join(sorted(missing))}"
-        )
-
-    by_name = {network.get_variable_name(variable): variable for variable in network.variables()}
-    inactive = set()
-    for edge in graph.findall("edge"):
-        source, target = edge.attrib["from"], edge.attrib["to"]
-        if source in missing or target in missing:
-            if allow_missing:
-                # The variable is absent from this later Boolean export, so the
-                # declared interaction cannot survive into that model.
-                inactive.add((source, target))
-            continue
-
-        effective = False
-        for target_name in mapping[target]:
-            target_variable = by_name[target_name]
-            function = network.get_update_function(target_variable)
-            if function is None:
-                continue
-            support = set(function.support_variables())
-            for source_name in mapping[source]:
-                source_variable = by_name.get(source_name)
-                if source_variable in support:
-                    effective = True
-                    break
-            if effective:
-                break
-        if not effective:
-            inactive.add((source, target))
-    return inactive, mapping, missing
-
-
-def audit_booleanized_exports(path):
-    """Audit a (possibly multivalued) GINML file using its Boolean exports.
-
-    ``source.booleanized.sbml`` is the direct Booleanization reference when it
-    is available.  ``source.sbml`` is also audited because sync.py uses it and
-    subsequent input normalization can remove additional regulations.  The
-    result is the union of confirmed inactive GINML source/target pairs.
-    """
-    booleanized_path = path.parent / "source.booleanized.sbml"
-    source_path = path.parent / "source.sbml"
-    if not booleanized_path.exists() and not source_path.exists():
-        raise ValueError("expected source.booleanized.sbml or source.sbml next to the GINML file")
+    levels = {node.get("id"): int(node.get("maxvalue", "1")) for node in nodes}
+    incoming = {name: [] for name in levels}
+    for edge in _expanded_ginsim_edges(graph):
+        incoming[edge.get("to")].append(edge)
 
     inactive = set()
-    booleanized_mapping = None
-    if booleanized_path.exists():
-        booleanized_inactive, booleanized_mapping, _ = _audit_booleanized_export(
-            path, booleanized_path, allow_missing=False
-        )
-        inactive.update(booleanized_inactive)
-
-    if source_path.exists():
-        if booleanized_mapping is None:
-            source_inactive, _, _ = _audit_booleanized_export(path, source_path, allow_missing=False)
-        else:
-            source_inactive, _, missing = _audit_booleanized_export(path, source_path, allow_missing=True)
-            unknown = missing - booleanized_mapping.keys()
-            if unknown:
-                raise ValueError(
-                    f"{source_path}: cannot map GINML nodes to Boolean variables: {', '.join(sorted(unknown))}"
-                )
-        inactive.update(source_inactive)
+    for node in nodes:
+        target = node.get("id")
+        rule = _MultivaluedTargetRule(node, incoming[target], levels)
+        for edge_id in rule.inactive_edge_ids():
+            edge = next(edge for edge in incoming[target] if edge.get("id") == edge_id)
+            inactive.add((edge.get("from"), target, edge_id))
     return inactive
 
 
@@ -306,11 +425,11 @@ def main():
         if any(node.get("maxvalue", "1") != "1" for node in graph.findall("node")):
             if args.witnesses or args.sbml:
                 raise ValueError("witnesses and explicit SBML comparison are only available for Boolean GINML")
-            inactive = audit_booleanized_exports(args.model)
-            for source, target in sorted(inactive):
-                print(f"{source} -> {target}: inactive")
+            inactive = audit_multivalued(args.model)
+            for source, target, edge_id in sorted(inactive):
+                print(f"{source} -> {target} ({edge_id}): inactive")
             total = len(graph.findall("edge"))
-            print(f"{len(graph.findall('node'))} nodes, {total} declared edges, {len(inactive)} inactive (Booleanized exports)")
+            print(f"{len(graph.findall('node'))} nodes, {total} declared edges, {len(inactive)} inactive interactions (original GINML)")
             return 0
 
         context, aliases, declared, rules = load_model(args.model)

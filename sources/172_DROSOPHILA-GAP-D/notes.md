@@ -4,4 +4,4 @@ The model is provided without modifications.
 
 ### Declared and effective regulators
 
-The Booleanization-aware audit of `source.ginsim.zginml` against `source.booleanized.sbml` and `source.sbml` found 4 inactive declared edges: `Gt -> Kr`; `Hb -> Kr`; `Kni -> Kr`; `Kr -> Hb`. These edges cannot affect the corresponding Boolean target updates and may be lost during Booleanization or subsequent input normalization.
+The exact audit of the original GINML update rules found 5 inactive declared interactions: `Gt -> Kr` (`Gt:Kr`); `Hb -> Kr` (`Hb:Kr:1`); `Hb -> Kr` (`Hb:Kr:2`); `Kni -> Kr` (`Kni:Kr`); `Kr -> Hb` (`Kr:Hb`). Each listed interaction was checked by toggling it with the other regulator levels and interaction states held fixed.

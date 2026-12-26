@@ -3,10 +3,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from check_ginsim import audit, audit_booleanized_exports, compare_sbml, load_model, read_graph
+from check_ginsim import audit, audit_multivalued, compare_sbml, load_model, read_graph
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,130 +149,154 @@ EXPECTED_INACTIVE = {
     },
 }
 
-# The multivalued sources are audited against both Boolean exports.  The union
-# includes regulations removed by the later source.sbml input normalization as
-# well as those already absent from source.booleanized.sbml.
+# Expected inactive interactions from exhaustive evaluation of the original
+# multivalued GINML rules.  Edge IDs distinguish level-specific interactions.
 EXPECTED_MULTIVALUED_INACTIVE = {
     "sources/085_REPROGRAMMING-TESTES-DERIVED-STEM-CELLS/source.raw.zginml": {
-        ("IGF1", "PI3K"),
-        ("PRDM14", "ETV5"),
-        ("Retinol", "PI3K"),
-        ("bFGF", "PI3K"),
+        ("IGF1", "PI3K", "IGF1:PI3K"),
+        ("PRDM14", "ETV5", "PRDM14:ETV5"),
+        ("Retinol", "PI3K", "Retinol:PI3K"),
+        ("bFGF", "PI3K", "bFGF:PI3K"),
     },
     "sources/146_BUDDING-YEAST-FAURE-2009/source.ginsim.zginml": {
-        ("Cln3", "BUD"),
+        ("Cln3", "BUD", "Cln3:BUD"),
+    },
+    "sources/151_TCR-REDOX-METABOLISM/source.ginsim.zginml": {
+        ("cGSH_GSSG", "cGR", "cGSH_GSSG:cGR:1"),
+        ("cTRX", "cTR", "cTRX:cTR:1"),
+        ("mGSH_GSSG", "mGR", "mGSH_GSSG:mGR:1"),
+        ("mTRX", "mTR", "mTRX:mTR:1"),
     },
     "sources/157_CONTROL-OF-TH-DIFFERENTATION/source.ginsim.zginml": {
-        ("IL10R", "STAT3"),
+        ("IL10R", "STAT3", "IL10R:STAT3"),
+    },
+    "sources/158_LAMBDA-PHAGE-LYSOGENY/source.ginsim.zginml": {
+        ("CI", "CI", "CI_CI_0"),
     },
     "sources/159_BUDDING-YEAST-CORE/source.ginsim.zginml": {
-        ("Cln3", "BUD"),
+        ("Cln3", "BUD", "Cln3:BUD"),
     },
     "sources/161_DIFFERENTIATION-OF-MONOCYTES/source.ginsim.zginml": {
-        ("AKT", "MEK1"),
-        ("AP1", "AP1"),
-        ("CEBPa", "CEBPa"),
-        ("CEBPb", "CEBPb"),
-        ("DUSP6", "ERK"),
-        ("ERK", "MEK1"),
-        ("JAK2", "CSF2R"),
-        ("SOCS", "STAT3"),
-        ("STAT6", "NFKB1_RelA"),
+        ("AKT", "MEK1", "AKT:MEK1"),
+        ("AP1", "AP1", "AP1:AP1"),
+        ("CEBPa", "CEBPa", "CEBPa:CEBPa"),
+        ("CEBPb", "CEBPb", "CEBPb:CEBPb"),
+        ("DUSP6", "ERK", "DUSP6:ERK"),
+        ("ERK", "MEK1", "ERK:MEK1"),
+        ("JAK2", "CSF2R", "JAK2:CSF2R"),
+        ("SOCS", "STAT3", "SOCS:STAT3"),
+        ("STAT6", "NFKB1_RelA", "STAT6:NFKB1_RelA"),
+    },
+    "sources/165_EGGSHELL-PATTERNING-PHENOMOENOLOGICAL/source.ginsim.zginml": {
+        ("EGF", "Roof", "EGF:Roof:2"),
     },
     "sources/168_DROSOPHILA-NOTCH-PATHWAY/source.ginsim.zginml": {
-        ("Bx42", "E_Spl"),
-        ("Su_H", "E_Spl"),
-        ("p300", "E_Spl"),
+        ("Bx42", "E_Spl", "Bx42:E_Spl"),
+        ("Su_H", "E_Spl", "Su_H:E_Spl"),
+        ("p300", "E_Spl", "p300:E_Spl"),
     },
     "sources/169_DROSOPHILA-GAP-A/source.ginsim.zginml": {
-        ("Gt", "Kni"),
-        ("Hb", "Gt"),
-        ("Hb", "Kni"),
-        ("Kr", "Hb"),
+        ("Gt", "Kni", "Gt:Kni"),
+        ("Hb", "Gt", "Hb:Gt"),
+        ("Hb", "Kni", "Hb:Kni"),
+        ("Hb", "Kr", "Hb:Kr:2"),
+        ("Kr", "Hb", "Kr:Hb"),
     },
     "sources/170_DROSOPHILA-GAP-B/source.ginsim.zginml": {
-        ("Gt", "Kni"),
-        ("Hb", "Gt"),
-        ("Hb", "Kni"),
-        ("Kr", "Hb"),
+        ("Gt", "Kni", "Gt:Kni"),
+        ("Hb", "Gt", "Hb:Gt"),
+        ("Hb", "Kni", "Hb:Kni"),
+        ("Hb", "Kr", "Hb:Kr:2"),
+        ("Kr", "Hb", "Kr:Hb"),
     },
     "sources/171_DROSOPHILA-GAP-C/source.ginsim.zginml": {
-        ("Hb", "Gt"),
-        ("Kr", "Hb"),
+        ("Hb", "Gt", "Hb:Gt"),
+        ("Hb", "Kr", "Hb:Kr:2"),
+        ("Kr", "Hb", "Kr:Hb"),
     },
     "sources/172_DROSOPHILA-GAP-D/source.ginsim.zginml": {
-        ("Gt", "Kr"),
-        ("Hb", "Kr"),
-        ("Kni", "Kr"),
-        ("Kr", "Hb"),
+        ("Gt", "Kr", "Gt:Kr"),
+        ("Hb", "Kr", "Hb:Kr:1"),
+        ("Hb", "Kr", "Hb:Kr:2"),
+        ("Kni", "Kr", "Kni:Kr"),
+        ("Kr", "Hb", "Kr:Hb"),
+    },
+    "sources/176_MYELOFIBROTIC-MICROENVIRONMENT/source.ginsim.zginml": {
+        ("PI3KAkt_H", "GSK3B_H", "PI3KAkt_H:GSK3B_H:1"),
+        ("PI3KAkt_H", "NfkB_H", "PI3KAkt_H:NfkB_H:1"),
+        ("PI3KAkt_MK", "TGFb_MK", "PI3KAkt_MK:TGFb_MK:1"),
     },
     "sources/182_BOOLEAN-CELL-CYCLE/source.ginsim.zginml": {
-        ("p27_1", "E2F"),
+        ("p27_1", "E2F", "p27_1:E2F"),
     },
     "sources/190_BRAF-TREATMENT-RESPONSE/source.ginsim.zginml": {
-        ("ERBB2", "ERBB3"),
+        ("ERBB2", "ERBB3", "ERBB2:ERBB3"),
     },
     "sources/191_SEGMENT-POLARITY-1-CELL/source.ginsim.zginml": {
-        ("En", "En"),
-        ("Nkd", "En"),
+        ("En", "En", "En:En"),
+        ("Nkd", "En", "Nkd:En"),
     },
     "sources/192_SEGMENT-POLARITY-6-CELL/source.ginsim.zginml": {
-        ("En1", "En1"),
-        ("En2", "En2"),
-        ("En3", "En3"),
-        ("En4", "En4"),
-        ("En5", "En5"),
-        ("En6", "En6"),
-        ("Nkd1", "En1"),
-        ("Nkd2", "En2"),
-        ("Nkd3", "En3"),
-        ("Nkd4", "En4"),
-        ("Nkd5", "En5"),
-        ("Nkd6", "En6"),
+        ("En1", "En1", "En1_En1_0"),
+        ("En2", "En2", "En2_En2_0"),
+        ("En3", "En3", "En3_En3_0"),
+        ("En4", "En4", "En4_En4_0"),
+        ("En5", "En5", "En5_En5_0"),
+        ("En6", "En6", "En6_En6_0"),
+        ("Nkd1", "En1", "Nkd1_En1_0"),
+        ("Nkd2", "En2", "Nkd2_En2_0"),
+        ("Nkd3", "En3", "Nkd3_En3_0"),
+        ("Nkd4", "En4", "Nkd4_En4_0"),
+        ("Nkd5", "En5", "Nkd5_En5_0"),
+        ("Nkd6", "En6", "Nkd6_En6_0"),
     },
     "sources/194_VULVAR-PRECURSOR-CELLS/source.ginsim.ginml": {
-        ("AAPX1", "AAPX1"),
-        ("ADSL1", "ADSL1"),
-        ("ALAG2", "ALAG2"),
-        ("GAP1", "LET60"),
+        ("GAP1", "LET60", "GAP1:LET60"),
     },
     "sources/195_CTLA4-PD1-CHECKPOINT-INHIBITORS/source.ginsim.zginml": {
-        ("ABL1", "ABL1"),
-        ("ABL1", "LAT"),
-        ("ABL1", "PLCG1_binding"),
-        ("ABL1", "ZAP70"),
-        ("CAMK2G", "CARD11"),
-        ("CBL", "LCK_activity"),
-        ("CREBBP", "FOS"),
-        ("CSK", "FYN"),
-        ("CTLA4", "AKT1"),
-        ("DGKA", "DAG"),
-        ("FYN", "LCK_activity"),
-        ("FYN", "PAG1"),
-        ("GAB2", "PTPN11"),
-        ("GRAP", "LAT"),
-        ("INF2", "LCK"),
-        ("LAT", "INPP5D"),
-        ("LIME1", "FYN"),
-        ("MAP4K1", "LCP2"),
-        ("MAP4K1", "MAPK1"),
-        ("PDCD1", "BCL2L1"),
-        ("PDCD1", "Th2"),
-        ("PIP2", "ABL1"),
-        ("PTPN22", "FYN"),
-        ("f_AKAP5", "Calcineurin"),
-        ("f_ROS", "DUSP1"),
-        ("f_ROS", "DUSP5"),
-        ("f_UNC119", "FYN"),
-        ("pY394LCK", "pY394LCK"),
+        ("ABL1", "ABL1", "ABL1:ABL1"),
+        ("ABL1", "LAT", "ABL1:LAT"),
+        ("ABL1", "PLCG1_binding", "ABL1:PLCG1_binding"),
+        ("ABL1", "ZAP70", "ABL1:ZAP70"),
+        ("CAMK2G", "CARD11", "CAMK2G:CARD11"),
+        ("CBL", "LCK_activity", "CBL:LCK_activity"),
+        ("CREBBP", "FOS", "CREBBP:FOS"),
+        ("CSK", "FYN", "CSK:FYN"),
+        ("CTLA4", "AKT1", "CTLA4:AKT1"),
+        ("DGKA", "DAG", "DGKA:DAG"),
+        ("FYN", "LCK_activity", "FYN:LCK_activity"),
+        ("FYN", "PAG1", "FYN:PAG1"),
+        ("GAB2", "PTPN11", "GAB2:PTPN11"),
+        ("GRAP", "LAT", "GRAP:LAT"),
+        ("INF2", "LCK", "INF2:LCK"),
+        ("LAT", "INPP5D", "LAT:INPP5D"),
+        ("LIME1", "FYN", "LIME1:FYN"),
+        ("MAP4K1", "LCP2", "MAP4K1:LCP2"),
+        ("MAP4K1", "MAPK1", "MAP4K1:MAPK1"),
+        ("PDCD1", "BCL2L1", "PDCD1:BCL2L1"),
+        ("PDCD1", "Th2", "PDCD1:Th2"),
+        ("PIP2", "ABL1", "PIP2:ABL1"),
+        ("PTPN22", "FYN", "PTPN22:FYN"),
+        ("f_AKAP5", "Calcineurin", "f_AKAP5:Calcineurin"),
+        ("f_ROS", "DUSP1", "f_ROS:DUSP1"),
+        ("f_ROS", "DUSP5", "f_ROS:DUSP5"),
+        ("f_UNC119", "FYN", "f_UNC119:FYN"),
+        ("pY394LCK", "pY394LCK", "pY394LCK:pY394LCK"),
+    },
+    "sources/196_T-LYMPHOCYTE-SPECIFICATION/source.ginsim.zginml": {
+        ("Pu1", "HEB_gene", "Pu1:HEB_gene:2"),
+        ("Pu1", "Id3", "Pu1:Id3:2"),
+        ("Pu1", "Ikaros", "Pu1:Ikaros:2"),
+        ("Pu1", "Myb", "Pu1:Myb:2"),
     },
     "sources/197_ANTERIOR-POSTERIOR-BOUNDARY/source.ginsim.zginml": {
-        ("CiA_4", "En_4"),
+        ("CiA_4", "En_4", "CiA_4_En_4_0"),
     },
     "sources/198_PAIR-RULE-MODULE/source.ginsim.zginml": {
-        ("Eve", "Prd"),
-        ("Ftz", "Odd"),
-        ("Ftz", "Prd"),
+        ("Eve", "Prd", "Eve:Prd"),
+        ("Ftz", "Ftz", "Ftz:Ftz"),
+        ("Ftz", "Odd", "Ftz:Odd"),
+        ("Ftz", "Prd", "Ftz:Prd"),
     },
 }
 
@@ -303,7 +328,7 @@ class GinsimAuditTests(unittest.TestCase):
             multivalued = any(node.get("maxvalue", "1") != "1" for node in graph.findall("node"))
             if multivalued:
                 multivalued_files += 1
-                inactive = audit_booleanized_exports(path)
+                inactive = audit_multivalued(path)
                 expected = EXPECTED_MULTIVALUED_INACTIVE.get(relative, set())
             else:
                 boolean_files += 1
@@ -313,8 +338,13 @@ class GinsimAuditTests(unittest.TestCase):
             with self.subTest(model=relative):
                 self.assertEqual(inactive, expected)
                 notes = (path.parent / "notes.md").read_text()
-                for source, target in inactive:
-                    self.assertIn(f"`{source} -> {target}`", notes)
+                if multivalued:
+                    for source, target, edge_id in inactive:
+                        self.assertIn(f"`{source} -> {target}`", notes)
+                        self.assertIn(edge_id, notes)
+                else:
+                    for source, target in inactive:
+                        self.assertIn(f"`{source} -> {target}`", notes)
         self.assertEqual(boolean_files, 42)
         self.assertEqual(multivalued_files, 52)
         expected_paths = set(EXPECTED_INACTIVE) | set(EXPECTED_MULTIVALUED_INACTIVE)
@@ -323,19 +353,56 @@ class GinsimAuditTests(unittest.TestCase):
     def test_confirmed_multivalued_examples(self):
         cases = {
             "085": {
-                ("IGF1", "PI3K"),
-                ("PRDM14", "ETV5"),
-                ("Retinol", "PI3K"),
-                ("bFGF", "PI3K"),
+                ("IGF1", "PI3K", "IGF1:PI3K"),
+                ("PRDM14", "ETV5", "PRDM14:ETV5"),
+                ("Retinol", "PI3K", "Retinol:PI3K"),
+                ("bFGF", "PI3K", "bFGF:PI3K"),
             },
-            "157": {("IL10R", "STAT3")},
-            "182": {("p27_1", "E2F")},
+            "157": {("IL10R", "STAT3", "IL10R:STAT3")},
+            "158": {("CI", "CI", "CI_CI_0")},
+            "182": {("p27_1", "E2F", "p27_1:E2F")},
+            "198": {
+                ("Eve", "Prd", "Eve:Prd"),
+                ("Ftz", "Ftz", "Ftz:Ftz"),
+                ("Ftz", "Odd", "Ftz:Odd"),
+                ("Ftz", "Prd", "Ftz:Prd"),
+            },
         }
         for model_id, expected in cases.items():
             with self.subTest(model=model_id):
                 source = next((ROOT / "sources").glob(f"{model_id}_*"))
                 path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
-                self.assertEqual(audit_booleanized_exports(path), expected)
+                self.assertEqual(audit_multivalued(path), expected)
+
+    def test_identity_self_regulations_and_sbml_inputs(self):
+        source = ROOT / "sources" / "194_VULVAR-PRECURSOR-CELLS"
+        path = source / "source.ginsim.ginml"
+        self.assertEqual(audit_multivalued(path), {("GAP1", "LET60", "GAP1:LET60")})
+        notes = (source / "notes.md").read_text()
+        self.assertIn("effective identity updates", notes)
+        self.assertIn("not classified as inactive original edges", notes)
+
+        namespace = "{http://www.sbml.org/sbml/level3/version1/qual/version1}"
+
+        def transition_inputs(model_id, target):
+            model = next((ROOT / "sources").glob(f"{model_id}_*"))
+            root = ET.parse(model / "source.multivalued.sbml").getroot()
+            transition = next(
+                item for item in root.iter(namespace + "transition")
+                if item.get(namespace + "id") == f"tr_{target}"
+            )
+            return {
+                item.get(namespace + "qualitativeSpecies")
+                for item in transition.findall(namespace + "listOfInputs/" + namespace + "input")
+            }
+
+        # These are identity rules in the original model, not inactive edges.
+        for target in ["AAPX1", "ADSL1", "ALAG2"]:
+            self.assertIn(target, transition_inputs("194", target))
+        # The raw self-edges in these two models are absent from the SBML
+        # transition inputs, independently confirming the exhaustive findings.
+        self.assertNotIn("CI", transition_inputs("158", "CI"))
+        self.assertNotIn("Ftz", transition_inputs("198", "Ftz"))
 
     def test_rule_less_input_with_incoming_edges(self):
         source = ROOT / "sources" / "027_WG-PATHWAY-OF-DROSOPHILA"

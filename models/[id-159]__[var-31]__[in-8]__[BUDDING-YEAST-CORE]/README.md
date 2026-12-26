@@ -14,7 +14,7 @@ The model is provided without modifications.
 
 ### Declared and effective regulators
 
-The Booleanization-aware audit of `source.ginsim.zginml` against `source.booleanized.sbml` and `source.sbml` found 1 inactive declared edge: `Cln3 -> BUD`. This edge cannot affect the corresponding Boolean target update and may be lost during Booleanization or subsequent input normalization.
+The exact audit of the original GINML update rules found 1 inactive declared interaction: `Cln3 -> BUD` (`Cln3:BUD`). Each listed interaction was checked by toggling it with the other regulator levels and interaction states held fixed.
 
 ### Model citation
 
