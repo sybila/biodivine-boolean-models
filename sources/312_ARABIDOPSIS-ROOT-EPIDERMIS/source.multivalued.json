@@ -1,0 +1,4073 @@
+{
+  "description": "Single-cell GRN from the authors' supplementary truth tables; see notes.md for sources and abstractions.",
+  "encoding": {
+    "type": "threshold",
+    "valid_bit_pairs": [
+      "00",
+      "10",
+      "11"
+    ],
+    "invalid_bit_pair": "01",
+    "invalid_decoded_level": 0,
+    "meaning": "_b1 means level >= 1 and _b2 means level = 2; binary nodes have one bit."
+  },
+  "variables": [
+    {
+      "name": "WER",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "MYB23",
+      "max_level": 1,
+      "input": false
+    },
+    {
+      "name": "GL3_EGL3",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "TTG1",
+      "max_level": 1,
+      "input": true
+    },
+    {
+      "name": "CPC",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "TRY",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "ETC1",
+      "max_level": 1,
+      "input": false
+    },
+    {
+      "name": "TTG2",
+      "max_level": 1,
+      "input": false
+    },
+    {
+      "name": "GL2",
+      "max_level": 1,
+      "input": false
+    },
+    {
+      "name": "ZFP5",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "SCM",
+      "max_level": 1,
+      "input": false
+    },
+    {
+      "name": "JKD",
+      "max_level": 1,
+      "input": true
+    },
+    {
+      "name": "WRKY75",
+      "max_level": 2,
+      "input": true
+    },
+    {
+      "name": "ET",
+      "max_level": 2,
+      "input": true
+    },
+    {
+      "name": "AUX",
+      "max_level": 2,
+      "input": true
+    },
+    {
+      "name": "AC",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "IC",
+      "max_level": 2,
+      "input": false
+    },
+    {
+      "name": "CK",
+      "max_level": 2,
+      "input": true
+    }
+  ],
+  "updates": {
+    "WER": {
+      "regulators": [
+        "SCM"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "value": 0
+        }
+      ]
+    },
+    "MYB23": {
+      "regulators": [
+        "AC"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "value": 1
+        }
+      ]
+    },
+    "GL3_EGL3": {
+      "regulators": [
+        "AC",
+        "CPC"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2
+          ],
+          "value": 0
+        }
+      ]
+    },
+    "CPC": {
+      "regulators": [
+        "AC",
+        "AUX",
+        "WRKY75",
+        "ZFP5"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            2,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            2,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "value": 2
+        }
+      ]
+    },
+    "TRY": {
+      "regulators": [
+        "AC",
+        "AUX",
+        "WRKY75"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            2
+          ],
+          "value": 2
+        }
+      ]
+    },
+    "ETC1": {
+      "regulators": [
+        "AC",
+        "AUX"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2
+          ],
+          "value": 1
+        }
+      ]
+    },
+    "TTG2": {
+      "regulators": [
+        "AC"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "value": 1
+        }
+      ]
+    },
+    "GL2": {
+      "regulators": [
+        "AC"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "value": 1
+        }
+      ]
+    },
+    "ZFP5": {
+      "regulators": [
+        "ET",
+        "CK"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2
+          ],
+          "value": 2
+        }
+      ]
+    },
+    "SCM": {
+      "regulators": [
+        "JKD",
+        "AC",
+        "IC"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            2
+          ],
+          "value": 0
+        }
+      ]
+    },
+    "AC": {
+      "regulators": [
+        "GL3_EGL3",
+        "WER",
+        "MYB23",
+        "TTG1",
+        "TTG2",
+        "IC"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0,
+            1,
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "value": 1
+        }
+      ]
+    },
+    "IC": {
+      "regulators": [
+        "CPC",
+        "TRY",
+        "ETC1"
+      ],
+      "table": [
+        {
+          "inputs": [
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            0,
+            1
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "inputs": [
+            0,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            0,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "inputs": [
+            2,
+            2,
+            1
+          ],
+          "value": 2
+        }
+      ]
+    }
+  }
+}

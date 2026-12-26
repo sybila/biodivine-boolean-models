@@ -1,0 +1,19 @@
+WER_b1, !SCM
+WER_b2, !SCM
+MYB23, AC_b1
+GL3_EGL3_b1, (!AC_b2 & CPC_b1) | !AC_b1
+GL3_EGL3_b2, (!AC_b1 & CPC_b1)
+CPC_b1, (AUX_b1 & AUX_b2) | (AC_b1 & AUX_b1) | (AC_b1 & AC_b2)
+CPC_b2, (AC_b1 & AUX_b1 & ZFP5_b1 & ZFP5_b2) | (AC_b1 & AUX_b1 & !WRKY75_b1) | (AC_b1 & AUX_b1 & AUX_b2) | (AC_b1 & AC_b2)
+TRY_b1, (AC_b1 & AUX_b1 & !WRKY75_b2) | (AC_b1 & AUX_b1 & !WRKY75_b1) | (AC_b1 & AUX_b1 & AUX_b2) | (AC_b1 & AC_b2 & AUX_b1)
+TRY_b2, (AC_b1 & AUX_b1 & !WRKY75_b1) | (AC_b1 & AUX_b1 & AUX_b2) | (AC_b1 & AC_b2 & AUX_b1)
+ETC1, (AUX_b1 & AUX_b2) | (AC_b1 & AUX_b1) | (AC_b1 & AC_b2)
+TTG2, AC_b1
+GL2, AC_b1
+ZFP5_b1, CK_b1 | ET_b1
+ZFP5_b2, (CK_b1 & CK_b2) | (ET_b1 & CK_b1) | (ET_b1 & ET_b2)
+SCM, (JKD & !AC_b2 & IC_b1) | (JKD & !AC_b1 & IC_b1)
+AC_b1, (GL3_EGL3_b1 & WER_b1 & MYB23 & TTG1 & !IC_b1) | (GL3_EGL3_b1 & WER_b1 & WER_b2 & TTG1 & !IC_b1) | (GL3_EGL3_b1 & WER_b1 & WER_b2 & MYB23 & TTG1 & TTG2 & !IC_b2) | (GL3_EGL3_b1 & GL3_EGL3_b2 & MYB23 & TTG1 & !IC_b1) | (GL3_EGL3_b1 & GL3_EGL3_b2 & MYB23 & TTG1 & TTG2 & !IC_b2) | (GL3_EGL3_b1 & GL3_EGL3_b2 & WER_b1 & TTG1 & !IC_b1) | (GL3_EGL3_b1 & GL3_EGL3_b2 & WER_b1 & TTG1 & TTG2 & !IC_b2) | (GL3_EGL3_b1 & GL3_EGL3_b2 & WER_b1 & MYB23 & TTG1 & TTG2) | (GL3_EGL3_b1 & GL3_EGL3_b2 & WER_b1 & WER_b2 & TTG1 & TTG2) | (GL3_EGL3_b1 & GL3_EGL3_b2 & WER_b1 & WER_b2 & MYB23 & TTG1)
+AC_b2, (GL3_EGL3_b1 & GL3_EGL3_b2 & WER_b1 & WER_b2 & MYB23 & TTG1 & TTG2 & !IC_b1)
+IC_b1, (TRY_b1 & ETC1) | (TRY_b1 & TRY_b2) | CPC_b1
+IC_b2, (TRY_b1 & TRY_b2 & ETC1) | (CPC_b1 & TRY_b1 & TRY_b2) | (CPC_b1 & CPC_b2 & TRY_b1)
