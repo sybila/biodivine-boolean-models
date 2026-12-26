@@ -21,6 +21,10 @@ The following regulations were changed from `dual` to `unknown` because their up
 
  - `shp1d -> erbb11`
 
+### Alternative corrected CellCollective source
+
+`source.corrected.bnet` is from the [corrected collection](https://github.com/kyuhyongpark/cubewalkers-analysis/tree/ffe6358563578f009ca38303bd38ac7cc89e3011/models/corrected_models), not the active default. It fixes 15 nodes to their publication values; 15 update functions differ.
+
 
 ### Model citation
 

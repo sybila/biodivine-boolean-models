@@ -27,6 +27,10 @@ The following regulations were changed from `dual` to `unknown` because their up
  - `KEV -> Depolar`
  - `KOUT -> Depolar`
 
+### Alternative corrected CellCollective source
+
+`source.corrected.bnet` is from the [corrected collection](https://github.com/kyuhyongpark/cubewalkers-analysis/tree/ffe6358563578f009ca38303bd38ac7cc89e3011/models/corrected_models), not the active default. It fixes `ABH1`, `ERA1`, and `GCR1` to 1; three update functions differ.
+
 
 ### Model citation
 

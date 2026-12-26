@@ -19,6 +19,10 @@ The regulatory graph was modified to ensure consistency with the update function
  - Regulation `SIP (S_17) -> sid2 (S_28)` marked as non-essential.
  - Regulation `flp1 (S_8) -> cdc11 (S_29)` marked as non-essential.
 
+### Alternative corrected CellCollective source
+
+`source.corrected.bnet` is from the [corrected collection](https://github.com/kyuhyongpark/cubewalkers-analysis/tree/ffe6358563578f009ca38303bd38ac7cc89e3011/models/corrected_models), not the active default. It applies the publication constants and CDK constraints, removes `cdk_0`, and changes `sid2_mob1`; nine update functions differ (31 to 30 nodes).
+
 
 ### Model citation
 
