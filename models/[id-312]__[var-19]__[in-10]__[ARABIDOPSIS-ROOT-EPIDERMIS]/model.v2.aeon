@@ -1,0 +1,96 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_GL3_EGL3_b1 -? v_AC_b1
+v_GL3_EGL3_b2 -? v_AC_b1
+v_IC_b1 -? v_AC_b1
+v_IC_b2 -? v_AC_b1
+v_MYB23 -? v_AC_b1
+v_TTG1 -? v_AC_b1
+v_TTG2 -? v_AC_b1
+v_WER_b1 -? v_AC_b1
+v_WER_b2 -? v_AC_b1
+v_GL3_EGL3_b1 -? v_AC_b2
+v_GL3_EGL3_b2 -? v_AC_b2
+v_IC_b1 -? v_AC_b2
+v_MYB23 -? v_AC_b2
+v_TTG1 -? v_AC_b2
+v_TTG2 -? v_AC_b2
+v_WER_b1 -? v_AC_b2
+v_WER_b2 -? v_AC_b2
+v_AC_b1 -? v_CPC_b1
+v_AC_b2 -? v_CPC_b1
+v_AUX_b1 -? v_CPC_b1
+v_AUX_b2 -? v_CPC_b1
+v_WRKY75_b1 -? v_CPC_b1
+v_WRKY75_b2 -? v_CPC_b1
+v_ZFP5_b1 -? v_CPC_b1
+v_ZFP5_b2 -? v_CPC_b1
+v_AC_b1 -? v_CPC_b2
+v_AC_b2 -? v_CPC_b2
+v_AUX_b1 -? v_CPC_b2
+v_AUX_b2 -? v_CPC_b2
+v_WRKY75_b1 -? v_CPC_b2
+v_ZFP5_b1 -? v_CPC_b2
+v_ZFP5_b2 -? v_CPC_b2
+v_AC_b1 -? v_ETC1
+v_AC_b2 -? v_ETC1
+v_AUX_b1 -? v_ETC1
+v_AUX_b2 -? v_ETC1
+v_AC_b1 -? v_GL2
+v_AC_b1 -? v_GL3_EGL3_b1
+v_AC_b2 -? v_GL3_EGL3_b1
+v_CPC_b1 -? v_GL3_EGL3_b1
+v_AC_b1 -? v_GL3_EGL3_b2
+v_CPC_b1 -? v_GL3_EGL3_b2
+v_CPC_b1 -? v_IC_b1
+v_ETC1 -? v_IC_b1
+v_TRY_b1 -? v_IC_b1
+v_TRY_b2 -? v_IC_b1
+v_CPC_b1 -? v_IC_b2
+v_CPC_b2 -? v_IC_b2
+v_ETC1 -? v_IC_b2
+v_TRY_b1 -? v_IC_b2
+v_TRY_b2 -? v_IC_b2
+v_AC_b1 -? v_MYB23
+v_AC_b1 -? v_SCM
+v_AC_b2 -? v_SCM
+v_IC_b1 -? v_SCM
+v_JKD -? v_SCM
+v_AC_b1 -? v_TRY_b1
+v_AC_b2 -? v_TRY_b1
+v_AUX_b1 -? v_TRY_b1
+v_AUX_b2 -? v_TRY_b1
+v_WRKY75_b1 -? v_TRY_b1
+v_WRKY75_b2 -? v_TRY_b1
+v_AC_b1 -? v_TRY_b2
+v_AC_b2 -? v_TRY_b2
+v_AUX_b1 -? v_TRY_b2
+v_AUX_b2 -? v_TRY_b2
+v_WRKY75_b1 -? v_TRY_b2
+v_AC_b1 -? v_TTG2
+v_SCM -? v_WER_b1
+v_SCM -? v_WER_b2
+v_CK_b1 -? v_ZFP5_b1
+v_ET_b1 -? v_ZFP5_b1
+v_CK_b1 -? v_ZFP5_b2
+v_CK_b2 -? v_ZFP5_b2
+v_ET_b1 -? v_ZFP5_b2
+v_ET_b2 -? v_ZFP5_b2
+$v_AC_b1: (v_GL3_EGL3_b1 & v_WER_b1 & v_MYB23 & v_TTG1 & !v_IC_b1) | (v_GL3_EGL3_b1 & v_WER_b1 & v_WER_b2 & v_TTG1 & !v_IC_b1) | (v_GL3_EGL3_b1 & v_WER_b1 & v_WER_b2 & v_MYB23 & v_TTG1 & v_TTG2 & !v_IC_b2) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_MYB23 & v_TTG1 & !v_IC_b1) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_MYB23 & v_TTG1 & v_TTG2 & !v_IC_b2) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_WER_b1 & v_TTG1 & !v_IC_b1) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_WER_b1 & v_TTG1 & v_TTG2 & !v_IC_b2) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_WER_b1 & v_MYB23 & v_TTG1 & v_TTG2) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_WER_b1 & v_WER_b2 & v_TTG1 & v_TTG2) | (v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_WER_b1 & v_WER_b2 & v_MYB23 & v_TTG1)
+$v_AC_b2: v_GL3_EGL3_b1 & v_GL3_EGL3_b2 & v_WER_b1 & v_WER_b2 & v_MYB23 & v_TTG1 & v_TTG2 & !v_IC_b1
+$v_CPC_b1: (v_AUX_b1 & v_AUX_b2) | (v_AC_b1 & v_AUX_b1 & v_ZFP5_b1 & v_ZFP5_b2) | (v_AC_b1 & v_AUX_b1 & !v_WRKY75_b2) | (v_AC_b1 & v_AUX_b1 & !v_WRKY75_b1) | (v_AC_b1 & v_AC_b2)
+$v_CPC_b2: (v_AC_b1 & v_AUX_b1 & v_ZFP5_b1 & v_ZFP5_b2) | (v_AC_b1 & v_AUX_b1 & !v_WRKY75_b1) | (v_AC_b1 & v_AUX_b1 & v_AUX_b2) | (v_AC_b1 & v_AC_b2)
+$v_ETC1: (v_AUX_b1 & v_AUX_b2) | (v_AC_b1 & v_AUX_b1) | (v_AC_b1 & v_AC_b2)
+$v_GL2: v_AC_b1
+$v_GL3_EGL3_b1: (!v_AC_b2 & v_CPC_b1) | !v_AC_b1
+$v_GL3_EGL3_b2: !v_AC_b1 & v_CPC_b1
+$v_IC_b1: (v_TRY_b1 & v_ETC1) | (v_TRY_b1 & v_TRY_b2) | v_CPC_b1
+$v_IC_b2: (v_TRY_b1 & v_TRY_b2 & v_ETC1) | (v_CPC_b1 & v_TRY_b1 & v_TRY_b2) | (v_CPC_b1 & v_CPC_b2 & v_TRY_b1)
+$v_MYB23: v_AC_b1
+$v_SCM: (v_JKD & !v_AC_b2 & v_IC_b1) | (v_JKD & !v_AC_b1 & v_IC_b1)
+$v_TRY_b1: (v_AC_b1 & v_AUX_b1 & !v_WRKY75_b2) | (v_AC_b1 & v_AUX_b1 & !v_WRKY75_b1) | (v_AC_b1 & v_AUX_b1 & v_AUX_b2) | (v_AC_b1 & v_AC_b2 & v_AUX_b1)
+$v_TRY_b2: (v_AC_b1 & v_AUX_b1 & !v_WRKY75_b1) | (v_AC_b1 & v_AUX_b1 & v_AUX_b2) | (v_AC_b1 & v_AC_b2 & v_AUX_b1)
+$v_TTG2: v_AC_b1
+$v_WER_b1: !v_SCM
+$v_WER_b2: !v_SCM
+$v_ZFP5_b1: v_CK_b1 | v_ET_b1
+$v_ZFP5_b2: (v_CK_b1 & v_CK_b2) | (v_ET_b1 & v_CK_b1) | (v_ET_b1 & v_ET_b2)
