@@ -1,0 +1,45 @@
+{
+    "id": 312,
+    "name": "ONKOGENE-ROLE-OF-FAM111B",
+    "url-publication": "https://doi.org/10.1016/j.compbiolchem.2023.107926",
+    "url-model": "https://doi.org/10.1016/j.compbiolchem.2023.107926",
+    "keywords": [
+        "curated",
+        "repaired"
+    ],
+    "variables": 23,
+    "variable-names": [
+        "v_ATM",
+        "v_BAG3",
+        "v_BAX",
+        "v_BCL2",
+        "v_CDK1_CycB",
+        "v_CDKN1A",
+        "v_Caspase",
+        "v_Cdc25c",
+        "v_E2F1",
+        "v_FAM111B",
+        "v_Mdm2",
+        "v_PUMA",
+        "v_RB",
+        "v_Sigma14_3_3",
+        "v_Sirt_1",
+        "v_Wip1",
+        "v_p53",
+        "v_p53_High",
+        "v_p53_INP1",
+        "v_p53_Low"
+    ],
+    "inputs": 1,
+    "input-names": [
+        "v_DNA_Damage"
+    ],
+    "output-names": [
+        "v_Apoptosis",
+        "v_Cell_cycle_Arrest",
+        "v_Proliferation"
+    ],
+    "regulations": 50,
+    "notes": "### Source\n\nThe model was reconstructed from the machine-readable rule table in `source.raw.xlsx` (supplementary file S2). `source.raw.pdf` is supplementary file S1 and contains screenshots of the original GINsim 3.0.0b `.ginml` code.\n\n### Modifications\n\n- Identifiers were normalized to AEON-compatible names. In particular, `p21`/`CDKN1A (p21)` is represented by `CDKN1A`, `Caspase 3`/`Caspase3` by `Caspase`, `Sigma 14-3-3` by `Sigma14_3_3`, `CDK1-CycB` by `CDK1_CycB`, and `Cell cycle Arrest` by `Cell_cycle_Arrest`. The PDF uses the aliases `Damage`, `Cell_Proliferation`, and `G2_M_Cycle_Arrest`.\n- The Excel rule `p53:1` was interpreted as `p53`, and the missing closing parentheses in the E2F1 rule were repaired using the parenthesization of the related models by the same authors.\n- The Excel rule for `Sigma14_3_3` says `p53`, but its interaction row and the GINsim screenshot both use `p53_Low`; the curated rule therefore uses `p53_Low`.\n- The textual Apoptosis rule was replaced by its explicitly shown regulation, `Caspase -> Apoptosis`.\n- The GINsim parameters in the PDF were cross-checked against the Excel rules. After normalization, their update functions agree with the curated rules except for the Sigma14_3_3 discrepancy described above.\n- `DNA_Damage` is an input node; the PDF marks the corresponding `Damage` node with an input self-regulation.\n",
+    "bib": "@article{bbm-312,\n  title={A Boolean model of the oncogene role of FAM111B in lung adenocarcinoma},\n  author={Gupta, Shantanu and Silveira, Daner A. and Hashimoto, Ronaldo F.},\n  journal={Computational Biology and Chemistry},\n  volume={106},\n  pages={107926},\n  year={2023},\n  publisher={Elsevier}\n}\n"
+}
