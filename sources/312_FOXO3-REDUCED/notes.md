@@ -1,6 +1,8 @@
 ### Source
 
-This is the reduced FOXO3 network from `Models/configuration files/FOXO3 activity/reduced_foxo3_activity.bnd` in the authors' `boolean-modelling-of-pd-cohorts` repository (commit `539feb041b8a9cc92e318025913256d2953aed05`), accompanying the 2024 paper. The original MaBoSS BND file is included unchanged as `source.raw.bnd`. The adjacent MaBoSS configuration files also omit `LONP1` and `mtUPR_phenotype`, consistent with this reduction. The seven main pathway SBML files in `Models/formats` are byte-for-byte identical to raw sources already included as BBM models 213–219 and are not duplicated here.
+This is an additional reduced FOXO3 variant from the 2024 cohort paper, not a re-submission of the full FOXO3 pathway already included as BBM model 214. The network comes from `Models/configuration files/FOXO3 activity/reduced_foxo3_activity.bnd` in the authors' `boolean-modelling-of-pd-cohorts` repository (commit `539feb041b8a9cc92e318025913256d2953aed05`). The original MaBoSS BND file is included unchanged as `source.raw.bnd`, and the adjacent MaBoSS configuration files also omit `LONP1` and `mtUPR_phenotype`, consistent with this reduction.
+
+The 2024 paper also reuses seven full pathway networks that are already in BBM as models 213–219: their SBML files in `Models/formats` are byte-for-byte identical to the existing raw sources. Those full networks are not added again. Model 312 is included instead because the reduced BND is a distinct network, as detailed below.
 
 ### Conversion and modifications
 
