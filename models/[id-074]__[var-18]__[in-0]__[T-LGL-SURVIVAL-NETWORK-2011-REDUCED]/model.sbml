@@ -1,1 +1,416 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Apoptosis_" qual:id="v_Apoptosis_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_BID_" qual:id="v_BID_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CREB" qual:id="v_CREB"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CTLA4_" qual:id="v_CTLA4_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Caspase" qual:id="v_Caspase"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ceramide_" qual:id="v_Ceramide_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_DISC_" qual:id="v_DISC_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_FLIP_" qual:id="v_FLIP_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Fas" qual:id="v_Fas"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_GPCR_" qual:id="v_GPCR_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IAP_" qual:id="v_IAP_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IFNG_" qual:id="v_IFNG_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MCL1" qual:id="v_MCL1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_P2" qual:id="v_P2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_S1P" qual:id="v_S1P"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SMAD_" qual:id="v_SMAD_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_TCR" qual:id="v_TCR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_sFas" qual:id="v_sFas"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Apoptosis_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Apoptosis__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_Caspase" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Apoptosis__in_v_Caspase" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Apoptosis__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Caspase</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_BID_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_BID__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_MCL1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_BID__in_v_MCL1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_BID_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_BID__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_MCL1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CREB"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CREB_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_IFNG_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CREB_in_v_IFNG_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CREB" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CREB_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IFNG_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CTLA4_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CTLA4__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_TCR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CTLA4__in_v_TCR" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CTLA4_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CTLA4__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_TCR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Caspase"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Caspase_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_BID_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Caspase_in_v_BID_" essential="true"/><qual:input qual:qualitativeSpecies="v_DISC_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Caspase_in_v_DISC_" essential="true"/><qual:input qual:qualitativeSpecies="v_IAP_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Caspase_in_v_IAP_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Caspase" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Caspase_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_BID_</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_IAP_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_DISC_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ceramide_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Ceramide__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_Fas" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Ceramide__in_v_Fas" essential="true"/><qual:input qual:qualitativeSpecies="v_S1P" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Ceramide__in_v_S1P" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ceramide_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ceramide__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Fas</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_S1P</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_DISC_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_DISC__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_Ceramide_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_DISC__in_v_Ceramide_" essential="true"/><qual:input qual:qualitativeSpecies="v_FLIP_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_DISC__in_v_FLIP_" essential="true"/><qual:input qual:qualitativeSpecies="v_Fas" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_DISC__in_v_Fas" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_DISC_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_DISC__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Fas</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_FLIP_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Ceramide_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FLIP_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_FLIP__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_DISC_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_FLIP__in_v_DISC_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_FLIP_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_FLIP__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DISC_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Fas"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Fas_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_sFas" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Fas_in_v_sFas" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Fas" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Fas_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_sFas</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_GPCR_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_GPCR__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_S1P" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GPCR__in_v_S1P" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_GPCR_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_GPCR__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S1P</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IAP_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IAP__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_BID_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IAP__in_v_BID_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IAP_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IAP__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_BID_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNG_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IFNG__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_P2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IFNG__in_v_P2" essential="true"/><qual:input qual:qualitativeSpecies="v_SMAD_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IFNG__in_v_SMAD_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IFNG_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IFNG__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_P2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_SMAD_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MCL1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_MCL1_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_DISC_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_MCL1_in_v_DISC_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MCL1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MCL1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DISC_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_P2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_P2_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_IFNG_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_P2_in_v_IFNG_" essential="true"/><qual:input qual:qualitativeSpecies="v_P2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_P2_in_v_P2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_P2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_P2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_IFNG_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_P2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S1P"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_S1P_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_Ceramide_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_S1P_in_v_Ceramide_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_S1P" qual:transitionEffect="assignmentLevel" qual:id="tr_v_S1P_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Ceramide_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SMAD_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SMAD__in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_GPCR_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SMAD__in_v_GPCR_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SMAD_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SMAD__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_GPCR_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TCR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_TCR_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_CTLA4_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_TCR_in_v_CTLA4_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_TCR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_TCR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CTLA4_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_sFas"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_sFas_in_v_Apoptosis_" essential="true"/><qual:input qual:qualitativeSpecies="v_S1P" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_sFas_in_v_S1P" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_sFas" qual:transitionEffect="assignmentLevel" qual:id="tr_v_sFas_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S1P</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M8227" metaid="_841c8794-e02d-4b17-9833-583817d5a6bd" name="T-LGL Survival Network 2011 Reduced Network"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">The blood cancer T cell large granular lymphocyte (T-LGL) leukemia is a chronic disease characterized by a clonal proliferation of cytotoxic T cells. As no curative therapy is yet known for this disease, identification of potential therapeutic targets is of immense importance. In this paper, we perform a comprehensive dynamical and structural analysis of a network model of this disease. By employing a network reduction technique, we identify the stationary states (fixed points) of the system, representing normal and diseased (T-LGL) behavior, and analyze their precursor states (basins of attraction) using an asynchronous Boolean dynamic framework. This analysis identifies the T-LGL states of 54 components of the network, out of which 36 (67%) are corroborated by previous experimental evidence and the rest are novel predictions. We further test and validate one of these newly identified states experimentally. Specifically, we verify the prediction that the node SMAD is over-active in leukemic T-LGL by demonstrating the predominant phosphorylation of the SMAD family members Smad2 and Smad3. Our systematic perturbation analysis using dynamical and structural methods leads to the identification of 19 potential therapeutic targets, 68% of which are corroborated by experimental evidence. The novel therapeutic targets provide valuable guidance for wet-bench experiments. In addition, we successfully identify two new candidates for engineering long-lived T cells necessary for the delivery of virus and cancer vaccines. Overall, this study provides a bird's-eye-view of the avenues available for identification of therapeutic targets for similar diseases through perturbation of the underlying signal transduction network.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_841c8794-e02d-4b17-9833-583817d5a6bd">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Crowther</vCard:Family>
+	<vCard:Given>Audrey</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>audrey.crowther@huskers.unl.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T11:02:32Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T16:59:45Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:22102804"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_99e50045-9810-4c37-923d-d196d7be74b0" qual:constant="false" qual:id="v_Apoptosis_" qual:maxLevel="1" qual:name="v_Apoptosis_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cell death</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_99e50045-9810-4c37-923d-d196d7be74b0">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:57:22Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_071a6171-123d-41bb-838a-b4d8146e2707" qual:constant="false" qual:id="v_BID_" qual:maxLevel="1" qual:name="v_BID_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>BH3 interacting domain death agonist [Homo sapiens (human)]</p><p>UniProt Accession ID: P55957</p><p>Gene Name: BID</p><p>Gene ID: 637</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_071a6171-123d-41bb-838a-b4d8146e2707">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:51:45Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_27f5d41a-3a51-45ff-a769-b3724ca0906b" qual:constant="false" qual:id="v_CREB" qual:maxLevel="1" qual:name="v_CREB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>cAMP responsive element binding protein 1</p><p>Cyclic AMP-responsive element-binding protein 1</p><p>UniProt ID: P16220</p><p>Gene Name: CREB1</p><p>Gene ID: 1385</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_27f5d41a-3a51-45ff-a769-b3724ca0906b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T11:24:37Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2dae8e86-882e-4b4c-be7a-1b16f153abf0" qual:constant="false" qual:id="v_CTLA4_" qual:maxLevel="1" qual:name="v_CTLA4_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>cytotoxic T-lymphocyte-associated protein 4</p><p>UniProt AccessionID: P16410</p><p>Gene Name: CTLA4</p><p>Gene ID: 1493</p><p>For more info: http://www.ncbi.nlm.nih.gov/mesh/67556706</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2dae8e86-882e-4b4c-be7a-1b16f153abf0">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T11:24:37Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="ecbb52e1-d6d0-44ed-99a8-bfd32b740390" qual:constant="false" qual:id="v_Caspase" qual:maxLevel="1" qual:name="v_Caspase"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana" size="2"&gt;Caspase3, Apoptosis cysteine related peptidase&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P42574" style="font-size: 10pt; text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: verdana, arial; line-height: 20.0819721221924px; background-color: rgb(255, 255, 255);"&gt;P42574&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Caspase8, Apoptosis cysteine related peptidase&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q14790" style="font-size: 10pt; text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: verdana, arial; line-height: 20.0819721221924px; background-color: rgb(222, 239, 245);"&gt;Q14790&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;For more info on Caspase3:&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;http://www.ncbi.nlm.nih.gov/mesh/68053148&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;For more info on Caspase8:&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;http://www.ncbi.nlm.nih.gov/mesh/68053181&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ecbb52e1-d6d0-44ed-99a8-bfd32b740390">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:57:22Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a5a50973-eee4-491b-a0fe-d3e7741ecb76" qual:constant="false" qual:id="v_Ceramide_" qual:maxLevel="1" qual:name="v_Ceramide_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ceramide, a small molecule</p><p>for more info: http://www.ncbi.nlm.nih.gov/mesh/68002518</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a5a50973-eee4-491b-a0fe-d3e7741ecb76">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:56:07Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d1c1ac77-5faf-43cd-a5a8-da9da7b15268" qual:constant="false" qual:id="v_DISC_" qual:maxLevel="1" qual:name="v_DISC_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Death inducing signaling complex</p><p>UniProt AcessionID: O14763</p><p>For more info: http://www.ncbi.nlm.nih.gov/mesh/?term=death+inducing+signaling+complex</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d1c1ac77-5faf-43cd-a5a8-da9da7b15268">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:56:07Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="aca3b765-26c8-4d01-abfc-0072252497de" qual:constant="false" qual:id="v_FLIP_" qual:maxLevel="1" qual:name="v_FLIP_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>FLICE inhibitory protein/ CASP8 and FADD-like apoptosis regulator</p><p>For more info:  http://www.ncbi.nlm.nih.gov/mesh/68053446</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#aca3b765-26c8-4d01-abfc-0072252497de">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:49:19Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_8a2f8c8e-48d4-41b0-8389-783fe45b8701" qual:constant="false" qual:id="v_Fas" qual:maxLevel="1" qual:name="v_Fas"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fas (TNF receptor superfamily, member 6)</p><p>Uniprot ID: P25445</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_8a2f8c8e-48d4-41b0-8389-783fe45b8701">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:31:45Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b4dda8ed-0928-456b-927a-5954dfb60233" qual:constant="false" qual:id="v_GPCR_" qual:maxLevel="1" qual:name="v_GPCR_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>G protein coupled receptors (mouse)</p><p>UniProt AccessionID: P35413</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b4dda8ed-0928-456b-927a-5954dfb60233">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:11:33Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6a145ae7-dfdf-429e-8bf3-e45cfa316a7a" qual:constant="false" qual:id="v_IAP_" qual:maxLevel="1" qual:name="v_IAP_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font size="2" style="font-style: normal;" face="Georgia"&gt;baculoviral IAP repeat-containing 2 (BIRC2)&lt;/font&gt;&lt;div style="font-style: normal;"&gt;&lt;font face="Georgia"&gt;&lt;font size="2"&gt;UniProt Accession ID: Q13490&lt;/font&gt;&lt;font size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/font&gt;&lt;div&gt;&lt;font size="2" face="Georgia"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;baculoviral IAP repeat-containing 3 (BIRC3)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;UniProt Accession ID: Q13489&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;baculoviral IAP repeat-containing 4 (BIRC4)&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style="font-style: normal;"&gt;&lt;font face="Georgia" size="2"&gt;UniProt Accession ID: P98170&lt;/font&gt;&lt;/div&gt;&lt;div style="font-style: normal;"&gt;&lt;font face="Georgia" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;In the &lt;em&gt;Apoptosis Network&lt;/em&gt;, IAP represents inhibitors of apoptosis [1].&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;In Survival Signaling 2008 and 2011, IAP represents inhibitors of apoptosis.&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6a145ae7-dfdf-429e-8bf3-e45cfa316a7a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:51:45Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_207c18e4-228c-46d5-943b-0631d9005836" qual:constant="false" qual:id="v_IFNG_" qual:maxLevel="1" qual:name="v_IFNG_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interferon, gamma [Homo sapiens(human)]</p><p>UniProt Accession ID: P01579</p><p>Gene Name: IFNG</p><p>NCBI Gene ID: 3458</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_207c18e4-228c-46d5-943b-0631d9005836">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:07:09Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_38bc2ae0-1b29-4d63-891e-56dc13a855ea" qual:constant="false" qual:id="v_MCL1" qual:maxLevel="1" qual:name="v_MCL1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>myeloid cell leukemia sequence 1 (BCL2-related)</p><p>UniProt AccessionID: Q07820</p><p>For more info: http://www.ncbi.nlm.nih.gov/mesh/67579095</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_38bc2ae0-1b29-4d63-891e-56dc13a855ea">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:56:07Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_62db358f-f4a8-4950-b522-d77bdc7e95e8" qual:constant="false" qual:id="v_P2" qual:maxLevel="1" qual:name="v_P2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>T cell activation signal stimulation</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_62db358f-f4a8-4950-b522-d77bdc7e95e8">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:07:09Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a64e5aef-53cc-439d-a66e-4dcdca12bfda" qual:constant="false" qual:id="v_S1P" qual:maxLevel="1" qual:name="v_S1P"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Sphingosine-1-phosphate</p><p>PubChem ID: 5283560</p><p>Molecular Formula: C18H38NO5P</p><p>Molecular Weight: 379.471782</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a64e5aef-53cc-439d-a66e-4dcdca12bfda">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:56:07Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9018c8b3-82b8-4d95-948b-0ad6b5a4f670" qual:constant="false" qual:id="v_SMAD_" qual:maxLevel="1" qual:name="v_SMAD_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>small mothers against decapentaplegic 2</p><p>UniProt AccessionID: Q15796</p><p>small mothers against decapentaplegic 3</p><p>UniProt AccessionID: P84022</p><p>(MAPK Network [1])</p><p>SMAD family member 4 small mothers against decapentaplegic 4 9</p><p>UniProt AccessionID: Q13485</p><p>Gene Name: SMAD4 Gene ID: 408</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9018c8b3-82b8-4d95-948b-0ad6b5a4f670">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:11:33Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6971b548-d0f0-4c45-b579-6e874ab22788" qual:constant="false" qual:id="v_TCR" qual:maxLevel="1" qual:name="v_TCR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Zeta-chain (TCR) associated protein kinase 70kDa [Homo sapiens(human)] UniProt ID: Q6ISU1</p><p>Gene Name: ZAP70</p><p>NCBI Gene ID: 7535</p><p>T Cell Receptor complex  coreceptors in CD8 cells</p><p>For more info: http://www.ncbi.nlm.nih.gov/mesh/68019672</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6971b548-d0f0-4c45-b579-6e874ab22788">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T11:24:37Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="affbb09a-5674-4249-b949-1d6a6ff9f0bf" qual:constant="false" qual:id="v_sFas" qual:maxLevel="1" qual:name="v_sFas"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fas (TNF receptor superfamily, member 6)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#affbb09a-5674-4249-b949-1d6a6ff9f0bf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-20T12:15:09Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Apoptosis_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and Caspase activate Apoptosis.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Apoptosis__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. A positive feedback loop on apoptosis models this irreversibility.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Apoptosis__in_v_Caspase" qual:qualitativeSpecies="v_Caspase" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Activation of pro-apoptotic caspases, such as caspase-3, induces apoptosis.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Apoptosis__out" qual:qualitativeSpecies="v_Apoptosis_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Caspase</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_BID_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and MCL1 inhibits BID.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_BID__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_BID__in_v_MCL1" qual:qualitativeSpecies="v_MCL1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Mcl-1 binds to truncated BID and inhibits its induction of cytochrome c.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_BID__out" qual:qualitativeSpecies="v_BID_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_MCL1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CREB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IFNG activates CREB. Apoptosis inhibits CREB and is dominant to IFNG.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CREB_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CREB_in_v_IFNG_" qual:qualitativeSpecies="v_IFNG_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IFNG stimulates CREB phosphorylation and CREB DNA binding.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CREB_out" qual:qualitativeSpecies="v_CREB" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IFNG_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CTLA4_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>TCR activates CTLA4. Apoptosis inhibits CTLA4 and is dominant to TCR.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CTLA4__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CTLA4__in_v_TCR" qual:qualitativeSpecies="v_TCR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CTLA4 is activated after TCR stimulation. CTLA4 is important in eliminating potentially autoreactive T cells right after naive T cell activation.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CTLA4__out" qual:qualitativeSpecies="v_CTLA4_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_TCR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Caspase"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>DISC and BID activate Caspase. Apoptosis inhibits Caspase and is dominant to DISC and BID. IAP inhibits Caspase and is dominant to BID.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Caspase_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Caspase_in_v_BID_" qual:qualitativeSpecies="v_BID_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>BID indirectly activates a caspase cascade through the release of cytochrome c.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Caspase_in_v_DISC_" qual:qualitativeSpecies="v_DISC_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Caspases are activated in the DISC. Caspase 8 and 10 are activated this way via induced proximity dimerization.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Caspase_in_v_IAP_" qual:qualitativeSpecies="v_IAP_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IAPs are a family of proteins that inhibit caspase activity.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Caspase_out" qual:qualitativeSpecies="v_Caspase" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_BID_</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_IAP_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_DISC_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ceramide_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fas activates Ceramide. Apoptosis and S1p inhibit Ceramide and are dominant to Fas.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Ceramide__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Ceramide__in_v_Fas" qual:qualitativeSpecies="v_Fas" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The connection between Fas and Ceramide is controversial, with some studies finding that Fas induces the generation of Ceramide.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Ceramide__in_v_S1P" qual:qualitativeSpecies="v_S1P" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>S1P promotes cell survival, which inhibits Ceramide-mediated apoptosis.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Ceramide__out" qual:qualitativeSpecies="v_Ceramide_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Fas</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_S1P</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_DISC_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fas and Ceramide activate DISC. Apoptosis inhibits DISC and is dominant to both Fas and Ceramide. FLIP inhibits DISC and is dominant to Fas.'</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_DISC__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DISC__in_v_Ceramide_" qual:qualitativeSpecies="v_Ceramide_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Ceramide generation induces Fas clustering, which triggers the formation of DISC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DISC__in_v_FLIP_" qual:qualitativeSpecies="v_FLIP_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FLIP inhibits Fas-mediated apoptosis by inhibiting caspase-8 processing at the DISC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DISC__in_v_Fas" qual:qualitativeSpecies="v_Fas" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Binding of Fas to its ligand leads to the formation of DISC.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_DISC__out" qual:qualitativeSpecies="v_DISC_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Fas</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_FLIP_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Ceramide_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FLIP_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and DISC inhibit FLIP.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_FLIP__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FLIP__in_v_DISC_" qual:qualitativeSpecies="v_DISC_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>DISC inhibits FLIP.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_FLIP__out" qual:qualitativeSpecies="v_FLIP_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DISC_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Fas"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and sFas inhibit Fas.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Fas_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Fas_in_v_sFas" qual:qualitativeSpecies="v_sFas" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>sFas inhibits Fas-induced apoptosis by binding to Fas ligand, thereby preventing the interaction between Fas ligand and membrane-bound Fas.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Fas_out" qual:qualitativeSpecies="v_Fas" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_sFas</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_GPCR_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Sip activates GPCR. Apoptosis inhibits GPCR and is dominant to SiP.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_GPCR__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_GPCR__in_v_S1P" qual:qualitativeSpecies="v_S1P" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>S1P binds to a number of GPCRs.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_GPCR__out" qual:qualitativeSpecies="v_GPCR_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S1P</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IAP_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and BID inhibit IAP.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IAP__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IAP__in_v_BID_" qual:qualitativeSpecies="v_BID_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>BID indirectly inhibits IAP through the release of Omi/HtrA2 and Smac/DIABLO into the cytosol.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IAP__out" qual:qualitativeSpecies="v_IAP_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_BID_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNG_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis, SMAD, and P2 inhibit IFNG.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IFNG__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IFNG__in_v_P2" qual:qualitativeSpecies="v_P2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Ps inhibits IFNG.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IFNG__in_v_SMAD_" qual:qualitativeSpecies="v_SMAD_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>SMAD inhibits IFNG.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IFNG__out" qual:qualitativeSpecies="v_IFNG_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_P2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_SMAD_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MCL1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and DISC inhibit MCL1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MCL1_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MCL1_in_v_DISC_" qual:qualitativeSpecies="v_DISC_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>DISC inhibits MCL1.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MCL1_out" qual:qualitativeSpecies="v_MCL1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DISC_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_P2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>P2 and IFNG activate P2. Apoptosis inhibits P2 and is dominant to P2 and IFNG.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_P2_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_P2_in_v_IFNG_" qual:qualitativeSpecies="v_IFNG_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IFNG activates P2.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_P2_in_v_P2" qual:qualitativeSpecies="v_P2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>P2 activates P2.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_P2_out" qual:qualitativeSpecies="v_P2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_IFNG_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_P2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S1P"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and Ceramide inhibit S1P.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_S1P_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_S1P_in_v_Ceramide_" qual:qualitativeSpecies="v_Ceramide_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Increase in Ceramide levels triggers apoptosis and inhbits the pro-survival signals mediated by S1P.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_S1P_out" qual:qualitativeSpecies="v_S1P" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Ceramide_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SMAD_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GPCR activates SMAD. Apoptosis inhibits SMAD and is dominant to GPCR.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_SMAD__in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SMAD__in_v_GPCR_" qual:qualitativeSpecies="v_GPCR_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>GPCR indirectly activates SMAD.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_SMAD__out" qual:qualitativeSpecies="v_SMAD_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_GPCR_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TCR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Apoptosis and CTLA4 inhibit TCR.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_TCR_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_TCR_in_v_CTLA4_" qual:qualitativeSpecies="v_CTLA4_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CTLA is an important negative regulator of T cells.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_TCR_out" qual:qualitativeSpecies="v_TCR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CTLA4_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_sFas"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>S1P activates  sFas. Apoptosis inhibits sFas and is dominant to S1P.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_sFas_in_v_Apoptosis_" qual:qualitativeSpecies="v_Apoptosis_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Apoptosis is considered an irreversible cell fate. All cellular processes stop after the cell has successfully undergone apoptosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_sFas_in_v_S1P" qual:qualitativeSpecies="v_S1P" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>S1P activates sFas.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_sFas_out" qual:qualitativeSpecies="v_sFas" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S1P</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Apoptosis_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

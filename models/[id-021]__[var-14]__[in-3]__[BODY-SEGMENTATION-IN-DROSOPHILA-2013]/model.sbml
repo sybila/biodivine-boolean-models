@@ -1,1 +1,558 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CIA" qual:id="v_CIA"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CIR" qual:id="v_CIR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CI_protein" qual:id="v_CI_protein"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_EN_protein" qual:id="v_EN_protein"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_HH_protein" qual:id="v_HH_protein"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_PH" qual:id="v_PH"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_PTC_protein" qual:id="v_PTC_protein"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SLP" qual:id="v_SLP"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SMO" qual:id="v_SMO"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_WG_external" qual:id="v_WG_external"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_WG_protein" qual:id="v_WG_protein"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ci" qual:id="v_ci"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_en" qual:id="v_en"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_hh" qual:id="v_hh"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_hh_external" qual:id="v_hh_external"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ptc" qual:id="v_ptc"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_wg" qual:id="v_wg"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_CIA"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CI_protein" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CIA_in_v_CI_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CIA_in_v_PTC_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CIA_in_v_hh_external" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CIA" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CIA_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CI_protein</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_CI_protein</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CIR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CI_protein" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CIR_in_v_CI_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CIR_in_v_PTC_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CIR_in_v_hh_external" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CIR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CIR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_CI_protein</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CI_protein"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ci" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CI_protein_in_v_ci" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CI_protein" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CI_protein_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_ci</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_EN_protein"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_en" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_EN_protein_in_v_en" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_EN_protein" qual:transitionEffect="assignmentLevel" qual:id="tr_v_EN_protein_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_en</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_HH_protein"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_hh" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_HH_protein_in_v_hh" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_HH_protein" qual:transitionEffect="assignmentLevel" qual:id="tr_v_HH_protein_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_hh</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PH"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PH_in_v_PTC_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PH_in_v_hh_external" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_PH" qual:transitionEffect="assignmentLevel" qual:id="tr_v_PH_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PTC_protein"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PTC_protein_in_v_PTC_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_PTC_protein_in_v_hh_external" essential="true"/><qual:input qual:qualitativeSpecies="v_ptc" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PTC_protein_in_v_ptc" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="assignmentLevel" qual:id="tr_v_PTC_protein_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_ptc</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SLP"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SLP" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SLP_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_SMO"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SMO_in_v_PTC_protein" essential="true"/><qual:input qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SMO_in_v_hh_external" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SMO" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SMO_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_WG_external"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_WG_external" qual:transitionEffect="assignmentLevel" qual:id="tr_v_WG_external_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_WG_protein"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_wg" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_WG_protein_in_v_wg" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_WG_protein" qual:transitionEffect="assignmentLevel" qual:id="tr_v_WG_protein_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_wg</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ci"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_EN_protein" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ci_in_v_EN_protein" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ci" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ci_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_EN_protein</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_en"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_SLP" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_en_in_v_SLP" essential="true"/><qual:input qual:qualitativeSpecies="v_WG_external" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_en_in_v_WG_external" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_en" qual:transitionEffect="assignmentLevel" qual:id="tr_v_en_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_WG_external</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SLP</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_hh"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CIR" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_hh_in_v_CIR" essential="true"/><qual:input qual:qualitativeSpecies="v_EN_protein" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_hh_in_v_EN_protein" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_hh" qual:transitionEffect="assignmentLevel" qual:id="tr_v_hh_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_EN_protein</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_hh_external"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="assignmentLevel" qual:id="tr_v_hh_external_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_ptc"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CIA" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ptc_in_v_CIA" essential="true"/><qual:input qual:qualitativeSpecies="v_CIR" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ptc_in_v_CIR" essential="true"/><qual:input qual:qualitativeSpecies="v_EN_protein" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ptc_in_v_EN_protein" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ptc" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ptc_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CIA</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_EN_protein</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_wg"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CIA" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_wg_in_v_CIA" essential="true"/><qual:input qual:qualitativeSpecies="v_CIR" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_wg_in_v_CIR" essential="true"/><qual:input qual:qualitativeSpecies="v_SLP" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_wg_in_v_SLP" essential="true"/><qual:input qual:qualitativeSpecies="v_wg" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_wg_in_v_wg" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_wg" qual:transitionEffect="assignmentLevel" qual:id="tr_v_wg_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_wg</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_SLP</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CIA</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_CIA</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SLP</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M2341" metaid="_886156d5-2cc8-45b1-bba4-a00048d03553" name="Body Segmentation in Drosophila 2013"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Drosophila melanogaster, body segmentation</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_886156d5-2cc8-45b1-bba4-a00048d03553">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Helikar</vCard:Family>
+	<vCard:Given>Tomas</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>thelika@unmc.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska - Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2014-02-17T13:34:20Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-19T12:29:55Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="c3fac29a-a414-49e5-8de4-33f0605d889f" qual:constant="false" qual:id="v_CIA" qual:maxLevel="1" qual:name="v_CIA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Transcriptional active form of CI in Drosophila Segmentation</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c3fac29a-a414-49e5-8de4-33f0605d889f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8769644"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9431812"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10529809"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10102270"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_777072a9-beb5-4183-9297-1a205cb9179a" qual:constant="false" qual:id="v_CIR" qual:maxLevel="1" qual:name="v_CIR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Transcriptionally repressive form of CI protein in Drosophila segmentation</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_777072a9-beb5-4183-9297-1a205cb9179a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-05-18T13:55:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f69bd0d4-ae37-4bb6-bcb4-8143cbb07567" qual:constant="false" qual:id="v_CI_protein" qual:maxLevel="1" qual:name="v_CI_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="background-color: rgb(255, 255, 255); color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 14.40000057220459px;"&gt;Cytosolic protein cubitus&amp;nbsp;interruptus&lt;/span&gt;&lt;div style="font-size: 12px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.40000057220459px; background-color: rgb(255, 255, 255);"&gt;For more information:&amp;nbsp;http://www.ncbi.nlm.nih.gov/mesh/?term=cubitus+interruptus&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f69bd0d4-ae37-4bb6-bcb4-8143cbb07567">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_51a41943-98fc-41a3-906c-1ac825054581" qual:constant="false" qual:id="v_EN_protein" qual:maxLevel="1" qual:name="v_EN_protein"><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_51a41943-98fc-41a3-906c-1ac825054581">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="fea80246-b398-4bfe-a5ef-5738a5944921" qual:constant="false" qual:id="v_HH_protein" qual:maxLevel="1" qual:name="v_HH_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Hedgehog Transcription factor for drosophila segmentation</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#fea80246-b398-4bfe-a5ef-5738a5944921">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2a88f618-dee7-43e4-af78-facf37edb6bd" qual:constant="false" qual:id="v_PH" qual:maxLevel="1" qual:name="v_PH"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Represents pH&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Phagocytosis (mouse) in coninfection for more info:&lt;/div&gt;&lt;div&gt;http://www.ncbi.nlm.nih.gov/mesh/68010587&lt;/div&gt;&lt;div&gt;&lt;hr/&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;PH protein in the Drosophila segmentation model (2013)&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2a88f618-dee7-43e4-af78-facf37edb6bd">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_47beb6a3-4301-4cac-8714-cc04e3660b96" qual:constant="false" qual:id="v_PTC_protein" qual:maxLevel="1" qual:name="v_PTC_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Protein for the gene that expresses&amp;nbsp;&lt;font color="#4f4f4f" face="Arial, Verdana" size="2"&gt;&lt;span style="line-height: 1.5em; background-color: rgb(255, 255, 255); orphans: 3; widows: 3;"&gt;Transmembrane receptor protein&lt;/span&gt;&lt;/font&gt;&lt;span style="orphans: 3; widows: 3;"&gt;s patched (PTC) in drosophila segmentation&lt;/span&gt;&lt;div&gt;for more information:&amp;nbsp;http://www.ncbi.nlm.nih.gov/mesh/67099744&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_47beb6a3-4301-4cac-8714-cc04e3660b96">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6cdf6476-8fcd-4c52-a842-eaed9873d268" qual:constant="false" qual:id="v_SLP" qual:maxLevel="1" qual:name="v_SLP"><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6cdf6476-8fcd-4c52-a842-eaed9873d268">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_5018bc10-1fb8-42ff-8cff-09d5ff15e2d3" qual:constant="false" qual:id="v_SMO" qual:maxLevel="1" qual:name="v_SMO"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Smoothened (SMO)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q29NW6" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q29NW6&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: smo&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;33196&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_5018bc10-1fb8-42ff-8cff-09d5ff15e2d3">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-19T12:29:55Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9649421"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c86b98f0-6c7d-4f09-be09-6fec645a9c95" qual:constant="false" qual:id="v_WG_external" qual:maxLevel="1" qual:name="v_WG_external"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;WG_external is an external activator in the Body segmentation in drosophila 2013 model&lt;/span&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c86b98f0-6c7d-4f09-be09-6fec645a9c95">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a12d1676-c9f4-40c8-a8c6-e49447893fab" qual:constant="false" qual:id="v_WG_protein" qual:maxLevel="1" qual:name="v_WG_protein"><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a12d1676-c9f4-40c8-a8c6-e49447893fab">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="e169e942-ab4b-49cb-bcc4-fa9893dc3183" qual:constant="false" qual:id="v_ci" qual:maxLevel="1" qual:name="v_ci"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Repressor protein gene CI&lt;div&gt;Gene Name: cI&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;1261955&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#e169e942-ab4b-49cb-bcc4-fa9893dc3183">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:2384212"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_75ffeeff-2534-4b47-9f76-aba96dd1bd90" qual:constant="false" qual:id="v_en" qual:maxLevel="1" qual:name="v_en"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>transcription factor Engrailed in drosophila segmentation</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_75ffeeff-2534-4b47-9f76-aba96dd1bd90">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_14badd4c-fcb3-4416-9c9d-960e556c2d9a" qual:constant="false" qual:id="v_hh" qual:maxLevel="1" qual:name="v_hh"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Hedgehog (HH) segment polarity gene&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q02936" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q02936&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: hh&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;42737&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_14badd4c-fcb3-4416-9c9d-960e556c2d9a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:1340474"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9874371"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10102270"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_998a4d1f-e728-4af2-aff0-d84dafca5886" qual:constant="false" qual:id="v_hh_external" qual:maxLevel="1" qual:name="v_hh_external"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>This is an external activator of the Body Segmentation in Drosophila 2013 paper</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_998a4d1f-e728-4af2-aff0-d84dafca5886">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_03b745e1-bf1e-4143-adb1-e61582056bb8" qual:constant="false" qual:id="v_ptc" qual:maxLevel="1" qual:name="v_ptc"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Patched (ptc) membrane protein&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P18502" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;P18502&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: ptc&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;35851&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_03b745e1-bf1e-4143-adb1-e61582056bb8">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-05-18T13:55:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4c40f5f3-0287-4893-a33d-923d6a9bf2e0" qual:constant="false" qual:id="v_wg" qual:maxLevel="1" qual:name="v_wg"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Wingless&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P09615" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P09615&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: wg&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;34009&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4c40f5f3-0287-4893-a33d-923d6a9bf2e0">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T19:54:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9431812"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23520449"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8769644"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12782112"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10529809"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_CIA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CI_protein in conjunction with either hh_external or PTC_protein positively regulates CIA [1,2,3,4,5,6].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CIA_in_v_CI_protein" qual:qualitativeSpecies="v_CI_protein" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;When&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;SMO is active, CI is converted to a transcriptional&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;activator CIA" [1,2,3,4,5,6]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CIA_in_v_PTC_protein" qual:qualitativeSpecies="v_PTC_protein" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CI_protein in conjunction with either hh_external or PTC_protein positively regulates CIA [1,6].</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CIA_in_v_hh_external" qual:qualitativeSpecies="v_hh_external" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CI_protein in conjunction with either hh_external or PTC_protein positively regulates CIA [1,6].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CIA_out" qual:qualitativeSpecies="v_CIA" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CI_protein</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_CI_protein</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CIR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CI_protein and PTC_protein and hh_external work in conjunction to positively regulates CIR [1,2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CIR_in_v_CI_protein" qual:qualitativeSpecies="v_CI_protein" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CI_protein and PTC_protein and hh_external work in conjunction to positively regulates CIR [1,2].</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CIR_in_v_PTC_protein" qual:qualitativeSpecies="v_PTC_protein" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;"existence of PTC in those cells is very important because&amp;nbsp;&lt;span style="font-size: 10pt;"&gt;their signaling maintains the production of CIR" [1]&lt;/span&gt;&lt;/div&gt;&lt;div&gt;CI_protein and PTC_protein and hh_external work in conjunction to positively regulates CIR [1,2].&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CIR_in_v_hh_external" qual:qualitativeSpecies="v_hh_external" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CI_protein and PTC_protein and hh_external work in conjunction to positively regulates CIR [1,2].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CIR_out" qual:qualitativeSpecies="v_CIR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_CI_protein</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CI_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>ci positively regulates CI_protein [1,2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CI_protein_in_v_ci" qual:qualitativeSpecies="v_ci" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ci positively regulates CI_protein [1,2].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CI_protein_out" qual:qualitativeSpecies="v_CI_protein" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_ci</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_EN_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>en positively regulates EN_protein [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_EN_protein_in_v_en" qual:qualitativeSpecies="v_en" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"WG_external and SLP in conjunction positively regulate En" [1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_EN_protein_out" qual:qualitativeSpecies="v_EN_protein" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_en</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_HH_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>hh positively regulates HH_protein [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_HH_protein_in_v_hh" qual:qualitativeSpecies="v_hh" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;hh positively regulates HH_protein [1,2]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_HH_protein_out" qual:qualitativeSpecies="v_HH_protein" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_hh</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PH"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PTC_protein in conjunction with hh_external positively regulates PH [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_PH_in_v_PTC_protein" qual:qualitativeSpecies="v_PTC_protein" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PTC_protein in conjunction with hh_external positively regulates PH [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PH_in_v_hh_external" qual:qualitativeSpecies="v_hh_external" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;"The important&amp;nbsp;&lt;span style="font-size: 10pt;"&gt;role of HH in the networkis re?ected in the fact that it&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;affects the future expression of four other proteins (CIA,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;CIR, PTC and PH) in the neighboring cells" [1,2]&lt;/div&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_PH_out" qual:qualitativeSpecies="v_PH" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PTC_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;ptc activates PTC_protein [1,2]. PTC_protein in conjunction with hh_external positively regulates PTC_protein [1,2].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_PTC_protein_in_v_PTC_protein" qual:qualitativeSpecies="v_PTC_protein" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PTC_protein self regulates [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PTC_protein_in_v_hh_external" qual:qualitativeSpecies="v_hh_external" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;The important&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;role of HH in the networkis re?ected in the fact that it&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;affects the future expression of four other proteins (CIA,&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;CIR, PTC and PH) in the neighboring cells&lt;/span&gt;" [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PTC_protein_in_v_ptc" qual:qualitativeSpecies="v_ptc" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ptc activates PTC_protein [1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_PTC_protein_out" qual:qualitativeSpecies="v_PTC_protein" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_ptc</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SLP"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_SLP_out" qual:qualitativeSpecies="v_SLP" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_SMO"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PTC_protein positively regulates SMO. hh_external positively regulates SMO. [1,2,3]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_SMO_in_v_PTC_protein" qual:qualitativeSpecies="v_PTC_protein" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;Binding of HH&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;to PTC removes the inhibition of SMO" [1,2,3]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SMO_in_v_hh_external" qual:qualitativeSpecies="v_hh_external" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;Binding of HH&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;to PTC removes the inhibition of SMO" [1,2,3]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_SMO_out" qual:qualitativeSpecies="v_SMO" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_hh_external</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_PTC_protein</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_WG_external"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_WG_external_out" qual:qualitativeSpecies="v_WG_external" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_WG_protein"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>wg positively regulates WG_protein [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_WG_protein_in_v_wg" qual:qualitativeSpecies="v_wg" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The segment polarity gene, wg, encodes for the transcription factor WG_protein [1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_WG_protein_out" qual:qualitativeSpecies="v_WG_protein" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_wg</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ci"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>EN_protein positively regulates Ci [1,2,3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ci_in_v_EN_protein" qual:qualitativeSpecies="v_EN_protein" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;"&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;EN contains a&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;separate repression domain&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;that affects the transcription of ci" [1,2,3]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ci_out" qual:qualitativeSpecies="v_ci" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_EN_protein</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_en"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>WG_external positively regulates En and SLP in conjunction negatively regulates En [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_en_in_v_SLP" qual:qualitativeSpecies="v_SLP" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>SLP negatively regulates En [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_en_in_v_WG_external" qual:qualitativeSpecies="v_WG_external" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>WG_external positively regulates En [1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_en_out" qual:qualitativeSpecies="v_en" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_WG_external</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SLP</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_hh"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>EN_protein positively regulates Hh, while CIR negatively regulates Hh [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_hh_in_v_CIR" qual:qualitativeSpecies="v_CIR" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CIR a transcriptional repressor that represses Hh transcription [1,2,4,5]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_hh_in_v_EN_protein" qual:qualitativeSpecies="v_EN_protein" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"EN, the homeodomain-containing product of the en gene, promotes the transcription of the hedgehog gene (hh)" [1,2,3]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_hh_out" qual:qualitativeSpecies="v_hh" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_EN_protein</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_hh_external"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_hh_external_out" qual:qualitativeSpecies="v_hh_external" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_ptc"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CIA and EN_protein and not CIR positively regulate Ptc [1,2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ptc_in_v_CIA" qual:qualitativeSpecies="v_CIA" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CIA and EN_protein and not CIR positively regulate Ptc [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ptc_in_v_CIR" qual:qualitativeSpecies="v_CIR" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CIA and EN_protein and not CIR positively regulate Ptc [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ptc_in_v_EN_protein" qual:qualitativeSpecies="v_EN_protein" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CIA and EN_protein and not CIR positively regulate Ptc [1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ptc_out" qual:qualitativeSpecies="v_ptc" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CIA</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_EN_protein</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_wg"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CIA in conjunction with SLP and not CIR regulate Wg [1,2]. wg in conjunction with either CIA and SLP and not CIR regulates wg itself [1,2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_wg_in_v_CIA" qual:qualitativeSpecies="v_CIA" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;When&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;SMO is active, CI is converted to a transcriptional&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;activator CIA that promotes the transcription of wg&lt;/span&gt;" [1,2,3,4,5]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_wg_in_v_CIR" qual:qualitativeSpecies="v_CIR" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;CI is cleaved to form CIR, a transcriptional&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;repressor that represses wg&lt;/span&gt;" [1,2,3]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_wg_in_v_SLP" qual:qualitativeSpecies="v_SLP" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"&lt;span style="font-size: 10pt;"&gt;slp encodes two forkhead domain&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;transcription factors with similar functions that activate&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;wg transcription&lt;/span&gt;" [1,2]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_wg_in_v_wg" qual:qualitativeSpecies="v_wg" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Wg positively regulates itself [1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_wg_out" qual:qualitativeSpecies="v_wg" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_wg</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_SLP</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CIA</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_CIA</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SLP</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_CIR</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

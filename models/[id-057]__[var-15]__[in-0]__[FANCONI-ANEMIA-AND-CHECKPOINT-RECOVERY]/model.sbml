@@ -1,1 +1,448 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ADD" qual:id="v_ADD"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ATM" qual:id="v_ATM"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ATR" qual:id="v_ATR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CHKREC" qual:id="v_CHKREC"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_DSB_" qual:id="v_DSB_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_FAHRR" qual:id="v_FAHRR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_FANCD2I" qual:id="v_FANCD2I"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_FAcore" qual:id="v_FAcore"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_HRR2" qual:id="v_HRR2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ICL" qual:id="v_ICL"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_NHEJ" qual:id="v_NHEJ"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_NUC1" qual:id="v_NUC1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_NUC2" qual:id="v_NUC2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_TLS" qual:id="v_TLS"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_p53" qual:id="v_p53"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_ADD"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_NUC1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ADD_in_v_NUC1" essential="true"/><qual:input qual:qualitativeSpecies="v_NUC2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ADD_in_v_NUC2" essential="true"/><qual:input qual:qualitativeSpecies="v_TLS" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ADD_in_v_TLS" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ADD" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ADD_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ATM"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ATR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ATM_in_v_ATR" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ATM_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ATM_in_v_DSB_" essential="true"/><qual:input qual:qualitativeSpecies="v_FAcore" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ATM_in_v_FAcore" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ATM" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ATM_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ATR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ATM" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ATR_in_v_ATM" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ATR_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ATR_in_v_ICL" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ATR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ATR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CHKREC"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ADD" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CHKREC_in_v_ADD" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CHKREC_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CHKREC_in_v_DSB_" essential="true"/><qual:input qual:qualitativeSpecies="v_FAHRR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CHKREC_in_v_FAHRR" essential="true"/><qual:input qual:qualitativeSpecies="v_HRR2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CHKREC_in_v_HRR2" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CHKREC_in_v_ICL" essential="true"/><qual:input qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CHKREC_in_v_NHEJ" essential="true"/><qual:input qual:qualitativeSpecies="v_TLS" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CHKREC_in_v_TLS" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CHKREC_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ADD</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_DSB_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_FAHRR" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_DSB__in_v_FAHRR" essential="true"/><qual:input qual:qualitativeSpecies="v_HRR2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_DSB__in_v_HRR2" essential="true"/><qual:input qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_DSB__in_v_NHEJ" essential="true"/><qual:input qual:qualitativeSpecies="v_NUC1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_DSB__in_v_NUC1" essential="true"/><qual:input qual:qualitativeSpecies="v_NUC2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_DSB__in_v_NUC2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_DSB__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FAHRR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_FAHRR_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FAHRR_in_v_DSB_" essential="true"/><qual:input qual:qualitativeSpecies="v_FANCD2I" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FAHRR_in_v_FANCD2I" essential="true"/><qual:input qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_FAHRR_in_v_NHEJ" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_FAHRR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_FAHRR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FANCD2I"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ATM" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FANCD2I_in_v_ATM" essential="true"/><qual:input qual:qualitativeSpecies="v_ATR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FANCD2I_in_v_ATR" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_FANCD2I_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FANCD2I_in_v_DSB_" essential="false"/><qual:input qual:qualitativeSpecies="v_FAcore" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FANCD2I_in_v_FAcore" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_FANCD2I" qual:transitionEffect="assignmentLevel" qual:id="tr_v_FANCD2I_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><or/><apply><and/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FAcore"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ATM" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FAcore_in_v_ATM" essential="true"/><qual:input qual:qualitativeSpecies="v_ATR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FAcore_in_v_ATR" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_FAcore_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FAcore_in_v_ICL" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_FAcore" qual:transitionEffect="assignmentLevel" qual:id="tr_v_FAcore_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_HRR2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_HRR2_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_HRR2_in_v_DSB_" essential="true"/><qual:input qual:qualitativeSpecies="v_FAHRR" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_HRR2_in_v_FAHRR" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_HRR2_in_v_ICL" essential="true"/><qual:input qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_HRR2_in_v_NHEJ" essential="true"/><qual:input qual:qualitativeSpecies="v_NUC2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_HRR2_in_v_NUC2" essential="true"/><qual:input qual:qualitativeSpecies="v_TLS" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_HRR2_in_v_TLS" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_HRR2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_HRR2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><and/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><or/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ICL"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_ICL_in_v_DSB_" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ICL_in_v_ICL" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ICL" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ICL_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NHEJ"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_NHEJ_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NHEJ_in_v_DSB_" essential="true"/><qual:input qual:qualitativeSpecies="v_FAHRR" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_NHEJ_in_v_FAHRR" essential="true"/><qual:input qual:qualitativeSpecies="v_HRR2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_NHEJ_in_v_HRR2" essential="true"/><qual:input qual:qualitativeSpecies="v_NUC2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NHEJ_in_v_NUC2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="assignmentLevel" qual:id="tr_v_NHEJ_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NUC1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_FANCD2I" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC1_in_v_FANCD2I" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC1_in_v_ICL" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_NUC1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_NUC1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NUC2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ATM" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC2_in_v_ATM" essential="true"/><qual:input qual:qualitativeSpecies="v_ATR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC2_in_v_ATR" essential="true"/><qual:input qual:qualitativeSpecies="v_FANCD2I" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_NUC2_in_v_FANCD2I" essential="true"/><qual:input qual:qualitativeSpecies="v_FAcore" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_NUC2_in_v_FAcore" essential="true"/><qual:input qual:qualitativeSpecies="v_ICL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC2_in_v_ICL" essential="true"/><qual:input qual:qualitativeSpecies="v_NUC1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC2_in_v_NUC1" essential="true"/><qual:input qual:qualitativeSpecies="v_p53" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NUC2_in_v_p53" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_NUC2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_NUC2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_p53</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TLS"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ADD" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_TLS_in_v_ADD" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_TLS_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_FAcore" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_TLS_in_v_FAcore" essential="false"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_TLS" qual:transitionEffect="assignmentLevel" qual:id="tr_v_TLS_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ADD</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_ADD</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_p53"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ATM" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_p53_in_v_ATM" essential="true"/><qual:input qual:qualitativeSpecies="v_ATR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_p53_in_v_ATR" essential="true"/><qual:input qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p53_in_v_CHKREC" essential="true"/><qual:input qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_p53_in_v_NHEJ" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_p53" qual:transitionEffect="assignmentLevel" qual:id="tr_v_p53_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M4790" metaid="_01391e08-c2ef-4eb7-86df-4013a1088d98" name="Fanconi anemia and checkpoint recovery"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">The FA/BRCA pathway repairs DNA interstrand crosslinks. Mutations in this pathway cause Fanconi anemia (FA), a chromosome instability syndrome with bone marrow failure and cancer predisposition. Upon DNA damage, normal and FA cells inhibit the cell cycle progression, until the G2/M checkpoint is turned off by the checkpoint recovery, which becomes activated when the DNA damage has been repaired. Interestingly, highly damaged FA cells seem to override the G2/M checkpoint. In this study we explored with a Boolean network model and key experiments whether checkpoint recovery activation occurs in FA cells with extensive unrepaired DNA damage. Computational simulations suggested that in FA mutants checkpoint recovery activity inhibits the checkpoint components despite unrepaired DNA damage, a behavior that we did not observed in wild-type simulations. This result implies that FA cells would eventually reenter the cell cycle after a DNA damage induced G2/M checkpoint arrest, but before the damage has been fixed. We observed that FA-A cells activate the G2/M checkpoint and arrest in G2 phase, but eventually reach mitosis and divide with unrepaired DNA damage, thus resolving the initial checkpoint arrest. Based on our model result we look for ectopic activity of checkpoint recovery components. We found that checkpoint recovery components, such as PLK1, are expressed to a similar extent as normal undamaged cells do, even though FA-A cells harbor highly damaged DNA. Our results show that FA cells, despite extensive DNA damage, do not loss the capacity to express the transcriptional and protein components of checkpoint recovery that might eventually allow their division with unrepaired DNA damage. This might allow cell survival but increases the genomic instability inherent to FA individuals and promotes cancer.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_01391e08-c2ef-4eb7-86df-4013a1088d98">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Crowther</vCard:Family>
+	<vCard:Given>Audrey</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>audrey.crowther@huskers.unl.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-08-28T19:07:05Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:29:15Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:26385365"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_0c339fc2-f0d9-46e5-9bec-74f01edee2d9" qual:constant="false" qual:id="v_ADD" qual:maxLevel="1" qual:name="v_ADD"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>DNA adducts</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_0c339fc2-f0d9-46e5-9bec-74f01edee2d9">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-08-28T22:54:12Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7a56d1be-14e3-4dfd-baaf-3023d18ef234" qual:constant="false" qual:id="v_ATM" qual:maxLevel="1" qual:name="v_ATM"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ataxia Telangiectasia Mutated</p><p>UniProt ID: Q13315</p><p>Gene Name: ATM</p><p>Gene ID: 472</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7a56d1be-14e3-4dfd-baaf-3023d18ef234">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-07T12:24:10Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7732efc4-4413-48d4-8b6d-2f1d2a6548ba" qual:constant="false" qual:id="v_ATR" qual:maxLevel="1" qual:name="v_ATR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Gene Name: ATR</p><p>Ataxia Telangiectasia and Rad3-Related checkpoint protein</p><p>UniProt ID: Q13535</p><p>Gene ID: 545</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7732efc4-4413-48d4-8b6d-2f1d2a6548ba">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-08-28T22:44:31Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1586c74c-c49e-473e-943a-7188bf5d74a6" qual:constant="false" qual:id="v_CHKREC" qual:maxLevel="1" qual:name="v_CHKREC"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Checkpoint Recovery Process</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1586c74c-c49e-473e-943a-7188bf5d74a6">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-09T09:54:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_97565c22-c22a-40e2-b1e3-0b10219df813" qual:constant="false" qual:id="v_DSB_" qual:maxLevel="1" qual:name="v_DSB_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Double-strand break</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_97565c22-c22a-40e2-b1e3-0b10219df813">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:17:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="cdfa7fc2-3467-4716-9d32-d0961956325b" qual:constant="false" qual:id="v_FAHRR" qual:maxLevel="1" qual:name="v_FAHRR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>This node represents the proteins that act in the Homologous Recombination Repair pathway, including  FANCD1N, RAD51, HRR, ssDNARPA, FANCJMLH1, MRN, and BRCA1.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#cdfa7fc2-3467-4716-9d32-d0961956325b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T09:02:15Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_07116857-1b71-4a02-ae4e-37ef56dbb166" qual:constant="false" qual:id="v_FANCD2I" qual:maxLevel="1" qual:name="v_FANCD2I"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fanconi anemia group I protein/ Fanconi anemia group D2 protein</p><p>Gene Name: FANCI/FANCD2</p><p>UniProt ID: Q9NVI1/Q9BXW9</p><p>Gene ID: 55215/2175</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_07116857-1b71-4a02-ae4e-37ef56dbb166">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T09:02:15Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_5b8d748e-72ac-4a61-ab39-eed1b72d8da5" qual:constant="false" qual:id="v_FAcore" qual:maxLevel="1" qual:name="v_FAcore"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>FA core complex</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_5b8d748e-72ac-4a61-ab39-eed1b72d8da5">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-07T12:24:10Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_575bd940-2ae7-485a-b9a8-c728b02710b7" qual:constant="false" qual:id="v_HRR2" qual:maxLevel="1" qual:name="v_HRR2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Homologous Recombination repair</p><p>This node represents the alternative Homologous Recombination Repair Pathway</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_575bd940-2ae7-485a-b9a8-c728b02710b7">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:17:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_09e61094-0391-4cc4-b6db-18c76390fecb" qual:constant="false" qual:id="v_ICL" qual:maxLevel="1" qual:name="v_ICL"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interstrand cross links</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_09e61094-0391-4cc4-b6db-18c76390fecb">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:02:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_8af6923c-aaf9-4859-81c7-1012d577ebb1" qual:constant="false" qual:id="v_NHEJ" qual:maxLevel="1" qual:name="v_NHEJ"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>DNA End Joining Repair protein</p><p>For more info: http://www.ncbi.nlm.nih.gov/mesh/?term=nhej</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_8af6923c-aaf9-4859-81c7-1012d577ebb1">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:02:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9f28d1d3-669a-4c69-bad1-c0f875424991" qual:constant="false" qual:id="v_NUC1" qual:maxLevel="1" qual:name="v_NUC1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Nuclease mediated	 ICL incision</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9f28d1d3-669a-4c69-bad1-c0f875424991">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T10:17:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6fb7fdbf-0900-4596-94f6-aa3fbfa04c05" qual:constant="false" qual:id="v_NUC2" qual:maxLevel="1" qual:name="v_NUC2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Nuclease mediated	 ICL incision</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6fb7fdbf-0900-4596-94f6-aa3fbfa04c05">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:17:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_89a8ff6f-61ed-4a0c-9634-e484aa871811" qual:constant="false" qual:id="v_TLS" qual:maxLevel="1" qual:name="v_TLS"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Proliferation cell nuclear antigen (PCNA), translesion synthesis (TLS)</p><p>Abbreviated from PCNATLS to TLS</p><p>UniProt AccessionID: P12004</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_89a8ff6f-61ed-4a0c-9634-e484aa871811">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-10T13:17:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1766cb8e-c9e1-44f8-9aa4-64c8b5d0d239" qual:constant="false" qual:id="v_p53" qual:maxLevel="1" qual:name="v_p53"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cellular tumor antigen p53</p><p>Gene Name: TP53</p><p>UniProt ID: P04637</p><p>NCBI Gene ID: 7157</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1766cb8e-c9e1-44f8-9aa4-64c8b5d0d239">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T10:17:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10766245"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_ADD"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>NUC1 and NUC2 activate ADD.</p><p>TLS inhibits ADD.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ADD_in_v_NUC1" qual:qualitativeSpecies="v_NUC1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NUC1 and NUC2 cleave DNA, creating ADDs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ADD_in_v_NUC2" qual:qualitativeSpecies="v_NUC2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NUC1 and NUC2 cleave DNA, creating ADDs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ADD_in_v_TLS" qual:qualitativeSpecies="v_TLS" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>TLS aids in repairing ADDs.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ADD_out" qual:qualitativeSpecies="v_ADD" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ATM"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>ATR activates ATM.</p><p>DSB activates ATM.</p><p>CHKREC inhibits ATM.</p><p>FAcore inhibits ATM.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ATM_in_v_ATR" qual:qualitativeSpecies="v_ATR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATR phosphorylates ATM.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ATM_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC activation leads to ATM dephosphorylation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ATM_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATM recognizes the nucleosome disruption caused by DSBs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ATM_in_v_FAcore" qual:qualitativeSpecies="v_FAcore" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The FA pathway is activated after ATM inhibition by KU-55933.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ATM_out" qual:qualitativeSpecies="v_ATM" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ATR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CHKREC inhibits ATR.</p><p>ATM activates ATR.</p><p>ICL activates ATR.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ATR_in_v_ATM" qual:qualitativeSpecies="v_ATM" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATM indirectly activates ATR.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ATR_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC inactivates ATR (Inferred interaction).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ATR_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of ICL leads to ATR recuirment to the site of damage via ATRIP.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ATR_out" qual:qualitativeSpecies="v_ATR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CHKREC"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>TLS, NHEJ, HRR2, or FAHRR activate sCHKREC.</p><p>CHKREC inactivates itself.</p><p>DSB inhbits CHKREC.</p><p>ADD inhibits CHKREC.</p><p>ICL inhibits CHKREC.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_ADD" qual:qualitativeSpecies="v_ADD" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The absence of ADD activates CHKREC (Inferred interaction).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC inactivates itself (Inferred interaction).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The absence of DSB allows for CHKREC activation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_FAHRR" qual:qualitativeSpecies="v_FAHRR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The HRR pathway repairs DNA damage, which activates CHKREC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_HRR2" qual:qualitativeSpecies="v_HRR2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The HRR pathway repairs DNA damage, which activates CHKREC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The absence of ICL activates CHKREC (Inferred interaction).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_NHEJ" qual:qualitativeSpecies="v_NHEJ" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The NHEJ pathway repairs DNA damage, which activates CHKREC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CHKREC_in_v_TLS" qual:qualitativeSpecies="v_TLS" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>TLS allows for DNA replication to continue past the point of damage, which activates CHKREC.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CHKREC_out" qual:qualitativeSpecies="v_CHKREC" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ADD</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_DSB_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>NUC2 activates DSB.</p><p>HRR2 inhibits DSB.</p><p>NHEJ inhibits DSB.</p><p>FAHRR inhibits DSB.</p><p>NUC1 activates DSB.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_DSB__in_v_FAHRR" qual:qualitativeSpecies="v_FAHRR" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FAHRR repairs DSBs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DSB__in_v_HRR2" qual:qualitativeSpecies="v_HRR2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>HRR2 repairs DSBs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DSB__in_v_NHEJ" qual:qualitativeSpecies="v_NHEJ" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NHEJ repairs DSBs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DSB__in_v_NUC1" qual:qualitativeSpecies="v_NUC1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NUC1 cleaves DNA, creating DSBs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DSB__in_v_NUC2" qual:qualitativeSpecies="v_NUC2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NUC2 cleaves DNA, creating DSBs.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_DSB__out" qual:qualitativeSpecies="v_DSB_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FAHRR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>FANCD2I in conjunction with DSB activates FAHRR.</p><p>NHEJ in conjunction with CHKREC inhibits FAHRR.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_FAHRR_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC indirectly inhibits FAHRR.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FAHRR_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of DSB leads to monoubiquitination of FANCD2I, which causes its localized into chromatin-associated foci containing DNA replication and repair factors.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FAHRR_in_v_FANCD2I" qual:qualitativeSpecies="v_FANCD2I" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of DSB leads to monoubiquitination of FANCD2I, which causes its localized into chromatin-associated foci containing DNA replication and repair factors.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FAHRR_in_v_NHEJ" qual:qualitativeSpecies="v_NHEJ" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NHEJ indirectly inhibits FAHRR.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_FAHRR_out" qual:qualitativeSpecies="v_FAHRR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FANCD2I"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>FAcore in conjunction with ATM or ATR, or DSB with ATR or ATM activate FANCD21.</p><p>CHKREC inhibits FANCD21.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_FANCD2I_in_v_ATM" qual:qualitativeSpecies="v_ATM" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATM positively regulates FANCD2I through phosphorylation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FANCD2I_in_v_ATR" qual:qualitativeSpecies="v_ATR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATR positively regulates FANCD2I through phosphorylation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FANCD2I_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Upon repair of DNA damage, FANCD2 and  FANCI dissociate.</p></body>
+            </notes></qual:input><qual:input essential="false" qual:id="tr_v_FANCD2I_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The presence of DSB promotes FANCD2l to load onto chromatin.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FANCD2I_in_v_FAcore" qual:qualitativeSpecies="v_FAcore" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FAcore ubiquitinates FANCD2I.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_FANCD2I_out" qual:qualitativeSpecies="v_FANCD2I" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><or/><apply><and/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FAcore"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>ICL in conjunction with ATM or ATR activates FAcore.</p><p>CHKREC negatively regulates FAcore.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_FAcore_in_v_ATM" qual:qualitativeSpecies="v_ATM" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATM recruits proteins involved in the FAcore complex.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FAcore_in_v_ATR" qual:qualitativeSpecies="v_ATR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATR recruits proteins involved in the FAcore complex.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FAcore_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>In mitosis, the FAcore is hyperphosphorylated, which induces its release from FANCM.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_FAcore_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of ICL leads to recruitment of the FAcore.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_FAcore_out" qual:qualitativeSpecies="v_FAcore" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_HRR2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>NHEJ in conjunction with ICL, DSB, and NUC2 activates HRR2.</p><p>FAHRR inhibits HRR2.</p><p>NHEJ inhibits HRR2.</p><p>TLS in conjunction with DSB and NUC2 activates HRR2.</p><p>CHKREC inhibits HRR2.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_HRR2_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC indirectly inhibits HRR2.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_HRR2_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of DSB activates HRR2.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_HRR2_in_v_FAHRR" qual:qualitativeSpecies="v_FAHRR" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The alternative HRR pathway does not occur if FAHRR is functioning.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_HRR2_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of ICL activates HRR2</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_HRR2_in_v_NHEJ" qual:qualitativeSpecies="v_NHEJ" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NHEJ is a pathway used to repair double-stranded breaks. The activation of NHEJ eliminates the need for the HRR2 pathway.</p><p>NHEJ can create DSB, activating HRR2.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_HRR2_in_v_NUC2" qual:qualitativeSpecies="v_NUC2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NUC2 generates DSBs.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_HRR2_in_v_TLS" qual:qualitativeSpecies="v_TLS" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>TLS indirectly activates HRR2.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_HRR2_out" qual:qualitativeSpecies="v_HRR2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_TLS</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><and/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><or/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ICL"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>ICL activates itself.</p><p>DSB inhibits ICL.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ICL_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>DSB phophorylates ICL, which inhibits ICL.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ICL_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ICL positively regulates itself (Inferred interaction).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ICL_out" qual:qualitativeSpecies="v_ICL" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NHEJ"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>DSB in conjuction with NUC2 activates NHEJ.</p><p>CHKREC, HRR2, or FAHRR inhibit NHEJ.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_NHEJ_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC inhibits NHEJ through monoubiquiylation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NHEJ_in_v_DSB_" qual:qualitativeSpecies="v_DSB_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Cleavage of DNA by NUC2 as a result of DSB activates NHEJ.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NHEJ_in_v_FAHRR" qual:qualitativeSpecies="v_FAHRR" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FAHRR inhibits NHEJ through an interaction with Ku proteins.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NHEJ_in_v_HRR2" qual:qualitativeSpecies="v_HRR2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>When HRR2 is active, NHEJ is not (two different repair mechanisms).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NHEJ_in_v_NUC2" qual:qualitativeSpecies="v_NUC2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NUC2 produces a substrate for NHEJ.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_NHEJ_out" qual:qualitativeSpecies="v_NHEJ" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_NUC2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_DSB_</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_HRR2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FAHRR</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NUC1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>FANCD21 in conjunction with ICL activates NUC1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_NUC1_in_v_FANCD2I" qual:qualitativeSpecies="v_FANCD2I" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FANCD21 recruits NUC1.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC1_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FANCD21 in conjunction with ICL activates NUC1 through unhooking.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_NUC1_out" qual:qualitativeSpecies="v_NUC1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NUC2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>NUC1 in conjunction with p53 and ICL activates NUC2.</p><p>ICL in conjunction with ATM or ATR activates NUC2.</p><p>FAcore and FANCD21 activates NUC2.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_NUC2_in_v_ATM" qual:qualitativeSpecies="v_ATM" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATM phosphorylates downstream proteins to activate nuclease mediated ICL incision.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC2_in_v_ATR" qual:qualitativeSpecies="v_ATR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATR phosphorylates downstream proteins to activate nuclease mediated ICL incision.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC2_in_v_FANCD2I" qual:qualitativeSpecies="v_FANCD2I" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FANCD21 negatively regulates NUC2 through unhooking.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC2_in_v_FAcore" qual:qualitativeSpecies="v_FAcore" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>FAcore indirectly negatively regulates NUC2.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC2_in_v_ICL" qual:qualitativeSpecies="v_ICL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Nuclease activity has a role in unhooking ICL lesions.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC2_in_v_NUC1" qual:qualitativeSpecies="v_NUC1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Nuclease activity has a role in unhooking ICL lesions.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_NUC2_in_v_p53" qual:qualitativeSpecies="v_p53" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>p53 is predicted to promote nuclease activity.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_NUC2_out" qual:qualitativeSpecies="v_NUC2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_NUC1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_ICL</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_p53</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FANCD2I</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TLS"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>ADD activates TLS.</p><p>CHKREC inhibits TLS.</p><p>FAcore in conjunction with ADD activates TLS.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_TLS_in_v_ADD" qual:qualitativeSpecies="v_ADD" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Detection of ADD causes the activation of TLS.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_TLS_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>In the absence of damage, PCNA is SUMOylated to inhibit TLS.</p></body>
+            </notes></qual:input><qual:input essential="false" qual:id="tr_v_TLS_in_v_FAcore" qual:qualitativeSpecies="v_FAcore" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The FAcore channels DNA lesions into damage bypass pathways.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_TLS_out" qual:qualitativeSpecies="v_TLS" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_FAcore</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ADD</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_ADD</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_p53"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>NHEJ, ATM, or ATR activates p53.</p><p>CHKREC inhibits p53.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_p53_in_v_ATM" qual:qualitativeSpecies="v_ATM" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATM positively regulates p53 through phosphorylation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p53_in_v_ATR" qual:qualitativeSpecies="v_ATR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>ATR positively regulates p53 through phosphorylation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p53_in_v_CHKREC" qual:qualitativeSpecies="v_CHKREC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CHKREC leads to the dephosphorylation of p53.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p53_in_v_NHEJ" qual:qualitativeSpecies="v_NHEJ" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NHEJ positively regulates p53 through phosphorylation.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_p53_out" qual:qualitativeSpecies="v_p53" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_NHEJ</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_ATM</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_ATR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CHKREC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

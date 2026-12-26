@@ -1,1 +1,318 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_3a" qual:id="v_3a"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_3b" qual:id="v_3b"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_7a" qual:id="v_7a"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_AP_1_complex" qual:id="v_AP_1_complex"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ATF2_phosphorylated" qual:id="v_ATF2_phosphorylated"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Apoptosis_phenotype" qual:id="v_Apoptosis_phenotype"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Autophagy_phenotype" qual:id="v_Autophagy_phenotype"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_BCL2_phosphorylated" qual:id="v_BCL2_phosphorylated"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Innate_Immunity_phenotype" qual:id="v_Innate_Immunity_phenotype"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MAP2K4_phosphorylated" qual:id="v_MAP2K4_phosphorylated"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MAP2K7_phosphorylated" qual:id="v_MAP2K7_phosphorylated"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MEKK1_4_complex" qual:id="v_MEKK1_4_complex"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MLK1_2_3_complex" qual:id="v_MLK1_2_3_complex"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_S" qual:id="v_S"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SARS_CoV_1_proteins_complex" qual:id="v_SARS_CoV_1_proteins_complex"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_TP53_phosphorylated" qual:id="v_TP53_phosphorylated"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_TP53_signalling_phenotype" qual:id="v_TP53_signalling_phenotype"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_csa12_JNK_complex_cell" qual:id="v_csa12_JNK_complex_cell"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_csa1_JNK_complex_cell" qual:id="v_csa1_JNK_complex_cell"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_3a"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_3a" qual:transitionEffect="assignmentLevel" qual:id="tr_v_3a_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_3b"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_3b" qual:transitionEffect="assignmentLevel" qual:id="tr_v_3b_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_7a"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_7a" qual:transitionEffect="assignmentLevel" qual:id="tr_v_7a_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_AP_1_complex"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_3b" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AP_1_complex_in_v_3b" essential="true"/><qual:input qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AP_1_complex_in_v_csa1_JNK_complex_cell" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_AP_1_complex" qual:transitionEffect="assignmentLevel" qual:id="tr_v_AP_1_complex_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_3b</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ATF2_phosphorylated"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ATF2_phosphorylated_in_v_csa1_JNK_complex_cell" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ATF2_phosphorylated" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ATF2_phosphorylated_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Apoptosis_phenotype"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_BCL2_phosphorylated" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Apoptosis_phenotype_in_v_BCL2_phosphorylated" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Apoptosis_phenotype" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Apoptosis_phenotype_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_BCL2_phosphorylated</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Autophagy_phenotype"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_BCL2_phosphorylated" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Autophagy_phenotype_in_v_BCL2_phosphorylated" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Autophagy_phenotype" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Autophagy_phenotype_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_BCL2_phosphorylated</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_BCL2_phosphorylated"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_BCL2_phosphorylated_in_v_csa1_JNK_complex_cell" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_BCL2_phosphorylated" qual:transitionEffect="assignmentLevel" qual:id="tr_v_BCL2_phosphorylated_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Innate_Immunity_phenotype"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AP_1_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Innate_Immunity_phenotype_in_v_AP_1_complex" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Innate_Immunity_phenotype" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Innate_Immunity_phenotype_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_AP_1_complex</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MAP2K4_phosphorylated"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_MEKK1_4_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MAP2K4_phosphorylated_in_v_MEKK1_4_complex" essential="true"/><qual:input qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MAP2K4_phosphorylated_in_v_SARS_CoV_1_proteins_complex" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MAP2K4_phosphorylated" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MAP2K4_phosphorylated_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_MEKK1_4_complex</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MAP2K7_phosphorylated"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_MLK1_2_3_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MAP2K7_phosphorylated_in_v_MLK1_2_3_complex" essential="true"/><qual:input qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MAP2K7_phosphorylated_in_v_SARS_CoV_1_proteins_complex" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MAP2K7_phosphorylated" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MAP2K7_phosphorylated_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_MLK1_2_3_complex</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MEKK1_4_complex"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEKK1_4_complex_in_v_SARS_CoV_1_proteins_complex" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MEKK1_4_complex" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MEKK1_4_complex_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MLK1_2_3_complex"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MLK1_2_3_complex_in_v_SARS_CoV_1_proteins_complex" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MLK1_2_3_complex" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MLK1_2_3_complex_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_S" qual:transitionEffect="assignmentLevel" qual:id="tr_v_S_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_SARS_CoV_1_proteins_complex"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SARS_CoV_1_proteins_complex_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_TP53_phosphorylated"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_TP53_phosphorylated_in_v_csa1_JNK_complex_cell" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_TP53_phosphorylated" qual:transitionEffect="assignmentLevel" qual:id="tr_v_TP53_phosphorylated_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TP53_signalling_phenotype"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_TP53_phosphorylated" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_TP53_signalling_phenotype_in_v_TP53_phosphorylated" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_TP53_signalling_phenotype" qual:transitionEffect="assignmentLevel" qual:id="tr_v_TP53_signalling_phenotype_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_TP53_phosphorylated</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_csa12_JNK_complex_cell"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_csa12_JNK_complex_cell" qual:transitionEffect="assignmentLevel" qual:id="tr_v_csa12_JNK_complex_cell_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_csa1_JNK_complex_cell"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_3a" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_csa1_JNK_complex_cell_in_v_3a" essential="true"/><qual:input qual:qualitativeSpecies="v_7a" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_csa1_JNK_complex_cell_in_v_7a" essential="true"/><qual:input qual:qualitativeSpecies="v_MAP2K4_phosphorylated" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_csa1_JNK_complex_cell_in_v_MAP2K4_phosphorylated" essential="true"/><qual:input qual:qualitativeSpecies="v_MAP2K7_phosphorylated" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_csa1_JNK_complex_cell_in_v_MAP2K7_phosphorylated" essential="true"/><qual:input qual:qualitativeSpecies="v_S" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_csa1_JNK_complex_cell_in_v_S" essential="true"/><qual:input qual:qualitativeSpecies="v_csa12_JNK_complex_cell" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_csa1_JNK_complex_cell_in_v_csa12_JNK_complex_cell" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:transitionEffect="assignmentLevel" qual:id="tr_v_csa1_JNK_complex_cell_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_MAP2K4_phosphorylated</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MAP2K7_phosphorylated</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_7a</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_3a</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_csa12_JNK_complex_cell</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_csa12_JNK_complex_cell</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_S</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="model_id"><listOfCompartments><compartment constant="true" id="comp1"/></listOfCompartments><layout:listOfLayouts><layout:layout id="layout1"><layout:dimensions height="1150" width="1800"/><layout:listOfAdditionalGraphicalObjects><layout:generalGlyph layout:id="csa1_glyph" layout:reference="v_csa1_JNK_complex_cell"><layout:boundingBox><layout:position layout:x="716.0" layout:y="652.0"/><layout:dimensions layout:height="168.0" layout:width="142.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="csa2_glyph" layout:reference="v_MLK1_2_3_complex"><layout:boundingBox><layout:position layout:x="262.0" layout:y="245.0"/><layout:dimensions layout:height="142.0" layout:width="116.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="csa4_glyph" layout:reference="v_AP_1_complex"><layout:boundingBox><layout:position layout:x="1175.0" layout:y="414.0"/><layout:dimensions layout:height="120.0" layout:width="100.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="csa5_glyph" layout:reference="v_SARS_CoV_1_proteins_complex"><layout:boundingBox><layout:position layout:x="125.0" layout:y="51.0"/><layout:dimensions layout:height="140.0" layout:width="307.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="csa3_glyph" layout:reference="v_MEKK1_4_complex"><layout:boundingBox><layout:position layout:x="256.0" layout:y="475.0"/><layout:dimensions layout:height="106.0" layout:width="118.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="csa12_glyph" layout:reference="v_csa12_JNK_complex_cell"><layout:boundingBox><layout:position layout:x="470.0" layout:y="651.0"/><layout:dimensions layout:height="168.0" layout:width="142.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa4_glyph" layout:reference="v_MAP2K4_phosphorylated"><layout:boundingBox><layout:position layout:x="537.0" layout:y="598.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa5_glyph" layout:reference="v_MAP2K7_phosphorylated"><layout:boundingBox><layout:position layout:x="522.0" layout:y="402.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa12_glyph" layout:reference="v_BCL2_phosphorylated"><layout:boundingBox><layout:position layout:x="1146.0" layout:y="731.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa16_glyph" layout:reference="v_Innate_Immunity_phenotype"><layout:boundingBox><layout:position layout:x="1393.0" layout:y="458.0"/><layout:dimensions layout:height="32.0" layout:width="119.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa17_glyph" layout:reference="v_Apoptosis_phenotype"><layout:boundingBox><layout:position layout:x="1412.5" layout:y="763.0"/><layout:dimensions layout:height="30.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa18_glyph" layout:reference="v_Autophagy_phenotype"><layout:boundingBox><layout:position layout:x="1412.5" layout:y="717.0"/><layout:dimensions layout:height="30.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa33_glyph" layout:reference="v_ATF2_phosphorylated"><layout:boundingBox><layout:position layout:x="1050.0" layout:y="888.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa34_glyph" layout:reference="v_TP53_phosphorylated"><layout:boundingBox><layout:position layout:x="1045.0" layout:y="950.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa36_glyph" layout:reference="v_TP53_signalling_phenotype"><layout:boundingBox><layout:position layout:x="1365.0" layout:y="951.5"/><layout:dimensions layout:height="36.0" layout:width="175.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa75_glyph" layout:reference="v_3b"><layout:boundingBox><layout:position layout:x="1083.0" layout:y="130.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa76_glyph" layout:reference="v_7a"><layout:boundingBox><layout:position layout:x="544.0" layout:y="130.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa77_glyph" layout:reference="v_3a"><layout:boundingBox><layout:position layout:x="444.0" layout:y="130.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph><layout:generalGlyph layout:id="sa78_glyph" layout:reference="v_S"><layout:boundingBox><layout:position layout:x="650.0" layout:y="130.0"/><layout:dimensions layout:height="40.0" layout:width="80.0"/></layout:boundingBox></layout:generalGlyph></layout:listOfAdditionalGraphicalObjects></layout:layout></layout:listOfLayouts><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:constant="false" qual:id="v_3a" qual:maxLevel="1" qual:name="v_3a"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s105">
+<bqmodel:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:uniprot:P59632"/>
+</rdf:Bag>
+</bqmodel:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:3a"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s105"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_3b" qual:maxLevel="1" qual:name="v_3b"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s103">
+<bqmodel:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:uniprot:P59633"/>
+</rdf:Bag>
+</bqmodel:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:3b"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s103"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_7a" qual:maxLevel="1" qual:name="v_7a"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s104">
+<bqmodel:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:uniprot:P59635"/>
+</rdf:Bag>
+</bqmodel:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:7a"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s104"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_AP_1_complex" qual:maxLevel="1" qual:name="v_AP_1_complex"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#s87"><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:JNK_complex_cell|3b"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s87"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description></rdf:RDF></annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_ATF2_phosphorylated" qual:maxLevel="1" qual:name="v_ATF2_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s37">
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:1386"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:1386"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:JNK_complex_cell"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s37"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_Apoptosis_phenotype" qual:maxLevel="1" qual:name="v_Apoptosis_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s20">
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:obo.go:GO%3A0006915"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:!BCL2_phosphorylated"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s20"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_Autophagy_phenotype" qual:maxLevel="1" qual:name="v_Autophagy_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s21">
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:obo.go:GO%3A0006914"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:BCL2_phosphorylated"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s21"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_BCL2_phosphorylated" qual:maxLevel="1" qual:name="v_BCL2_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s15">
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:596"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:596"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:JNK_complex_cell"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s15"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_Innate_Immunity_phenotype" qual:maxLevel="1" qual:name="v_Innate_Immunity_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s19">
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:obo.go:GO%3A0045087"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:AP-1_complex"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s19"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_MAP2K4_phosphorylated" qual:maxLevel="1" qual:name="v_MAP2K4_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s5">
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:6416"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:6416"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:MEKK1/4_complex|SARS-CoV-1 proteins_complex"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s5"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_MAP2K7_phosphorylated" qual:maxLevel="1" qual:name="v_MAP2K7_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s6">
+<bqmodel:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:5609"/>
+</rdf:Bag>
+</bqmodel:is>
+<bqmodel:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:5609"/>
+</rdf:Bag>
+</bqmodel:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:MLK1/2/3_complex|SARS-CoV-1 proteins_complex"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s6"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_MEKK1_4_complex" qual:maxLevel="1" qual:name="v_MEKK1_4_complex"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#s94"><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:SARS-CoV-1 proteins_complex"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s94"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description></rdf:RDF></annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_MLK1_2_3_complex" qual:maxLevel="1" qual:name="v_MLK1_2_3_complex"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#s49"><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:SARS-CoV-1 proteins_complex"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s49"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description></rdf:RDF></annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_S" qual:maxLevel="1" qual:name="v_S"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s106">
+<bqmodel:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:uniprot:P59594"/>
+</rdf:Bag>
+</bqmodel:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:S"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s106"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_SARS_CoV_1_proteins_complex" qual:maxLevel="1" qual:name="v_SARS_CoV_1_proteins_complex"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#s46"><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:SARS-CoV-1 proteins_complex"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s46"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description></rdf:RDF></annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_TP53_phosphorylated" qual:maxLevel="1" qual:name="v_TP53_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s38">
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:7157"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:is>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:ncbigene:7157"/>
+</rdf:Bag>
+</bqbiol:is>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:JNK_complex_cell"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s38"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_TP53_signalling_phenotype" qual:maxLevel="1" qual:name="v_TP53_signalling_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF>
+<rdf:Description rdf:about="#s40">
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:obo.go:GO%3A0072331"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:TP53_phosphorylated"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s40"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description>
+</rdf:RDF>
+</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_csa12_JNK_complex_cell" qual:maxLevel="1" qual:name="v_csa12_JNK_complex_cell"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#s107"><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:JNK_complex_cell"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s107"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description></rdf:RDF></annotation></qual:qualitativeSpecies><qual:qualitativeSpecies qual:constant="false" qual:id="v_csa1_JNK_complex_cell" qual:maxLevel="1" qual:name="v_csa1_JNK_complex_cell"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#s86"><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:function:MAP2K4_phosphorylated|MAP2K7_phosphorylated|7a|3a&amp;JNK_complex_cell|JNK_complex_cell&amp;S"/></rdf:Bag></bqbiol:isDescribedBy><bqbiol:isDescribedBy><rdf:Bag><rdf:li rdf:resource="urn:casq:cdid:s86"/></rdf:Bag></bqbiol:isDescribedBy></rdf:Description></rdf:RDF></annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_3a"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_3a_out" qual:qualitativeSpecies="v_3a" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_3b"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_3b_out" qual:qualitativeSpecies="v_3b" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_7a"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_7a_out" qual:qualitativeSpecies="v_7a" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_AP_1_complex"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re36">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:21561061"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_AP_1_complex_in_v_3b" qual:qualitativeSpecies="v_3b" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_AP_1_complex_in_v_csa1_JNK_complex_cell" qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_AP_1_complex_out" qual:qualitativeSpecies="v_AP_1_complex" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_3b</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ATF2_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re25">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:7824938"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ATF2_phosphorylated_in_v_csa1_JNK_complex_cell" qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ATF2_phosphorylated_out" qual:qualitativeSpecies="v_ATF2_phosphorylated" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Apoptosis_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re43">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Apoptosis_phenotype_in_v_BCL2_phosphorylated" qual:qualitativeSpecies="v_BCL2_phosphorylated" qual:sign="negative" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Apoptosis_phenotype_out" qual:qualitativeSpecies="v_Apoptosis_phenotype" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_BCL2_phosphorylated</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Autophagy_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re14">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Autophagy_phenotype_in_v_BCL2_phosphorylated" qual:qualitativeSpecies="v_BCL2_phosphorylated" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Autophagy_phenotype_out" qual:qualitativeSpecies="v_Autophagy_phenotype" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_BCL2_phosphorylated</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_BCL2_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re35">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:10567572"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_BCL2_phosphorylated_in_v_csa1_JNK_complex_cell" qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_BCL2_phosphorylated_out" qual:qualitativeSpecies="v_BCL2_phosphorylated" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Innate_Immunity_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re22">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Innate_Immunity_phenotype_in_v_AP_1_complex" qual:qualitativeSpecies="v_AP_1_complex" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Innate_Immunity_phenotype_out" qual:qualitativeSpecies="v_Innate_Immunity_phenotype" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_AP_1_complex</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MAP2K4_phosphorylated"><notes><html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body><p>Vero E6 cells
+</p>
+</body></html></notes><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re39">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:392815"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MAP2K4_phosphorylated_in_v_MEKK1_4_complex" qual:qualitativeSpecies="v_MEKK1_4_complex" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_MAP2K4_phosphorylated_in_v_SARS_CoV_1_proteins_complex" qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MAP2K4_phosphorylated_out" qual:qualitativeSpecies="v_MAP2K4_phosphorylated" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_MEKK1_4_complex</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MAP2K7_phosphorylated"><notes><html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body><p>Vero E6 cells
+</p>
+</body></html></notes><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re2">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:392815"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MAP2K7_phosphorylated_in_v_MLK1_2_3_complex" qual:qualitativeSpecies="v_MLK1_2_3_complex" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_MAP2K7_phosphorylated_in_v_SARS_CoV_1_proteins_complex" qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MAP2K7_phosphorylated_out" qual:qualitativeSpecies="v_MAP2K7_phosphorylated" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_MLK1_2_3_complex</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MEKK1_4_complex"><notes><html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body><p>Vero E6 cells
+</p>
+</body></html></notes><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re37">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:392815"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MEKK1_4_complex_in_v_SARS_CoV_1_proteins_complex" qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MEKK1_4_complex_out" qual:qualitativeSpecies="v_MEKK1_4_complex" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MLK1_2_3_complex"><notes><html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body><p>Vero E6 cells
+</p>
+</body></html></notes><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re23">
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:31226023"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:392815"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MLK1_2_3_complex_in_v_SARS_CoV_1_proteins_complex" qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MLK1_2_3_complex_out" qual:qualitativeSpecies="v_MLK1_2_3_complex" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SARS_CoV_1_proteins_complex</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_S_out" qual:qualitativeSpecies="v_S" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_SARS_CoV_1_proteins_complex"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_SARS_CoV_1_proteins_complex_out" qual:qualitativeSpecies="v_SARS_CoV_1_proteins_complex" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_TP53_phosphorylated"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re26">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:9724739"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_TP53_phosphorylated_in_v_csa1_JNK_complex_cell" qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_TP53_phosphorylated_out" qual:qualitativeSpecies="v_TP53_phosphorylated" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_csa1_JNK_complex_cell</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TP53_signalling_phenotype"><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re30">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:9724739"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_TP53_signalling_phenotype_in_v_TP53_phosphorylated" qual:qualitativeSpecies="v_TP53_phosphorylated" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_TP53_signalling_phenotype_out" qual:qualitativeSpecies="v_TP53_signalling_phenotype" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_TP53_phosphorylated</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_csa12_JNK_complex_cell"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_csa12_JNK_complex_cell_out" qual:qualitativeSpecies="v_csa12_JNK_complex_cell" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_csa1_JNK_complex_cell"><notes><html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body><p>Vero E6 cell
+</p>
+<p>Vero E6 cells
+</p>
+</body></html></notes><annotation xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:RDF><rdf:Description rdf:about="#re4">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:17141229"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:392815"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+<rdf:Description rdf:about="#re42">
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:pubmed:17267381"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+<bqbiol:isEncodedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:694009"/>
+</rdf:Bag>
+</bqbiol:isEncodedBy>
+<bqbiol:isDescribedBy>
+<rdf:Bag>
+<rdf:li rdf:resource="urn:miriam:taxonomy:392815"/>
+</rdf:Bag>
+</bqbiol:isDescribedBy>
+</rdf:Description>
+</rdf:RDF></annotation><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_csa1_JNK_complex_cell_in_v_3a" qual:qualitativeSpecies="v_3a" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_csa1_JNK_complex_cell_in_v_7a" qual:qualitativeSpecies="v_7a" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_csa1_JNK_complex_cell_in_v_MAP2K4_phosphorylated" qual:qualitativeSpecies="v_MAP2K4_phosphorylated" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_csa1_JNK_complex_cell_in_v_MAP2K7_phosphorylated" qual:qualitativeSpecies="v_MAP2K7_phosphorylated" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_csa1_JNK_complex_cell_in_v_S" qual:qualitativeSpecies="v_S" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_csa1_JNK_complex_cell_in_v_csa12_JNK_complex_cell" qual:qualitativeSpecies="v_csa12_JNK_complex_cell" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_csa1_JNK_complex_cell_out" qual:qualitativeSpecies="v_csa1_JNK_complex_cell" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_MAP2K4_phosphorylated</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MAP2K7_phosphorylated</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_7a</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_3a</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_csa12_JNK_complex_cell</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_csa12_JNK_complex_cell</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_S</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

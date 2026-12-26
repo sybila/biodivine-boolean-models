@@ -1,1 +1,566 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Bmp2" qual:id="v_Bmp2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Dkk1" qual:id="v_Dkk1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Fgf8" qual:id="v_Fgf8"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Foxc1_2" qual:id="v_Foxc1_2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_GATAs" qual:id="v_GATAs"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Isl1" qual:id="v_Isl1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Mesp1" qual:id="v_Mesp1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Nkx2_5" qual:id="v_Nkx2_5"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Tbx1" qual:id="v_Tbx1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Tbx5" qual:id="v_Tbx5"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_canWnt" qual:id="v_canWnt"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_exogen_BMP2_I" qual:id="v_exogen_BMP2_I"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_exogen_BMP2_II" qual:id="v_exogen_BMP2_II"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_exogen_CanWnt_I" qual:id="v_exogen_CanWnt_I"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_exogen_canWnt_II" qual:id="v_exogen_canWnt_II"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Bmp2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Bmp2_in_v_canWnt" essential="true"/><qual:input qual:qualitativeSpecies="v_exogen_BMP2_II" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Bmp2_in_v_exogen_BMP2_II" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Bmp2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Bmp2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_exogen_BMP2_II</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dkk1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Dkk1_in_v_Mesp1" essential="true"/><qual:input qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Dkk1_in_v_canWnt" essential="true"/><qual:input qual:qualitativeSpecies="v_exogen_BMP2_II" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Dkk1_in_v_exogen_BMP2_II" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Dkk1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Dkk1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_exogen_BMP2_II</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Fgf8"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Foxc1_2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Fgf8_in_v_Foxc1_2" essential="true"/><qual:input qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Fgf8_in_v_Mesp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Fgf8_in_v_Tbx1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Fgf8" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Fgf8_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Foxc1_2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Foxc1_2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Foxc1_2_in_v_canWnt" essential="true"/><qual:input qual:qualitativeSpecies="v_exogen_canWnt_II" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Foxc1_2_in_v_exogen_canWnt_II" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Foxc1_2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Foxc1_2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_exogen_canWnt_II</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_GATAs"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GATAs_in_v_Mesp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Nkx2_5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GATAs_in_v_Nkx2_5" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GATAs_in_v_Tbx5" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_GATAs" qual:transitionEffect="assignmentLevel" qual:id="tr_v_GATAs_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><eq/><ci>v_Nkx2_5</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Isl1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Fgf8" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Isl1_in_v_Fgf8" essential="true"/><qual:input qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Isl1_in_v_Mesp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Isl1_in_v_Tbx1" essential="true"/><qual:input qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Isl1_in_v_canWnt" essential="true"/><qual:input qual:qualitativeSpecies="v_exogen_canWnt_II" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Isl1_in_v_exogen_canWnt_II" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Isl1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Isl1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Fgf8</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_exogen_canWnt_II</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Mesp1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Mesp1_in_v_canWnt" essential="true"/><qual:input qual:qualitativeSpecies="v_exogen_BMP2_II" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Mesp1_in_v_exogen_BMP2_II" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Mesp1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_exogen_BMP2_II</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Nkx2_5"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Bmp2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_Bmp2" essential="true"/><qual:input qual:qualitativeSpecies="v_Dkk1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_Dkk1" essential="true"/><qual:input qual:qualitativeSpecies="v_GATAs" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_GATAs" essential="true"/><qual:input qual:qualitativeSpecies="v_Isl1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_Isl1" essential="true"/><qual:input qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_Mesp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_Tbx1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Nkx2_5_in_v_Tbx5" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Nkx2_5" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Nkx2_5_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Bmp2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_GATAs</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Isl1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_GATAs</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Tbx1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Foxc1_2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Tbx1_in_v_Foxc1_2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Tbx1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Tbx1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Foxc1_2</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Tbx5"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dkk1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Tbx5_in_v_Dkk1" essential="true"/><qual:input qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_Tbx5_in_v_Mesp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Nkx2_5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Tbx5_in_v_Nkx2_5" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Tbx5_in_v_Tbx1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbx5" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_Tbx5_in_v_Tbx5" essential="true"/><qual:input qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Tbx5_in_v_canWnt" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Tbx5" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Tbx5_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Nkx2_5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_canWnt"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_exogen_canWnt_II" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_canWnt_in_v_exogen_canWnt_II" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="assignmentLevel" qual:id="tr_v_canWnt_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_exogen_canWnt_II</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_exogen_BMP2_I"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_exogen_BMP2_I" qual:transitionEffect="assignmentLevel" qual:id="tr_v_exogen_BMP2_I_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_exogen_BMP2_II"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_exogen_BMP2_I" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_exogen_BMP2_II_in_v_exogen_BMP2_I" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_exogen_BMP2_II" qual:transitionEffect="assignmentLevel" qual:id="tr_v_exogen_BMP2_II_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_exogen_BMP2_I</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_exogen_CanWnt_I"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_exogen_CanWnt_I" qual:transitionEffect="assignmentLevel" qual:id="tr_v_exogen_CanWnt_I_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_exogen_canWnt_II"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_exogen_CanWnt_I" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_exogen_canWnt_II_in_v_exogen_CanWnt_I" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_exogen_canWnt_II" qual:transitionEffect="assignmentLevel" qual:id="tr_v_exogen_canWnt_II_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_exogen_CanWnt_I</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M2136" metaid="_8f99e14b-45b0-47aa-bcae-9117c7d6465d" name="Cardiac development"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Two types of distinct cardiac progenitor cell populations can be identified during early heart development: the first heart field (FHF) and second heart field (SHF) lineage that later form the mature heart. They can be characterized by differential expression of transcription and signaling factors. These regulatory factors influence each other forming a gene regulatory network. Here, we present a core gene regulatory network for early cardiac development based on published temporal and spatial expression data of genes and their interactions. This gene regulatory network was implemented in a Boolean computational model. Simulations reveal stable states within the network model, which correspond to the regulatory states of the FHF and the SHF lineages. Furthermore, we are able to reproduce the expected temporal expression patterns of early cardiac factors mimicking developmental progression. Additionally, simulations of knock-down experiments within our model resemble published phenotypes of mutant mice. Consequently, this gene regulatory network retraces the early steps and requirements of cardiogenic mesoderm determination in a way appropriate to enhance the understanding of heart development.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_8f99e14b-45b0-47aa-bcae-9117c7d6465d">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Helikar</vCard:Family>
+	<vCard:Given>Tomas</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>thelika@unmc.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska - Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2013-06-06T05:52:12Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-19T14:23:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="df3a87c9-b0fd-4c1e-b427-648fcea9b263" qual:constant="false" qual:id="v_Bmp2" qual:maxLevel="1" qual:name="v_Bmp2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;Bone morphogenetic protein 2 (mouse)&lt;/div&gt;Endothermal signal&lt;div&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P21274" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P21274&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#df3a87c9-b0fd-4c1e-b427-648fcea9b263">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17170140"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="aed20bb6-0e72-48d2-9e68-de3d9a36ee70" qual:constant="false" qual:id="v_Dkk1" qual:maxLevel="1" qual:name="v_Dkk1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;(Human)&lt;/div&gt;Uniprot Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/O94907" style="text-decoration: none; font-family: sans-serif; font-size: small; background-color: rgb(255, 255, 255);"&gt;O94907&lt;/a&gt;&lt;div&gt;(Mouse)&lt;/div&gt;&lt;div&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/O54908" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;O54908&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#aed20bb6-0e72-48d2-9e68-de3d9a36ee70">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18297060"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17522258"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_0a2bf6b8-c07a-4e28-a0ed-f4a3bb50c89f" qual:constant="false" qual:id="v_Fgf8" qual:maxLevel="1" qual:name="v_Fgf8"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Fibroblast growth factor 8 (mouse)&lt;div&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P37237" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P37237&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Fibroblast growth factor 8 (human)&lt;div&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P55075" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P55075&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_0a2bf6b8-c07a-4e28-a0ed-f4a3bb50c89f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16839542"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15469978"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593560"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d7ed771a-1f17-419a-ad2e-4402604aff17" qual:constant="false" qual:id="v_Foxc1_2" qual:maxLevel="1" qual:name="v_Foxc1_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Forkhead box protein C1&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q12948" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;Q12948&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Forkhead box protein C2&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q99958" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;Q99958&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d7ed771a-1f17-419a-ad2e-4402604aff17">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19782461"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17360443"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f438903c-61c2-4007-b481-06ef909c71c7" qual:constant="false" qual:id="v_GATAs" qual:maxLevel="1" qual:name="v_GATAs"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Transcription factor GATA-4 (human)&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P43694" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P43694&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Transcription factor GATA-4 (mouse)&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q08369" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;Q08369&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f438903c-61c2-4007-b481-06ef909c71c7">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10625555"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18297060"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593559"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11572777"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593560"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="eab152ae-c283-420e-b024-00649f39c751" qual:constant="false" qual:id="v_Isl1" qual:maxLevel="1" qual:name="v_Isl1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="font-family: arial, helvetica, clean, sans-serif; line-height: 17px; background-color: rgb(255, 255, 255);"&gt;LIM homeodomain transcription factor&amp;nbsp;&lt;/span&gt;&lt;span class="highlight" style="font-family: arial, helvetica, clean, sans-serif; line-height: 17px; background-color: rgb(242, 245, 248);"&gt;Islet1 (mouse)&lt;/span&gt;&lt;div&gt;&lt;font face="arial, helvetica, clean, sans-serif"&gt;&lt;span style="line-height: 17px;"&gt;UniProt AccessionID:&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;a href="http://www.uniprot.org/uniprot/A2RSV5" style="text-decoration: none; font-family: sans-serif; font-size: small; background-color: rgb(255, 255, 255);"&gt;A2RSV5&lt;/a&gt;&lt;font face="arial, helvetica, clean, sans-serif"&gt;&lt;span style="line-height: 17px;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; line-height: normal;"&gt;&lt;span class="highlight" style="background-color: rgb(242, 245, 248); font-family: arial, helvetica, clean, sans-serif; line-height: 17px;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; line-height: normal;"&gt;&lt;span class="highlight" style="background-color: rgb(242, 245, 248); font-family: arial, helvetica, clean, sans-serif; line-height: 17px;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#eab152ae-c283-420e-b024-00649f39c751">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18328475"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593559"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17519333"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16720879"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18000065"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593560"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_467d32ac-6e6b-4b98-a72e-1867cd362e24" qual:constant="false" qual:id="v_Mesp1" qual:maxLevel="1" qual:name="v_Mesp1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Transcription factor Mesp1&amp;nbsp;&lt;div&gt;Human&lt;br/&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q9BRJ9" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;Q9BRJ9&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;Mouse&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P97309" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P97309&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_467d32ac-6e6b-4b98-a72e-1867cd362e24">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593560"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4f69f0b2-b76b-4807-b3ca-3722d9c32fd3" qual:constant="false" qual:id="v_Nkx2_5" qual:maxLevel="1" qual:name="v_Nkx2_5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Early cardiac regulatory gene Nkx-2.5&lt;div&gt;Human&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P52952" style="text-decoration: none; font-family: sans-serif; font-size: small; background-color: rgb(255, 255, 255);"&gt;P52952&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Mouse&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P42582" style="text-decoration: none; font-family: sans-serif; font-size: small; background-color: rgb(255, 255, 255);"&gt;P42582&lt;/a&gt;&lt;br/&gt;&lt;div&gt;&lt;br/&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4f69f0b2-b76b-4807-b3ca-3722d9c32fd3">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18297060"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593559"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14662776"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11572777"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15843409"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11944934"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18593560"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_63d29635-0db7-4161-a0f0-6ad788bdbc80" qual:constant="false" qual:id="v_Tbx1" qual:maxLevel="1" qual:name="v_Tbx1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>T-box transcription factor 1&lt;div&gt;Mouse&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P70323" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P70323&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_63d29635-0db7-4161-a0f0-6ad788bdbc80">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-05-15T14:35:46Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16444712"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16839542"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_5a68aaa1-3db8-43f5-896c-013556a71204" qual:constant="false" qual:id="v_Tbx5" qual:maxLevel="1" qual:name="v_Tbx5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>T-box transcription factor TBX5</p><p>Gene Name: TBX5</p><p>UniProt ID: Q99593</p><p>Gene ID: 6910</p><p>FHF transcription factor</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_5a68aaa1-3db8-43f5-896c-013556a71204">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-05-15T14:35:46Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2f2dc14c-d344-40c7-b9dc-476465190646" qual:constant="false" qual:id="v_canWnt" qual:maxLevel="1" qual:name="v_canWnt"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Canonical Wnt signaling&lt;div&gt;Wnt-3a (mouse)&lt;/div&gt;&lt;div&gt;UniProt Accession ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P27467" style="font-size: small; text-decoration: none; font-family: sans-serif; background-color: rgb(255, 255, 255);"&gt;P27467&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2f2dc14c-d344-40c7-b9dc-476465190646">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-05-15T14:35:46Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_456b9dbe-f3e3-4042-88f1-16cce0dca252" qual:constant="false" qual:id="v_exogen_BMP2_I" qual:maxLevel="1" qual:name="v_exogen_BMP2_I"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>External signaling factor BMP2 number 1&lt;div&gt;&lt;br/&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_456b9dbe-f3e3-4042-88f1-16cce0dca252">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_176ee7b3-2261-435a-a7b6-77a75693aefb" qual:constant="false" qual:id="v_exogen_BMP2_II" qual:maxLevel="1" qual:name="v_exogen_BMP2_II"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Exogenous BMP2</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_176ee7b3-2261-435a-a7b6-77a75693aefb">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d8c4f912-b60a-483c-bfff-a4e7a40f8948" qual:constant="false" qual:id="v_exogen_CanWnt_I" qual:maxLevel="1" qual:name="v_exogen_CanWnt_I"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Exogenous canonical Wnt signaling</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d8c4f912-b60a-483c-bfff-a4e7a40f8948">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7c9203df-6016-4368-b14c-a7154699242c" qual:constant="false" qual:id="v_exogen_canWnt_II" qual:maxLevel="1" qual:name="v_exogen_canWnt_II"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Exogenous canonical Wnt signaling II</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7c9203df-6016-4368-b14c-a7154699242c">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T17:58:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23056457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Bmp2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Bmp2 is negatively regulated by canWnt [1,2]. Bmp2 is positively regulated by exogen_BMP2_II [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Bmp2_in_v_canWnt" qual:qualitativeSpecies="v_canWnt" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Bmp2 is negatively regulated by canWnt {[1][2]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Bmp2_in_v_exogen_BMP2_II" qual:qualitativeSpecies="v_exogen_BMP2_II" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Bmp2 is positively regulated by exogen_BMP2_II [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Bmp2_out" qual:qualitativeSpecies="v_Bmp2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_exogen_BMP2_II</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dkk1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Mesp1 positively regulates Dkk1 [1,3]. canWnt and not exogen_BMP2_II in conjunction regulate Dkk1 [1,2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Dkk1_in_v_Mesp1" qual:qualitativeSpecies="v_Mesp1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(51, 51, 51); font-family: arial, sans-serif; line-height: 18px; background-color: rgb(255, 255, 255);"&gt;Following an active canonical Wnt signaling Mesp1 and Dkk1 are expressed[1,3].&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Dkk1_in_v_canWnt" qual:qualitativeSpecies="v_canWnt" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(51, 51, 51); font-family: arial, sans-serif; line-height: 18px; background-color: rgb(255, 255, 255);"&gt;*Following an active canonical Wnt signaling Mesp1 and Dkk1 are expressed [1,2].&lt;/span&gt;&lt;div&gt;&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;*canWnt and not exogen_BMP2_II in conjunction regulate Dkk1 [1,2].&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Dkk1_in_v_exogen_BMP2_II" qual:qualitativeSpecies="v_exogen_BMP2_II" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;canWnt and not exogen_BMP2_II in conjunction regulate Dkk1 [1,2].&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Dkk1_out" qual:qualitativeSpecies="v_Dkk1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_exogen_BMP2_II</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Fgf8"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Foxc1_2 or Tbx1 positively regulate Fgf8 [1,2,3]. Mesp1 negatively regulates Fgf8 [1,4].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Fgf8_in_v_Foxc1_2" qual:qualitativeSpecies="v_Foxc1_2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Foxc1_2 &amp;nbsp;positively regulates Fgf8 {[1][2]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Fgf8_in_v_Mesp1" qual:qualitativeSpecies="v_Mesp1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Mesp1 negatively regulates Fgf8 {[1][4]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Fgf8_in_v_Tbx1" qual:qualitativeSpecies="v_Tbx1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Tbx1 positively regulates Fgf8 {[1][3]}&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Fgf8_out" qual:qualitativeSpecies="v_Fgf8" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Foxc1_2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Foxc1_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>canWnt and exogen_canWnt_II independently positively regulate Foxc1_2 [1,2,3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Foxc1_2_in_v_canWnt" qual:qualitativeSpecies="v_canWnt" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>canWnt positively regulates Foxc1_2 {[1][2][3]}</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Foxc1_2_in_v_exogen_canWnt_II" qual:qualitativeSpecies="v_exogen_canWnt_II" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>exogen_canWnt_II independently positively regulates Foxc1_2 {[1]}</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Foxc1_2_out" qual:qualitativeSpecies="v_Foxc1_2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_exogen_canWnt_II</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_GATAs"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Nkx2_5, Mesp1, and Tbx5 all independently up regulate GATAs [1,2,3,4,5,6].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_GATAs_in_v_Mesp1" qual:qualitativeSpecies="v_Mesp1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Mesp1 positively regulates GATAs {[1][2][3][4]}</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_GATAs_in_v_Nkx2_5" qual:qualitativeSpecies="v_Nkx2_5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Nkx2_5 positively regulates GATAs {[1][5]}</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_GATAs_in_v_Tbx5" qual:qualitativeSpecies="v_Tbx5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Tbx5 up regulates GATAs {[1][6]}</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_GATAs_out" qual:qualitativeSpecies="v_GATAs" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><eq/><ci>v_Nkx2_5</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Isl1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CanWnt in conjunction with exogen_canWnt_II up regulates Isl1 [1,2,3]. Fgf8 positively regulates Isl1 [1,4]. Mesp1 positively regulates Isl1 [1,5,6]. Tbx1 positively regulates Isl1 [1,7].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Isl1_in_v_Fgf8" qual:qualitativeSpecies="v_Fgf8" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Fgf8 positively regulates Isl1 {[1][4]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Isl1_in_v_Mesp1" qual:qualitativeSpecies="v_Mesp1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Mesp1 positively regulates Isl1 {[1][5][6]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Isl1_in_v_Tbx1" qual:qualitativeSpecies="v_Tbx1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Tbx1 positively regulates Isl1 {[1][7]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Isl1_in_v_canWnt" qual:qualitativeSpecies="v_canWnt" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>canWnt in conjunction with exogen_canWnt_II up regulates Isl1 {[1][2][3]}</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Isl1_in_v_exogen_canWnt_II" qual:qualitativeSpecies="v_exogen_canWnt_II" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>canWnt in conjunction with exogen_canWnt_II up regulates Isl1 {[1][2][3]}</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Isl1_out" qual:qualitativeSpecies="v_Isl1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Fgf8</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_exogen_canWnt_II</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Mesp1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>canWnt positively regulates Mesp1 [1,2]. exogen_BMP2_II negatively regulates Mesp1 [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Mesp1_in_v_canWnt" qual:qualitativeSpecies="v_canWnt" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Early canonical Wnt is required for the cardiac specific activation of Mesp1 {[1][2]}</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Mesp1_in_v_exogen_BMP2_II" qual:qualitativeSpecies="v_exogen_BMP2_II" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;exogen_BMP2_II negatively regulates Mesp1 {[1]}&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Mesp1_out" qual:qualitativeSpecies="v_Mesp1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_exogen_BMP2_II</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Nkx2_5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GATAs in conjunction with either Isl1 or Bmp2 up regulate Nkx2_5 [1,2,3,4].&amp;nbsp;&amp;nbsp;Mesp1 and Dkk1 in conjunction positively regulates Nkx2_5 [1,5,6,7].&amp;nbsp;Tbx1 positively regulates Nkx2_5 [1,2].&amp;nbsp;Tbx5 positively regulates Nkx2_5 [1,2,8].&amp;nbsp;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_Bmp2" qual:qualitativeSpecies="v_Bmp2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Bmp2 and GATAs in conjunction positively regulate Nkx2_5 {[1][3][4]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_Dkk1" qual:qualitativeSpecies="v_Dkk1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Mesp1 and Dkk1 in conjunction positively regulate Nkx2_5 {[1][5][6][7]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_GATAs" qual:qualitativeSpecies="v_GATAs" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Bmp2 and GATAs in conjunction positively regulate Nkx2_5 {[1][3][4]}&lt;/span&gt;&lt;div&gt;&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Isl1 and GATAs in conjunction up-regulate Nkx2_5 {[1][2][3]}&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_Isl1" qual:qualitativeSpecies="v_Isl1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Isl1 and GATAs in conjunction up-regulate Nkx2_5 {[1][2][3]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_Mesp1" qual:qualitativeSpecies="v_Mesp1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Mesp1 and Dkk1 in conjunction positively regulate Nkx2_5 {[1][5][6][7]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_Tbx1" qual:qualitativeSpecies="v_Tbx1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Tbx1 positively regulates Nkx2_5 {[1][2][8]}&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Nkx2_5_in_v_Tbx5" qual:qualitativeSpecies="v_Tbx5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Tbx5 positively regulates Nkx2_5 {[1][2][8]}&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Nkx2_5_out" qual:qualitativeSpecies="v_Nkx2_5" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Bmp2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_GATAs</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Isl1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_GATAs</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Tbx1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Foxc1_2 positively regulates Tbx1 [1,2,3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Tbx1_in_v_Foxc1_2" qual:qualitativeSpecies="v_Foxc1_2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Foxc1_2 positively regulates Tbx1 {[1][2][3]}</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Tbx1_out" qual:qualitativeSpecies="v_Tbx1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Foxc1_2</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Tbx5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Mesp1 activates Tbx5. Dkk1 inhibits Tbx5 when Mesp1 and Tbx5 are inactive. Tbx1 inhibits Tbx5. Tbx5 activates Tbx5. canWnt inhibits Tbx5. Nkx2_5 activates Tbx5.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Tbx5_in_v_Dkk1" qual:qualitativeSpecies="v_Dkk1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Dkk1 downregulates Tbx5 expression.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbx5_in_v_Mesp1" qual:qualitativeSpecies="v_Mesp1" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Mesp1 upregulates Tbx5 expression.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbx5_in_v_Nkx2_5" qual:qualitativeSpecies="v_Nkx2_5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Nkx2_5 upregulates Tbx5 expression.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbx5_in_v_Tbx1" qual:qualitativeSpecies="v_Tbx1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Tbx1 downregulates Tbx5 expression.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbx5_in_v_Tbx5" qual:qualitativeSpecies="v_Tbx5" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Tbx5 upregulates Tbx5 expression.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbx5_in_v_canWnt" qual:qualitativeSpecies="v_canWnt" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>canWnt downregulates Tbx5.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Tbx5_out" qual:qualitativeSpecies="v_Tbx5" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Nkx2_5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_canWnt</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Dkk1</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Tbx5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Mesp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><eq/><ci>v_Tbx1</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_canWnt"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>exogen_canWnt_II positively regulates canWnt [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_canWnt_in_v_exogen_canWnt_II" qual:qualitativeSpecies="v_exogen_canWnt_II" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>exogen_canWnt_II positively regulates canWnt [1]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_canWnt_out" qual:qualitativeSpecies="v_canWnt" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_exogen_canWnt_II</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_exogen_BMP2_I"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_exogen_BMP2_I_out" qual:qualitativeSpecies="v_exogen_BMP2_I" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_exogen_BMP2_II"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>exogen_BMP2_I positively regulates exogen_BMP2_II [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_exogen_BMP2_II_in_v_exogen_BMP2_I" qual:qualitativeSpecies="v_exogen_BMP2_I" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>exogen_BMP2_I positively regulates exogen_BMP2_II {[1]}</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_exogen_BMP2_II_out" qual:qualitativeSpecies="v_exogen_BMP2_II" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_exogen_BMP2_I</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_exogen_CanWnt_I"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_exogen_CanWnt_I_out" qual:qualitativeSpecies="v_exogen_CanWnt_I" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_exogen_canWnt_II"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>exong_canWnt_I positively regulates exogen_canWnt_II [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_exogen_canWnt_II_in_v_exogen_CanWnt_I" qual:qualitativeSpecies="v_exogen_CanWnt_I" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>exong_canWnt_I positively regulates exogen_canWnt_II {[1]}</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_exogen_canWnt_II_out" qual:qualitativeSpecies="v_exogen_canWnt_II" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_exogen_CanWnt_I</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
