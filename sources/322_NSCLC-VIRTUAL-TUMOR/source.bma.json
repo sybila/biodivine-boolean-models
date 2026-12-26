@@ -1,0 +1,3290 @@
+{
+  "Model": {
+    "Name": "NSCLC-master",
+    "Variables": [
+      {
+        "Name": "LRP",
+        "Id": 11,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "Frizzled",
+        "Id": 12,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(17)-max(0, var(765)-1)"
+      },
+      {
+        "Name": "WNT",
+        "Id": 17,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(763)"
+      },
+      {
+        "Name": "Dishevelled",
+        "Id": 21,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "avg(var(12), var(11)) *min(1, var(11))*min(1, var(12))"
+      },
+      {
+        "Name": "GSK3B-AXIN-CK1-APC",
+        "Id": 30,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "(3-var(21)) * min(var(68), var(357))"
+      },
+      {
+        "Name": "GSK3B",
+        "Id": 68,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - ceil(avg(var(99),var(89),var(247),var(155)-1,var(146)))"
+      },
+      {
+        "Name": "Beta-Catenin",
+        "Id": 69,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "((2-var(30)) + var(99) + max(0,var(731)-2)) * (3-var(771))"
+      },
+      {
+        "Name": "TCF",
+        "Id": 74,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "GRB2",
+        "Id": 84,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(731),var(125),var(165), var(247)))"
+      },
+      {
+        "Name": "SOS",
+        "Id": 85,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "RAS",
+        "Id": 86,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(85) - max(0,(avg(var(664), var(941))-1))"
+      },
+      {
+        "Name": "RAF",
+        "Id": 87,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "MEK",
+        "Id": 88,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(87)-max(0,min(1, 1-var(937)))"
+      },
+      {
+        "Name": "ERK",
+        "Id": 89,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(88)"
+      },
+      {
+        "Name": "PI3K",
+        "Id": 95,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(731),var(731),var(165),var(125),var(86),var(247)) - var(96) + var(565)) * min(1,var(572)) + max(var(937)-1,0)"
+      },
+      {
+        "Name": "PTEN",
+        "Id": 96,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(184),var(781))) - floor(avg(var(1029), var(180)))"
+      },
+      {
+        "Name": "Akt",
+        "Id": 99,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(95),var(197))) - max(0,var(595)-1)"
+      },
+      {
+        "Name": "TSC",
+        "Id": 102,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(68),var(595)) - floor(avg(var(89),var(99),var(99),var(99),var(146))) + 1"
+      },
+      {
+        "Name": "Erbb1",
+        "Id": 122,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "JAK2",
+        "Id": 125,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(731),var(685))) + max(0,var(685)-2) + max(0,var(731)-2)"
+      },
+      {
+        "Name": "STAT3",
+        "Id": 126,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "((floor(avg(var(125),var(165),var(731))) + max(0,var(125)-2))) + max(0, 1-var(944))  + max(0, 1-var(766))"
+      },
+      {
+        "Name": "p90RSK",
+        "Id": 146,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "YB1",
+        "Id": 147,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "NFkB",
+        "Id": 150,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(99),var(146), var(125),var(247)))-floor(avg(var(184),var(612)))"
+      },
+      {
+        "Name": "mTORC1",
+        "Id": 153,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(102)"
+      },
+      {
+        "Name": "p70S6K",
+        "Id": 155,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "4EBP1",
+        "Id": 158,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(153)"
+      },
+      {
+        "Name": "FOXO3",
+        "Id": 161,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - ceil(avg(var(99),var(89))) + min(1, min(var(595), var(184)))"
+      },
+      {
+        "Name": "MET",
+        "Id": 165,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(506) +(min(1, var(74))-1)"
+      },
+      {
+        "Name": "E2F",
+        "Id": 172,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(195)"
+      },
+      {
+        "Name": "ATM",
+        "Id": 173,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(830)*max(0,min(1,1-var(1054)))+min(1,var(1054)*var(830))"
+      },
+      {
+        "Name": "c-Jun",
+        "Id": 180,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(99),var(89))) * max (1, (2-var(150)))"
+      },
+      {
+        "Name": "p53",
+        "Id": 184,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - ceil(avg(var(387), var(948), var(1010))) + min(1, (min(min(var(188),var(185)), min(var(595), var(247)))))"
+      },
+      {
+        "Name": "CHK2",
+        "Id": 185,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "ATR",
+        "Id": 186,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "CHK1",
+        "Id": 188,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(186), floor(avg(var(186), var(88)-1)))"
+      },
+      {
+        "Name": "pRB",
+        "Id": 195,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2 - min(var(409),var(421))"
+      },
+      {
+        "Name": "mTORC2",
+        "Id": 197,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "MUC1",
+        "Id": 247,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(126),var(84),var(165), 1))"
+      },
+      {
+        "Name": "Proliferation",
+        "Id": 285,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "Apoptosis",
+        "Id": 286,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(370),var(373)))"
+      },
+      {
+        "Name": "G2_M_arrest",
+        "Id": 287,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - var(397)"
+      },
+      {
+        "Name": "BAD",
+        "Id": 291,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-ceil(avg(var(99),var(146)))"
+      },
+      {
+        "Name": "BCL-2",
+        "Id": 294,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "(2 - ceil(avg(var(291),var(301),var(298))) + min(var(150),min(var(613),var(126))) - max(0, 1-var(180))) * max(1, (var(180)-1))"
+      },
+      {
+        "Name": "BCL-XL",
+        "Id": 295,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2 - ceil(avg(var(291),var(301),var(298))) + floor(avg(var(150),var(613),var(69),var(126)))"
+      },
+      {
+        "Name": "NOXA",
+        "Id": 297,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "PUMA",
+        "Id": 298,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(161), var(184)) *min(1, var(184))"
+      },
+      {
+        "Name": "Bim",
+        "Id": 301,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - ceil(avg(var(99),var(89)+1)) + floor(avg(var(781),var(161)))"
+      },
+      {
+        "Name": "BCL-W",
+        "Id": 308,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-floor(avg(var(301),var(298)))"
+      },
+      {
+        "Name": "MCL-1",
+        "Id": 330,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2 - ceil(avg(var(301),var(297),var(298),var(68))) + min(min(var(99),var(89)),var(126))"
+      },
+      {
+        "Name": "MYC",
+        "Id": 352,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(89), var(74), var(180))) - ceil(avg(var(68),var(158)))*min(2,max(1,var(1061)))"
+      },
+      {
+        "Name": "APC",
+        "Id": 357,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "p21",
+        "Id": 360,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(613), var(161), var(438)) + var(184)) - floor(avg(max(var(781)-1, 0), var(421), var(99), var(613), var(68)))"
+      },
+      {
+        "Name": "MOMP",
+        "Id": 370,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "BAKBAX",
+        "Id": 371,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - ceil(avg(var(294),var(308),var(295),var(330)))"
+      },
+      {
+        "Name": "Caspase9",
+        "Id": 372,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(var(370) - floor(avg(var(99),var(89),var(397))))"
+      },
+      {
+        "Name": "Caspase3",
+        "Id": 373,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "EGF",
+        "Id": 384,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "ARF",
+        "Id": 386,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "(max(0,var(781)-2) + max(0,var(172)-2)) * min(1,var(551)) - (var(948)-2)"
+      },
+      {
+        "Name": "MDM2",
+        "Id": 387,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - ceil(avg(var(386),var(692)))"
+      },
+      {
+        "Name": "CDK1",
+        "Id": 395,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(429)"
+      },
+      {
+        "Name": "CycB",
+        "Id": 396,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(438),var(126))) - var(161)"
+      },
+      {
+        "Name": "CycB_CDK1",
+        "Id": 397,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(396),var(395),var(422),var(613)) - max(0,var(360)-2)) * min(1,var(567))  * min(1,var(396))  * min(1,var(395)) * min(1,var(422))"
+      },
+      {
+        "Name": "G1arrest",
+        "Id": 405,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "CycE_CDK2",
+        "Id": 409,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(min(var(412),var(411)) * min(1,var(422)),var(613))) - (avg(max(0,var(472)-1),max(0,var(360)-1)))"
+      },
+      {
+        "Name": "CDK2",
+        "Id": 411,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-avg(var(360),var(429))"
+      },
+      {
+        "Name": "CycE",
+        "Id": 412,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "Mitosis",
+        "Id": 418,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(397),var(435)))"
+      },
+      {
+        "Name": "CycD_CDK4",
+        "Id": 421,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(424),var(423),var(613)) - avg(var(472),var(360))) * min(1,min(var(424),var(423)))"
+      },
+      {
+        "Name": "CDC25A",
+        "Id": 422,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(172),var(435),var(781))) - ceil(avg(var(188),var(185)))"
+      },
+      {
+        "Name": "CDK4",
+        "Id": 423,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-(max(var(655),var(524)))"
+      },
+      {
+        "Name": "CycD",
+        "Id": 424,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(147),var(150),var(74),var(89),var(126))) - floor(avg(var(68),var(158))) + var(781)"
+      },
+      {
+        "Name": "Wee1",
+        "Id": 429,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(3-var(435),floor(avg(var(188),var(185))))"
+      },
+      {
+        "Name": "Plk1",
+        "Id": 435,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2 -ceil(avg(var(184), var(161)))+ floor(avg(var(971), var(438)))"
+      },
+      {
+        "Name": "FOXM1",
+        "Id": 438,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(avg(var(421),var(172),var(781),var(126))) - var(195)"
+      },
+      {
+        "Name": "G1_S_transition",
+        "Id": 454,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "p27",
+        "Id": 472,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "(1 + var(161) - floor(avg(var(781),var(99),var(146),var(409),var(613))))"
+      },
+      {
+        "Name": "HGF",
+        "Id": 506,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "hTERT",
+        "Id": 513,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "ceil(avg(var(99), var(69), var(781)))"
+      },
+      {
+        "Name": "self_renewal",
+        "Id": 517,
+        "RangeFrom": "0",
+        "RangeTo": "2",
+        "Formula": ""
+      },
+      {
+        "Name": "p16",
+        "Id": 524,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(551) -  var(147)"
+      },
+      {
+        "Name": "CDKN2A",
+        "Id": 551,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "Erbb3",
+        "Id": 565,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "((max(0,(1-var(89)))*max(0,min(1,var(122)-2)) + max(0,(1-var(122)))*max(0,min(1,var(165)-2))))*3"
+      },
+      {
+        "Name": "CDC25C",
+        "Id": 567,
+        "RangeFrom": "0",
+        "RangeTo": "2",
+        "Formula": "1+(var(781))-floor(avg(var(842),var(173), var(188), var(185)))"
+      },
+      {
+        "Name": "PIK3CA",
+        "Id": 572,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "STK11",
+        "Id": 586,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(2, var(968))"
+      },
+      {
+        "Name": "AMPK",
+        "Id": 595,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(586) - max(var(89),var(99))"
+      },
+      {
+        "Name": "KEAP1-CUL3-RBX1",
+        "Id": 612,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "min(var(776), min(var(777), var(775)))"
+      },
+      {
+        "Name": "NRF2",
+        "Id": 613,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3 - floor(avg(var(639),var(612)*2, var(771))) + floor(avg(var(89),var(99)))"
+      },
+      {
+        "Name": "Fyn",
+        "Id": 639,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "p15",
+        "Id": 655,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(781)"
+      },
+      {
+        "Name": "NF1",
+        "Id": 664,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(741)"
+      },
+      {
+        "Name": "IL-R6",
+        "Id": 685,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "IL-6",
+        "Id": 686,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2 + max(0,var(731)-2)"
+      },
+      {
+        "Name": "RASSF1",
+        "Id": 692,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "EGFR",
+        "Id": 731,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(122) * (min(1, var(247)) * max(1, (var(247)-1)))"
+      },
+      {
+        "Name": "PKA",
+        "Id": 741,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "SFRP4",
+        "Id": 763,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "ZNRF3",
+        "Id": 765,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "PTPRK",
+        "Id": 766,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "Beta-TRCP",
+        "Id": 771,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2 * min(max(var(68),0),1)"
+      },
+      {
+        "Name": "KEAP1",
+        "Id": 775,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "RBX1",
+        "Id": 776,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "CUL3",
+        "Id": 777,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "MYCMAX",
+        "Id": 781,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "min(var(352), var(783)) *  min(2, 3-(var(785)))"
+      },
+      {
+        "Name": "MAX",
+        "Id": 783,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3"
+      },
+      {
+        "Name": "MAXMGA",
+        "Id": 785,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "min (var(786), var(783))"
+      },
+      {
+        "Name": "MGA",
+        "Id": 786,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "IR",
+        "Id": 814,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(893)"
+      },
+      {
+        "Name": "DSB",
+        "Id": 815,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(max(avg(var(418), var(814)), avg(var(996), var(814))), var(814))"
+      },
+      {
+        "Name": "Ku",
+        "Id": 816,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "avg(max(var(815), var(1038)), var(856)) * min(1, var(877))*min(1, var(878))"
+      },
+      {
+        "Name": "DNA-PKcs",
+        "Id": 817,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(ceil(avg((var(173)-1), var(816))), var(816)) * min(1, var(816))"
+      },
+      {
+        "Name": "NHEJ_Ligation_Complex",
+        "Id": 818,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(817) * min(min(1, var(872)), min(var(871), var(873)))"
+      },
+      {
+        "Name": "UrDSB",
+        "Id": 819,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(815)-floor(avg(var(917), var(818)))"
+      },
+      {
+        "Name": "Necrosis",
+        "Id": 823,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(819), min(1,var(1040)))"
+      },
+      {
+        "Name": "MRN",
+        "Id": 830,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "min((var(831)), min (var(832), var(833))) * max(var(815), floor(avg(var(815), var(856))))"
+      },
+      {
+        "Name": "MRE11",
+        "Id": 831,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "NBS1",
+        "Id": 832,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1 *min(1, var(781))"
+      },
+      {
+        "Name": "RAD50",
+        "Id": 833,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "14_3_3",
+        "Id": 842,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "Death",
+        "Id": 846,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "(max(max(var(286), var(823)), var(1044))) \n\n+ max(0, min(1, var(1056)-1))"
+      },
+      {
+        "Name": "CtIP",
+        "Id": 850,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "BRCA1",
+        "Id": 851,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(850), var(890)) * min(1, var(850))"
+      },
+      {
+        "Name": "PALB2",
+        "Id": 852,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "BRCA2",
+        "Id": 853,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "RAD51",
+        "Id": 854,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "floor(min(var(853), var(976)))"
+      },
+      {
+        "Name": "HR",
+        "Id": 855,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "53BP1",
+        "Id": 856,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(885)-var(851) + var(613) -1"
+      },
+      {
+        "Name": "XRCC4",
+        "Id": 871,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "LIG4",
+        "Id": 872,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "XLF",
+        "Id": 873,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "KU70",
+        "Id": 877,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "KU80",
+        "Id": 878,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "MDC1",
+        "Id": 881,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(815), var(1038)) * min(1, var(173)+max(0,min(1,var(126)-2)))*min(1,var(173))"
+      },
+      {
+        "Name": "RNF8",
+        "Id": 885,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(881)*min(1, var(887))"
+      },
+      {
+        "Name": "RNF168",
+        "Id": 887,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "RAP80",
+        "Id": 890,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "IR_FLIP",
+        "Id": 893,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3"
+      },
+      {
+        "Name": "G2_Repair",
+        "Id": 917,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "ATM_Control",
+        "Id": 933,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(173)-(2-(var(819)))"
+      },
+      {
+        "Name": "ELF3",
+        "Id": 937,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "LZTR1",
+        "Id": 941,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(777)-1"
+      },
+      {
+        "Name": "PTPRT",
+        "Id": 944,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "Twist",
+        "Id": 948,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "Senescence",
+        "Id": 958,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "avg(var(360), var(524)) *min(1, var(360))*min(1, var(524))"
+      },
+      {
+        "Name": "End_Resection",
+        "Id": 961,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(var(851), avg(var(850), var(851))-var(856))"
+      },
+      {
+        "Name": "SKP2",
+        "Id": 968,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "STIL",
+        "Id": 971,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "1"
+      },
+      {
+        "Name": "RNF8_HR",
+        "Id": 976,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(885) - max(0, 2*(1- min(1, var(851)) - min(1, var(856))))"
+      },
+      {
+        "Name": "SSB",
+        "Id": 993,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "max(ceil(avg(var(418), var(814))), var(814))"
+      },
+      {
+        "Name": "Fork_Stalling",
+        "Id": 996,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(993)-var(186)"
+      },
+      {
+        "Name": "NOTCH1",
+        "Id": 1008,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "NCID",
+        "Id": 1010,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "Hypoxia",
+        "Id": 1013,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "2"
+      },
+      {
+        "Name": "CBF",
+        "Id": 1029,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "3-var(1010)"
+      },
+      {
+        "Name": "seDSB",
+        "Id": 1038,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "UrseDSB",
+        "Id": 1040,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      },
+      {
+        "Name": "toxic_NHEJ",
+        "Id": 1044,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "var(818)*min(1,var(1040))-var(917)"
+      },
+      {
+        "Name": "ATM_deficient",
+        "Id": 1054,
+        "RangeFrom": "0",
+        "RangeTo": "1",
+        "Formula": ""
+      },
+      {
+        "Name": "Excess_HR",
+        "Id": 1056,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": "min(var(961), 3-max(0, min(1,max(var(851), var(853)))))"
+      },
+      {
+        "Name": "MycAmp",
+        "Id": 1061,
+        "RangeFrom": "0",
+        "RangeTo": "3",
+        "Formula": ""
+      }
+    ],
+    "Relationships": [
+      {
+        "Id": 19,
+        "FromVariable": 17,
+        "ToVariable": 11,
+        "Type": "Activator"
+      },
+      {
+        "Id": 20,
+        "FromVariable": 17,
+        "ToVariable": 12,
+        "Type": "Activator"
+      },
+      {
+        "Id": 22,
+        "FromVariable": 11,
+        "ToVariable": 21,
+        "Type": "Activator"
+      },
+      {
+        "Id": 24,
+        "FromVariable": 12,
+        "ToVariable": 21,
+        "Type": "Activator"
+      },
+      {
+        "Id": 75,
+        "FromVariable": 69,
+        "ToVariable": 74,
+        "Type": "Activator"
+      },
+      {
+        "Id": 90,
+        "FromVariable": 84,
+        "ToVariable": 85,
+        "Type": "Activator"
+      },
+      {
+        "Id": 91,
+        "FromVariable": 85,
+        "ToVariable": 86,
+        "Type": "Activator"
+      },
+      {
+        "Id": 92,
+        "FromVariable": 86,
+        "ToVariable": 87,
+        "Type": "Activator"
+      },
+      {
+        "Id": 93,
+        "FromVariable": 87,
+        "ToVariable": 88,
+        "Type": "Activator"
+      },
+      {
+        "Id": 94,
+        "FromVariable": 88,
+        "ToVariable": 89,
+        "Type": "Activator"
+      },
+      {
+        "Id": 97,
+        "FromVariable": 96,
+        "ToVariable": 95,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 103,
+        "FromVariable": 99,
+        "ToVariable": 102,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 108,
+        "FromVariable": 68,
+        "ToVariable": 102,
+        "Type": "Activator"
+      },
+      {
+        "Id": 127,
+        "FromVariable": 125,
+        "ToVariable": 126,
+        "Type": "Activator"
+      },
+      {
+        "Id": 139,
+        "FromVariable": 21,
+        "ToVariable": 30,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 148,
+        "FromVariable": 146,
+        "ToVariable": 147,
+        "Type": "Activator"
+      },
+      {
+        "Id": 149,
+        "FromVariable": 89,
+        "ToVariable": 146,
+        "Type": "Activator"
+      },
+      {
+        "Id": 151,
+        "FromVariable": 146,
+        "ToVariable": 150,
+        "Type": "Activator"
+      },
+      {
+        "Id": 154,
+        "FromVariable": 102,
+        "ToVariable": 153,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 156,
+        "FromVariable": 153,
+        "ToVariable": 155,
+        "Type": "Activator"
+      },
+      {
+        "Id": 157,
+        "FromVariable": 155,
+        "ToVariable": 68,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 159,
+        "FromVariable": 153,
+        "ToVariable": 158,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 163,
+        "FromVariable": 99,
+        "ToVariable": 161,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 164,
+        "FromVariable": 99,
+        "ToVariable": 150,
+        "Type": "Activator"
+      },
+      {
+        "Id": 189,
+        "FromVariable": 186,
+        "ToVariable": 188,
+        "Type": "Activator"
+      },
+      {
+        "Id": 190,
+        "FromVariable": 185,
+        "ToVariable": 184,
+        "Type": "Activator"
+      },
+      {
+        "Id": 191,
+        "FromVariable": 188,
+        "ToVariable": 184,
+        "Type": "Activator"
+      },
+      {
+        "Id": 196,
+        "FromVariable": 195,
+        "ToVariable": 172,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 198,
+        "FromVariable": 197,
+        "ToVariable": 99,
+        "Type": "Activator"
+      },
+      {
+        "Id": 199,
+        "FromVariable": 95,
+        "ToVariable": 197,
+        "Type": "Activator"
+      },
+      {
+        "Id": 226,
+        "FromVariable": 184,
+        "ToVariable": 150,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 249,
+        "FromVariable": 247,
+        "ToVariable": 68,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 251,
+        "FromVariable": 247,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 288,
+        "FromVariable": 89,
+        "ToVariable": 102,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 289,
+        "FromVariable": 68,
+        "ToVariable": 158,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 292,
+        "FromVariable": 99,
+        "ToVariable": 291,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 293,
+        "FromVariable": 146,
+        "ToVariable": 291,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 296,
+        "FromVariable": 291,
+        "ToVariable": 294,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 299,
+        "FromVariable": 184,
+        "ToVariable": 297,
+        "Type": "Activator"
+      },
+      {
+        "Id": 300,
+        "FromVariable": 184,
+        "ToVariable": 298,
+        "Type": "Activator"
+      },
+      {
+        "Id": 302,
+        "FromVariable": 99,
+        "ToVariable": 301,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 303,
+        "FromVariable": 89,
+        "ToVariable": 301,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 304,
+        "FromVariable": 298,
+        "ToVariable": 294,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 305,
+        "FromVariable": 298,
+        "ToVariable": 295,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 306,
+        "FromVariable": 301,
+        "ToVariable": 295,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 307,
+        "FromVariable": 301,
+        "ToVariable": 294,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 309,
+        "FromVariable": 301,
+        "ToVariable": 308,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 310,
+        "FromVariable": 298,
+        "ToVariable": 308,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 311,
+        "FromVariable": 95,
+        "ToVariable": 99,
+        "Type": "Activator"
+      },
+      {
+        "Id": 316,
+        "FromVariable": 180,
+        "ToVariable": 96,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 329,
+        "FromVariable": 99,
+        "ToVariable": 68,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 331,
+        "FromVariable": 297,
+        "ToVariable": 330,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 332,
+        "FromVariable": 301,
+        "ToVariable": 330,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 333,
+        "FromVariable": 298,
+        "ToVariable": 330,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 335,
+        "FromVariable": 165,
+        "ToVariable": 84,
+        "Type": "Activator"
+      },
+      {
+        "Id": 365,
+        "FromVariable": 99,
+        "ToVariable": 360,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 374,
+        "FromVariable": 291,
+        "ToVariable": 295,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 375,
+        "FromVariable": 371,
+        "ToVariable": 370,
+        "Type": "Activator"
+      },
+      {
+        "Id": 376,
+        "FromVariable": 370,
+        "ToVariable": 372,
+        "Type": "Activator"
+      },
+      {
+        "Id": 377,
+        "FromVariable": 372,
+        "ToVariable": 373,
+        "Type": "Activator"
+      },
+      {
+        "Id": 378,
+        "FromVariable": 295,
+        "ToVariable": 371,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 379,
+        "FromVariable": 308,
+        "ToVariable": 371,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 380,
+        "FromVariable": 294,
+        "ToVariable": 371,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 381,
+        "FromVariable": 330,
+        "ToVariable": 371,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 382,
+        "FromVariable": 373,
+        "ToVariable": 286,
+        "Type": "Activator"
+      },
+      {
+        "Id": 383,
+        "FromVariable": 370,
+        "ToVariable": 286,
+        "Type": "Activator"
+      },
+      {
+        "Id": 385,
+        "FromVariable": 384,
+        "ToVariable": 122,
+        "Type": "Activator"
+      },
+      {
+        "Id": 389,
+        "FromVariable": 386,
+        "ToVariable": 387,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 390,
+        "FromVariable": 387,
+        "ToVariable": 184,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 391,
+        "FromVariable": 126,
+        "ToVariable": 247,
+        "Type": "Activator"
+      },
+      {
+        "Id": 393,
+        "FromVariable": 150,
+        "ToVariable": 295,
+        "Type": "Activator"
+      },
+      {
+        "Id": 394,
+        "FromVariable": 150,
+        "ToVariable": 294,
+        "Type": "Activator"
+      },
+      {
+        "Id": 398,
+        "FromVariable": 395,
+        "ToVariable": 397,
+        "Type": "Activator"
+      },
+      {
+        "Id": 399,
+        "FromVariable": 396,
+        "ToVariable": 397,
+        "Type": "Activator"
+      },
+      {
+        "Id": 400,
+        "FromVariable": 397,
+        "ToVariable": 287,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 401,
+        "FromVariable": 360,
+        "ToVariable": 397,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 413,
+        "FromVariable": 412,
+        "ToVariable": 409,
+        "Type": "Activator"
+      },
+      {
+        "Id": 414,
+        "FromVariable": 411,
+        "ToVariable": 409,
+        "Type": "Activator"
+      },
+      {
+        "Id": 415,
+        "FromVariable": 172,
+        "ToVariable": 412,
+        "Type": "Activator"
+      },
+      {
+        "Id": 416,
+        "FromVariable": 409,
+        "ToVariable": 195,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 419,
+        "FromVariable": 418,
+        "ToVariable": 285,
+        "Type": "Activator"
+      },
+      {
+        "Id": 420,
+        "FromVariable": 397,
+        "ToVariable": 418,
+        "Type": "Activator"
+      },
+      {
+        "Id": 425,
+        "FromVariable": 424,
+        "ToVariable": 421,
+        "Type": "Activator"
+      },
+      {
+        "Id": 426,
+        "FromVariable": 423,
+        "ToVariable": 421,
+        "Type": "Activator"
+      },
+      {
+        "Id": 427,
+        "FromVariable": 421,
+        "ToVariable": 195,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 432,
+        "FromVariable": 188,
+        "ToVariable": 422,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 433,
+        "FromVariable": 185,
+        "ToVariable": 422,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 434,
+        "FromVariable": 68,
+        "ToVariable": 424,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 436,
+        "FromVariable": 435,
+        "ToVariable": 418,
+        "Type": "Activator"
+      },
+      {
+        "Id": 437,
+        "FromVariable": 184,
+        "ToVariable": 435,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 441,
+        "FromVariable": 438,
+        "ToVariable": 396,
+        "Type": "Activator"
+      },
+      {
+        "Id": 442,
+        "FromVariable": 360,
+        "ToVariable": 409,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 443,
+        "FromVariable": 360,
+        "ToVariable": 421,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 449,
+        "FromVariable": 99,
+        "ToVariable": 330,
+        "Type": "Activator"
+      },
+      {
+        "Id": 450,
+        "FromVariable": 161,
+        "ToVariable": 301,
+        "Type": "Activator"
+      },
+      {
+        "Id": 451,
+        "FromVariable": 147,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 452,
+        "FromVariable": 74,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 455,
+        "FromVariable": 161,
+        "ToVariable": 360,
+        "Type": "Activator"
+      },
+      {
+        "Id": 457,
+        "FromVariable": 360,
+        "ToVariable": 411,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 458,
+        "FromVariable": 74,
+        "ToVariable": 352,
+        "Type": "Activator"
+      },
+      {
+        "Id": 459,
+        "FromVariable": 68,
+        "ToVariable": 330,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 460,
+        "FromVariable": 68,
+        "ToVariable": 360,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 461,
+        "FromVariable": 68,
+        "ToVariable": 352,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 462,
+        "FromVariable": 89,
+        "ToVariable": 352,
+        "Type": "Activator"
+      },
+      {
+        "Id": 466,
+        "FromVariable": 172,
+        "ToVariable": 386,
+        "Type": "Activator"
+      },
+      {
+        "Id": 467,
+        "FromVariable": 185,
+        "ToVariable": 429,
+        "Type": "Activator"
+      },
+      {
+        "Id": 468,
+        "FromVariable": 188,
+        "ToVariable": 429,
+        "Type": "Activator"
+      },
+      {
+        "Id": 470,
+        "FromVariable": 422,
+        "ToVariable": 397,
+        "Type": "Activator"
+      },
+      {
+        "Id": 471,
+        "FromVariable": 422,
+        "ToVariable": 409,
+        "Type": "Activator"
+      },
+      {
+        "Id": 474,
+        "FromVariable": 99,
+        "ToVariable": 472,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 475,
+        "FromVariable": 146,
+        "ToVariable": 472,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 477,
+        "FromVariable": 161,
+        "ToVariable": 472,
+        "Type": "Activator"
+      },
+      {
+        "Id": 478,
+        "FromVariable": 472,
+        "ToVariable": 421,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 479,
+        "FromVariable": 472,
+        "ToVariable": 409,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 480,
+        "FromVariable": 472,
+        "ToVariable": 405,
+        "Type": "Activator"
+      },
+      {
+        "Id": 481,
+        "FromVariable": 89,
+        "ToVariable": 161,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 483,
+        "FromVariable": 184,
+        "ToVariable": 360,
+        "Type": "Activator"
+      },
+      {
+        "Id": 484,
+        "FromVariable": 421,
+        "ToVariable": 360,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 485,
+        "FromVariable": 409,
+        "ToVariable": 454,
+        "Type": "Activator"
+      },
+      {
+        "Id": 488,
+        "FromVariable": 435,
+        "ToVariable": 396,
+        "Type": "Activator"
+      },
+      {
+        "Id": 489,
+        "FromVariable": 161,
+        "ToVariable": 435,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 490,
+        "FromVariable": 435,
+        "ToVariable": 429,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 492,
+        "FromVariable": 89,
+        "ToVariable": 68,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 493,
+        "FromVariable": 146,
+        "ToVariable": 68,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 494,
+        "FromVariable": 30,
+        "ToVariable": 69,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 498,
+        "FromVariable": 89,
+        "ToVariable": 180,
+        "Type": "Activator"
+      },
+      {
+        "Id": 504,
+        "FromVariable": 195,
+        "ToVariable": 438,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 505,
+        "FromVariable": 172,
+        "ToVariable": 438,
+        "Type": "Activator"
+      },
+      {
+        "Id": 507,
+        "FromVariable": 506,
+        "ToVariable": 165,
+        "Type": "Activator"
+      },
+      {
+        "Id": 508,
+        "FromVariable": 172,
+        "ToVariable": 422,
+        "Type": "Activator"
+      },
+      {
+        "Id": 509,
+        "FromVariable": 435,
+        "ToVariable": 422,
+        "Type": "Activator"
+      },
+      {
+        "Id": 514,
+        "FromVariable": 99,
+        "ToVariable": 513,
+        "Type": "Activator"
+      },
+      {
+        "Id": 515,
+        "FromVariable": 69,
+        "ToVariable": 513,
+        "Type": "Activator"
+      },
+      {
+        "Id": 518,
+        "FromVariable": 513,
+        "ToVariable": 517,
+        "Type": "Activator"
+      },
+      {
+        "Id": 522,
+        "FromVariable": 161,
+        "ToVariable": 396,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 523,
+        "FromVariable": 421,
+        "ToVariable": 438,
+        "Type": "Activator"
+      },
+      {
+        "Id": 525,
+        "FromVariable": 524,
+        "ToVariable": 423,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 533,
+        "FromVariable": 165,
+        "ToVariable": 126,
+        "Type": "Activator"
+      },
+      {
+        "Id": 534,
+        "FromVariable": 126,
+        "ToVariable": 352,
+        "Type": "Activator"
+      },
+      {
+        "Id": 537,
+        "FromVariable": 150,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 540,
+        "FromVariable": 161,
+        "ToVariable": 298,
+        "Type": "Activator"
+      },
+      {
+        "Id": 547,
+        "FromVariable": 126,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 552,
+        "FromVariable": 551,
+        "ToVariable": 524,
+        "Type": "Activator"
+      },
+      {
+        "Id": 553,
+        "FromVariable": 551,
+        "ToVariable": 386,
+        "Type": "Activator"
+      },
+      {
+        "Id": 570,
+        "FromVariable": 147,
+        "ToVariable": 524,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 571,
+        "FromVariable": 184,
+        "ToVariable": 96,
+        "Type": "Activator"
+      },
+      {
+        "Id": 573,
+        "FromVariable": 572,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 588,
+        "FromVariable": 89,
+        "ToVariable": 565,
+        "Type": "Activator"
+      },
+      {
+        "Id": 591,
+        "FromVariable": 565,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 594,
+        "FromVariable": 172,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 596,
+        "FromVariable": 586,
+        "ToVariable": 595,
+        "Type": "Activator"
+      },
+      {
+        "Id": 597,
+        "FromVariable": 595,
+        "ToVariable": 184,
+        "Type": "Activator"
+      },
+      {
+        "Id": 598,
+        "FromVariable": 188,
+        "ToVariable": 567,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 599,
+        "FromVariable": 185,
+        "ToVariable": 567,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 600,
+        "FromVariable": 567,
+        "ToVariable": 397,
+        "Type": "Activator"
+      },
+      {
+        "Id": 601,
+        "FromVariable": 173,
+        "ToVariable": 567,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 611,
+        "FromVariable": 595,
+        "ToVariable": 161,
+        "Type": "Activator"
+      },
+      {
+        "Id": 619,
+        "FromVariable": 595,
+        "ToVariable": 102,
+        "Type": "Activator"
+      },
+      {
+        "Id": 620,
+        "FromVariable": 146,
+        "ToVariable": 102,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 621,
+        "FromVariable": 612,
+        "ToVariable": 613,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 622,
+        "FromVariable": 613,
+        "ToVariable": 294,
+        "Type": "Activator"
+      },
+      {
+        "Id": 623,
+        "FromVariable": 613,
+        "ToVariable": 295,
+        "Type": "Activator"
+      },
+      {
+        "Id": 626,
+        "FromVariable": 99,
+        "ToVariable": 180,
+        "Type": "Activator"
+      },
+      {
+        "Id": 628,
+        "FromVariable": 435,
+        "ToVariable": 438,
+        "Type": "Activator"
+      },
+      {
+        "Id": 629,
+        "FromVariable": 429,
+        "ToVariable": 395,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 631,
+        "FromVariable": 429,
+        "ToVariable": 411,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 636,
+        "FromVariable": 89,
+        "ToVariable": 330,
+        "Type": "Activator"
+      },
+      {
+        "Id": 638,
+        "FromVariable": 99,
+        "ToVariable": 69,
+        "Type": "Activator"
+      },
+      {
+        "Id": 640,
+        "FromVariable": 639,
+        "ToVariable": 613,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 641,
+        "FromVariable": 68,
+        "ToVariable": 639,
+        "Type": "Activator"
+      },
+      {
+        "Id": 642,
+        "FromVariable": 438,
+        "ToVariable": 435,
+        "Type": "Activator"
+      },
+      {
+        "Id": 643,
+        "FromVariable": 99,
+        "ToVariable": 372,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 644,
+        "FromVariable": 89,
+        "ToVariable": 372,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 645,
+        "FromVariable": 397,
+        "ToVariable": 372,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 648,
+        "FromVariable": 184,
+        "ToVariable": 161,
+        "Type": "Activator"
+      },
+      {
+        "Id": 650,
+        "FromVariable": 612,
+        "ToVariable": 150,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 651,
+        "FromVariable": 613,
+        "ToVariable": 397,
+        "Type": "Activator"
+      },
+      {
+        "Id": 652,
+        "FromVariable": 86,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 654,
+        "FromVariable": 158,
+        "ToVariable": 424,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 657,
+        "FromVariable": 655,
+        "ToVariable": 423,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 665,
+        "FromVariable": 664,
+        "ToVariable": 86,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 671,
+        "FromVariable": 357,
+        "ToVariable": 30,
+        "Type": "Activator"
+      },
+      {
+        "Id": 674,
+        "FromVariable": 89,
+        "ToVariable": 613,
+        "Type": "Activator"
+      },
+      {
+        "Id": 675,
+        "FromVariable": 613,
+        "ToVariable": 360,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 676,
+        "FromVariable": 158,
+        "ToVariable": 352,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 677,
+        "FromVariable": 423,
+        "ToVariable": 102,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 681,
+        "FromVariable": 89,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 682,
+        "FromVariable": 613,
+        "ToVariable": 421,
+        "Type": "Activator"
+      },
+      {
+        "Id": 687,
+        "FromVariable": 686,
+        "ToVariable": 685,
+        "Type": "Activator"
+      },
+      {
+        "Id": 688,
+        "FromVariable": 685,
+        "ToVariable": 125,
+        "Type": "Activator"
+      },
+      {
+        "Id": 690,
+        "FromVariable": 613,
+        "ToVariable": 472,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 695,
+        "FromVariable": 692,
+        "ToVariable": 387,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 696,
+        "FromVariable": 247,
+        "ToVariable": 150,
+        "Type": "Activator"
+      },
+      {
+        "Id": 698,
+        "FromVariable": 360,
+        "ToVariable": 126,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 703,
+        "FromVariable": 125,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 704,
+        "FromVariable": 165,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 706,
+        "FromVariable": 86,
+        "ToVariable": 613,
+        "Type": "Activator"
+      },
+      {
+        "Id": 707,
+        "FromVariable": 247,
+        "ToVariable": 84,
+        "Type": "Activator"
+      },
+      {
+        "Id": 708,
+        "FromVariable": 421,
+        "ToVariable": 472,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 710,
+        "FromVariable": 613,
+        "ToVariable": 409,
+        "Type": "Activator"
+      },
+      {
+        "Id": 711,
+        "FromVariable": 409,
+        "ToVariable": 472,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 712,
+        "FromVariable": 69,
+        "ToVariable": 295,
+        "Type": "Activator"
+      },
+      {
+        "Id": 715,
+        "FromVariable": 165,
+        "ToVariable": 565,
+        "Type": "Activator"
+      },
+      {
+        "Id": 717,
+        "FromVariable": 125,
+        "ToVariable": 84,
+        "Type": "Activator"
+      },
+      {
+        "Id": 719,
+        "FromVariable": 126,
+        "ToVariable": 396,
+        "Type": "Activator"
+      },
+      {
+        "Id": 720,
+        "FromVariable": 126,
+        "ToVariable": 295,
+        "Type": "Activator"
+      },
+      {
+        "Id": 721,
+        "FromVariable": 126,
+        "ToVariable": 294,
+        "Type": "Activator"
+      },
+      {
+        "Id": 722,
+        "FromVariable": 126,
+        "ToVariable": 438,
+        "Type": "Activator"
+      },
+      {
+        "Id": 723,
+        "FromVariable": 126,
+        "ToVariable": 330,
+        "Type": "Activator"
+      },
+      {
+        "Id": 724,
+        "FromVariable": 247,
+        "ToVariable": 352,
+        "Type": "Activator"
+      },
+      {
+        "Id": 726,
+        "FromVariable": 89,
+        "ToVariable": 595,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 727,
+        "FromVariable": 125,
+        "ToVariable": 150,
+        "Type": "Activator"
+      },
+      {
+        "Id": 728,
+        "FromVariable": 99,
+        "ToVariable": 613,
+        "Type": "Activator"
+      },
+      {
+        "Id": 734,
+        "FromVariable": 122,
+        "ToVariable": 731,
+        "Type": "Activator"
+      },
+      {
+        "Id": 735,
+        "FromVariable": 247,
+        "ToVariable": 731,
+        "Type": "Activator"
+      },
+      {
+        "Id": 736,
+        "FromVariable": 731,
+        "ToVariable": 84,
+        "Type": "Activator"
+      },
+      {
+        "Id": 737,
+        "FromVariable": 731,
+        "ToVariable": 125,
+        "Type": "Activator"
+      },
+      {
+        "Id": 738,
+        "FromVariable": 731,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 744,
+        "FromVariable": 741,
+        "ToVariable": 664,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 745,
+        "FromVariable": 184,
+        "ToVariable": 386,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 747,
+        "FromVariable": 99,
+        "ToVariable": 595,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 748,
+        "FromVariable": 595,
+        "ToVariable": 99,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 749,
+        "FromVariable": 731,
+        "ToVariable": 69,
+        "Type": "Activator"
+      },
+      {
+        "Id": 750,
+        "FromVariable": 84,
+        "ToVariable": 247,
+        "Type": "Activator"
+      },
+      {
+        "Id": 756,
+        "FromVariable": 731,
+        "ToVariable": 741,
+        "Type": "Activator"
+      },
+      {
+        "Id": 757,
+        "FromVariable": 731,
+        "ToVariable": 686,
+        "Type": "Activator"
+      },
+      {
+        "Id": 759,
+        "FromVariable": 122,
+        "ToVariable": 565,
+        "Type": "Activator"
+      },
+      {
+        "Id": 760,
+        "FromVariable": 165,
+        "ToVariable": 247,
+        "Type": "Activator"
+      },
+      {
+        "Id": 761,
+        "FromVariable": 247,
+        "ToVariable": 165,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 762,
+        "FromVariable": 247,
+        "ToVariable": 184,
+        "Type": "Activator"
+      },
+      {
+        "Id": 764,
+        "FromVariable": 763,
+        "ToVariable": 17,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 767,
+        "FromVariable": 766,
+        "ToVariable": 765,
+        "Type": "Activator"
+      },
+      {
+        "Id": 768,
+        "FromVariable": 766,
+        "ToVariable": 126,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 769,
+        "FromVariable": 765,
+        "ToVariable": 12,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 770,
+        "FromVariable": 68,
+        "ToVariable": 30,
+        "Type": "Activator"
+      },
+      {
+        "Id": 774,
+        "FromVariable": 771,
+        "ToVariable": 69,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 778,
+        "FromVariable": 777,
+        "ToVariable": 612,
+        "Type": "Activator"
+      },
+      {
+        "Id": 779,
+        "FromVariable": 775,
+        "ToVariable": 612,
+        "Type": "Activator"
+      },
+      {
+        "Id": 780,
+        "FromVariable": 776,
+        "ToVariable": 612,
+        "Type": "Activator"
+      },
+      {
+        "Id": 782,
+        "FromVariable": 352,
+        "ToVariable": 781,
+        "Type": "Activator"
+      },
+      {
+        "Id": 784,
+        "FromVariable": 783,
+        "ToVariable": 781,
+        "Type": "Activator"
+      },
+      {
+        "Id": 787,
+        "FromVariable": 783,
+        "ToVariable": 785,
+        "Type": "Activator"
+      },
+      {
+        "Id": 788,
+        "FromVariable": 785,
+        "ToVariable": 781,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 789,
+        "FromVariable": 786,
+        "ToVariable": 785,
+        "Type": "Activator"
+      },
+      {
+        "Id": 791,
+        "FromVariable": 781,
+        "ToVariable": 301,
+        "Type": "Activator"
+      },
+      {
+        "Id": 792,
+        "FromVariable": 781,
+        "ToVariable": 360,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 793,
+        "FromVariable": 781,
+        "ToVariable": 386,
+        "Type": "Activator"
+      },
+      {
+        "Id": 794,
+        "FromVariable": 781,
+        "ToVariable": 472,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 795,
+        "FromVariable": 781,
+        "ToVariable": 96,
+        "Type": "Activator"
+      },
+      {
+        "Id": 796,
+        "FromVariable": 781,
+        "ToVariable": 438,
+        "Type": "Activator"
+      },
+      {
+        "Id": 797,
+        "FromVariable": 781,
+        "ToVariable": 422,
+        "Type": "Activator"
+      },
+      {
+        "Id": 798,
+        "FromVariable": 781,
+        "ToVariable": 513,
+        "Type": "Activator"
+      },
+      {
+        "Id": 799,
+        "FromVariable": 781,
+        "ToVariable": 424,
+        "Type": "Activator"
+      },
+      {
+        "Id": 800,
+        "FromVariable": 781,
+        "ToVariable": 655,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 824,
+        "FromVariable": 814,
+        "ToVariable": 815,
+        "Type": "Activator"
+      },
+      {
+        "Id": 825,
+        "FromVariable": 815,
+        "ToVariable": 816,
+        "Type": "Activator"
+      },
+      {
+        "Id": 826,
+        "FromVariable": 816,
+        "ToVariable": 817,
+        "Type": "Activator"
+      },
+      {
+        "Id": 827,
+        "FromVariable": 817,
+        "ToVariable": 818,
+        "Type": "Activator"
+      },
+      {
+        "Id": 829,
+        "FromVariable": 819,
+        "ToVariable": 823,
+        "Type": "Activator"
+      },
+      {
+        "Id": 834,
+        "FromVariable": 815,
+        "ToVariable": 830,
+        "Type": "Activator"
+      },
+      {
+        "Id": 835,
+        "FromVariable": 831,
+        "ToVariable": 830,
+        "Type": "Activator"
+      },
+      {
+        "Id": 836,
+        "FromVariable": 832,
+        "ToVariable": 830,
+        "Type": "Activator"
+      },
+      {
+        "Id": 837,
+        "FromVariable": 833,
+        "ToVariable": 830,
+        "Type": "Activator"
+      },
+      {
+        "Id": 838,
+        "FromVariable": 830,
+        "ToVariable": 173,
+        "Type": "Activator"
+      },
+      {
+        "Id": 843,
+        "FromVariable": 842,
+        "ToVariable": 567,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 848,
+        "FromVariable": 286,
+        "ToVariable": 846,
+        "Type": "Activator"
+      },
+      {
+        "Id": 849,
+        "FromVariable": 823,
+        "ToVariable": 846,
+        "Type": "Activator"
+      },
+      {
+        "Id": 857,
+        "FromVariable": 850,
+        "ToVariable": 851,
+        "Type": "Activator"
+      },
+      {
+        "Id": 858,
+        "FromVariable": 852,
+        "ToVariable": 853,
+        "Type": "Activator"
+      },
+      {
+        "Id": 860,
+        "FromVariable": 853,
+        "ToVariable": 854,
+        "Type": "Activator"
+      },
+      {
+        "Id": 861,
+        "FromVariable": 854,
+        "ToVariable": 855,
+        "Type": "Activator"
+      },
+      {
+        "Id": 863,
+        "FromVariable": 851,
+        "ToVariable": 856,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 865,
+        "FromVariable": 856,
+        "ToVariable": 816,
+        "Type": "Activator"
+      },
+      {
+        "Id": 866,
+        "FromVariable": 173,
+        "ToVariable": 850,
+        "Type": "Activator"
+      },
+      {
+        "Id": 870,
+        "FromVariable": 815,
+        "ToVariable": 819,
+        "Type": "Activator"
+      },
+      {
+        "Id": 874,
+        "FromVariable": 872,
+        "ToVariable": 818,
+        "Type": "Activator"
+      },
+      {
+        "Id": 875,
+        "FromVariable": 871,
+        "ToVariable": 818,
+        "Type": "Activator"
+      },
+      {
+        "Id": 876,
+        "FromVariable": 873,
+        "ToVariable": 818,
+        "Type": "Activator"
+      },
+      {
+        "Id": 879,
+        "FromVariable": 877,
+        "ToVariable": 816,
+        "Type": "Activator"
+      },
+      {
+        "Id": 880,
+        "FromVariable": 878,
+        "ToVariable": 816,
+        "Type": "Activator"
+      },
+      {
+        "Id": 882,
+        "FromVariable": 815,
+        "ToVariable": 881,
+        "Type": "Activator"
+      },
+      {
+        "Id": 884,
+        "FromVariable": 173,
+        "ToVariable": 881,
+        "Type": "Activator"
+      },
+      {
+        "Id": 886,
+        "FromVariable": 881,
+        "ToVariable": 885,
+        "Type": "Activator"
+      },
+      {
+        "Id": 888,
+        "FromVariable": 887,
+        "ToVariable": 885,
+        "Type": "Activator"
+      },
+      {
+        "Id": 889,
+        "FromVariable": 885,
+        "ToVariable": 856,
+        "Type": "Activator"
+      },
+      {
+        "Id": 891,
+        "FromVariable": 881,
+        "ToVariable": 890,
+        "Type": "Activator"
+      },
+      {
+        "Id": 892,
+        "FromVariable": 890,
+        "ToVariable": 851,
+        "Type": "Activator"
+      },
+      {
+        "Id": 894,
+        "FromVariable": 893,
+        "ToVariable": 814,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 918,
+        "FromVariable": 818,
+        "ToVariable": 819,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 919,
+        "FromVariable": 855,
+        "ToVariable": 917,
+        "Type": "Activator"
+      },
+      {
+        "Id": 921,
+        "FromVariable": 917,
+        "ToVariable": 819,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 934,
+        "FromVariable": 819,
+        "ToVariable": 933,
+        "Type": "Activator"
+      },
+      {
+        "Id": 935,
+        "FromVariable": 933,
+        "ToVariable": 185,
+        "Type": "Activator"
+      },
+      {
+        "Id": 936,
+        "FromVariable": 173,
+        "ToVariable": 933,
+        "Type": "Activator"
+      },
+      {
+        "Id": 940,
+        "FromVariable": 937,
+        "ToVariable": 88,
+        "Type": "Activator"
+      },
+      {
+        "Id": 942,
+        "FromVariable": 941,
+        "ToVariable": 86,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 943,
+        "FromVariable": 777,
+        "ToVariable": 941,
+        "Type": "Activator"
+      },
+      {
+        "Id": 945,
+        "FromVariable": 944,
+        "ToVariable": 126,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 946,
+        "FromVariable": 613,
+        "ToVariable": 856,
+        "Type": "Activator"
+      },
+      {
+        "Id": 947,
+        "FromVariable": 418,
+        "ToVariable": 815,
+        "Type": "Activator"
+      },
+      {
+        "Id": 949,
+        "FromVariable": 948,
+        "ToVariable": 386,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 950,
+        "FromVariable": 17,
+        "ToVariable": 948,
+        "Type": "Activator"
+      },
+      {
+        "Id": 951,
+        "FromVariable": 948,
+        "ToVariable": 184,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 952,
+        "FromVariable": 88,
+        "ToVariable": 188,
+        "Type": "Activator"
+      },
+      {
+        "Id": 959,
+        "FromVariable": 524,
+        "ToVariable": 958,
+        "Type": "Activator"
+      },
+      {
+        "Id": 960,
+        "FromVariable": 360,
+        "ToVariable": 958,
+        "Type": "Activator"
+      },
+      {
+        "Id": 962,
+        "FromVariable": 851,
+        "ToVariable": 961,
+        "Type": "Activator"
+      },
+      {
+        "Id": 963,
+        "FromVariable": 961,
+        "ToVariable": 852,
+        "Type": "Activator"
+      },
+      {
+        "Id": 964,
+        "FromVariable": 856,
+        "ToVariable": 961,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 965,
+        "FromVariable": 850,
+        "ToVariable": 961,
+        "Type": "Activator"
+      },
+      {
+        "Id": 969,
+        "FromVariable": 968,
+        "ToVariable": 586,
+        "Type": "Activator"
+      },
+      {
+        "Id": 970,
+        "FromVariable": 86,
+        "ToVariable": 968,
+        "Type": "Activator"
+      },
+      {
+        "Id": 972,
+        "FromVariable": 971,
+        "ToVariable": 435,
+        "Type": "Activator"
+      },
+      {
+        "Id": 977,
+        "FromVariable": 851,
+        "ToVariable": 976,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 978,
+        "FromVariable": 856,
+        "ToVariable": 976,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 979,
+        "FromVariable": 976,
+        "ToVariable": 854,
+        "Type": "Activator"
+      },
+      {
+        "Id": 986,
+        "FromVariable": 856,
+        "ToVariable": 830,
+        "Type": "Activator"
+      },
+      {
+        "Id": 987,
+        "FromVariable": 438,
+        "ToVariable": 360,
+        "Type": "Activator"
+      },
+      {
+        "Id": 988,
+        "FromVariable": 885,
+        "ToVariable": 976,
+        "Type": "Activator"
+      },
+      {
+        "Id": 990,
+        "FromVariable": 150,
+        "ToVariable": 180,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 991,
+        "FromVariable": 180,
+        "ToVariable": 352,
+        "Type": "Activator"
+      },
+      {
+        "Id": 992,
+        "FromVariable": 180,
+        "ToVariable": 294,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 994,
+        "FromVariable": 814,
+        "ToVariable": 993,
+        "Type": "Activator"
+      },
+      {
+        "Id": 997,
+        "FromVariable": 993,
+        "ToVariable": 996,
+        "Type": "Activator"
+      },
+      {
+        "Id": 998,
+        "FromVariable": 996,
+        "ToVariable": 815,
+        "Type": "Activator"
+      },
+      {
+        "Id": 999,
+        "FromVariable": 186,
+        "ToVariable": 996,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1001,
+        "FromVariable": 418,
+        "ToVariable": 993,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1002,
+        "FromVariable": 993,
+        "ToVariable": 186,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1005,
+        "FromVariable": 173,
+        "ToVariable": 817,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1006,
+        "FromVariable": 781,
+        "ToVariable": 832,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1007,
+        "FromVariable": 74,
+        "ToVariable": 165,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1011,
+        "FromVariable": 1008,
+        "ToVariable": 1010,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1012,
+        "FromVariable": 1010,
+        "ToVariable": 184,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1014,
+        "FromVariable": 1013,
+        "ToVariable": 1008,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1022,
+        "FromVariable": 731,
+        "ToVariable": 126,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1023,
+        "FromVariable": 68,
+        "ToVariable": 771,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1026,
+        "FromVariable": 173,
+        "ToVariable": 692,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1032,
+        "FromVariable": 1010,
+        "ToVariable": 1029,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1034,
+        "FromVariable": 1029,
+        "ToVariable": 96,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1035,
+        "FromVariable": 937,
+        "ToVariable": 95,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1036,
+        "FromVariable": 781,
+        "ToVariable": 567,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1037,
+        "FromVariable": 771,
+        "ToVariable": 613,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1039,
+        "FromVariable": 996,
+        "ToVariable": 1038,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1041,
+        "FromVariable": 1038,
+        "ToVariable": 1040,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1042,
+        "FromVariable": 1038,
+        "ToVariable": 881,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1043,
+        "FromVariable": 917,
+        "ToVariable": 1040,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1045,
+        "FromVariable": 1038,
+        "ToVariable": 816,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1046,
+        "FromVariable": 818,
+        "ToVariable": 1044,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1047,
+        "FromVariable": 1040,
+        "ToVariable": 1044,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1048,
+        "FromVariable": 917,
+        "ToVariable": 1044,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1051,
+        "FromVariable": 1040,
+        "ToVariable": 823,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1052,
+        "FromVariable": 1044,
+        "ToVariable": 846,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1053,
+        "FromVariable": 126,
+        "ToVariable": 881,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1055,
+        "FromVariable": 1054,
+        "ToVariable": 173,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1058,
+        "FromVariable": 1056,
+        "ToVariable": 846,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1062,
+        "FromVariable": 1061,
+        "ToVariable": 352,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1063,
+        "FromVariable": 961,
+        "ToVariable": 1056,
+        "Type": "Activator"
+      },
+      {
+        "Id": 1065,
+        "FromVariable": 853,
+        "ToVariable": 1056,
+        "Type": "Inhibitor"
+      },
+      {
+        "Id": 1066,
+        "FromVariable": 851,
+        "ToVariable": 1056,
+        "Type": "Inhibitor"
+      }
+    ]
+  }
+}
