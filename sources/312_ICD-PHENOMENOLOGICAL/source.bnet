@@ -1,0 +1,12 @@
+targets,factors
+ATP, DyingTumorCell
+ActDC, ((!ActDC & (DC & ((CALR & ATP) & HMGB1))) | ActDC)
+CALR, ((!CALR & DyingTumorCell) | (CALR & !Death))
+CTL, ((!CTL & TCell) | CTL)
+Death, ((!Death & (((TumorCell & CTL) | (CTL & TumorCell)) | DyingTumorCell)) | Death)
+Division, ((!Division & TumorCell) | Division)
+DyingTumorCell, ((!DyingTumorCell & TumorCell) | DyingTumorCell)
+HMGB1, DyingTumorCell
+LNodeDC, ((!LNodeDC & MigrDC) | LNodeDC)
+MigrDC, ((!MigrDC & ActDC) | MigrDC)
+TCell, ((!TCell & LNodeDC) | TCell)
