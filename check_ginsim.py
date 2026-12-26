@@ -1,4 +1,4 @@
-"""Audit declared regulators in Boolean GINsim models before export."""
+"""Audit declared regulators in GINsim models before export."""
 
 import argparse
 import re
@@ -120,6 +120,132 @@ def load_model(path):
     return context, aliases, declared, rules
 
 
+def _boolean_variable_mapping(nodes, network):
+    """Map GINML node IDs to variables in a Booleanized SBML network.
+
+    BioLQM/GINsim exports use ``_b1``, ``_b2``, ... for the components of a
+    multivalued node.  Some exports also normalize punctuation in identifiers
+    and spell an ``_out`` suffix as ``_output``.  Try the exact spelling first,
+    then those export conventions, rather than silently dropping an edge when
+    a name does not match literally.
+    """
+    names = set(network.variable_names())
+    mapping = {}
+    missing = set()
+    for node in nodes:
+        name = node.attrib["id"]
+        maxvalue = int(node.get("maxvalue", "1"))
+        if maxvalue < 1:
+            raise ValueError(f"{name}: expected a positive maximum level")
+
+        bases = [name]
+        normalized = re.sub(r"[^A-Za-z0-9_]", "_", name)
+        if normalized not in bases:
+            bases.append(normalized)
+        if name.endswith("_out"):
+            output_name = f"{name[:-4]}_output"
+            if output_name not in bases:
+                bases.append(output_name)
+
+        if maxvalue == 1:
+            for candidate in bases:
+                if candidate in names:
+                    mapping[name] = [candidate]
+                    break
+            else:
+                missing.add(name)
+            continue
+
+        for base in bases:
+            bits = [f"{base}_b{i}" for i in range(1, maxvalue + 1)]
+            if all(bit in names for bit in bits):
+                mapping[name] = bits
+                break
+        else:
+            missing.add(name)
+    return mapping, missing
+
+
+def _audit_booleanized_export(path, export_path, allow_missing=False):
+    """Return inactive GINML node pairs for one Boolean SBML export.
+
+    The returned mapping is used by the caller to distinguish variables that
+    were removed by a later export from names it simply cannot understand.
+    """
+    graph = read_graph(path)
+    nodes = graph.findall("node")
+    network = BooleanNetwork.from_sbml(export_path.read_text())
+    mapping, missing = _boolean_variable_mapping(nodes, network)
+    if missing and not allow_missing:
+        raise ValueError(
+            f"{export_path}: cannot map GINML nodes to Boolean variables: {', '.join(sorted(missing))}"
+        )
+
+    by_name = {network.get_variable_name(variable): variable for variable in network.variables()}
+    inactive = set()
+    for edge in graph.findall("edge"):
+        source, target = edge.attrib["from"], edge.attrib["to"]
+        if source in missing or target in missing:
+            if allow_missing:
+                # The variable is absent from this later Boolean export, so the
+                # declared interaction cannot survive into that model.
+                inactive.add((source, target))
+            continue
+
+        effective = False
+        for target_name in mapping[target]:
+            target_variable = by_name[target_name]
+            function = network.get_update_function(target_variable)
+            if function is None:
+                continue
+            support = set(function.support_variables())
+            for source_name in mapping[source]:
+                source_variable = by_name.get(source_name)
+                if source_variable in support:
+                    effective = True
+                    break
+            if effective:
+                break
+        if not effective:
+            inactive.add((source, target))
+    return inactive, mapping, missing
+
+
+def audit_booleanized_exports(path):
+    """Audit a (possibly multivalued) GINML file using its Boolean exports.
+
+    ``source.booleanized.sbml`` is the direct Booleanization reference when it
+    is available.  ``source.sbml`` is also audited because sync.py uses it and
+    subsequent input normalization can remove additional regulations.  The
+    result is the union of confirmed inactive GINML source/target pairs.
+    """
+    booleanized_path = path.parent / "source.booleanized.sbml"
+    source_path = path.parent / "source.sbml"
+    if not booleanized_path.exists() and not source_path.exists():
+        raise ValueError("expected source.booleanized.sbml or source.sbml next to the GINML file")
+
+    inactive = set()
+    booleanized_mapping = None
+    if booleanized_path.exists():
+        booleanized_inactive, booleanized_mapping, _ = _audit_booleanized_export(
+            path, booleanized_path, allow_missing=False
+        )
+        inactive.update(booleanized_inactive)
+
+    if source_path.exists():
+        if booleanized_mapping is None:
+            source_inactive, _, _ = _audit_booleanized_export(path, source_path, allow_missing=False)
+        else:
+            source_inactive, _, missing = _audit_booleanized_export(path, source_path, allow_missing=True)
+            unknown = missing - booleanized_mapping.keys()
+            if unknown:
+                raise ValueError(
+                    f"{source_path}: cannot map GINML nodes to Boolean variables: {', '.join(sorted(unknown))}"
+                )
+        inactive.update(source_inactive)
+    return inactive
+
+
 def audit(context, aliases, declared, rules, witnesses=False):
     names = {alias: name for name, alias in aliases.items()}
     inactive = set()
@@ -176,6 +302,17 @@ def main():
     parser.add_argument("--sbml", type=Path, help="compare with an SBML-qual export using the same node IDs")
     args = parser.parse_args()
     try:
+        graph = read_graph(args.model)
+        if any(node.get("maxvalue", "1") != "1" for node in graph.findall("node")):
+            if args.witnesses or args.sbml:
+                raise ValueError("witnesses and explicit SBML comparison are only available for Boolean GINML")
+            inactive = audit_booleanized_exports(args.model)
+            for source, target in sorted(inactive):
+                print(f"{source} -> {target}: inactive")
+            total = len(graph.findall("edge"))
+            print(f"{len(graph.findall('node'))} nodes, {total} declared edges, {len(inactive)} inactive (Booleanized exports)")
+            return 0
+
         context, aliases, declared, rules = load_model(args.model)
         inactive = audit(context, aliases, declared, rules, args.witnesses)
         for source, target in sorted(inactive):

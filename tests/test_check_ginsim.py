@@ -6,7 +6,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from check_ginsim import audit, compare_sbml, load_model
+from check_ginsim import audit, audit_booleanized_exports, compare_sbml, load_model, read_graph
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,6 +148,133 @@ EXPECTED_INACTIVE = {
     },
 }
 
+# The multivalued sources are audited against both Boolean exports.  The union
+# includes regulations removed by the later source.sbml input normalization as
+# well as those already absent from source.booleanized.sbml.
+EXPECTED_MULTIVALUED_INACTIVE = {
+    "sources/085_REPROGRAMMING-TESTES-DERIVED-STEM-CELLS/source.raw.zginml": {
+        ("IGF1", "PI3K"),
+        ("PRDM14", "ETV5"),
+        ("Retinol", "PI3K"),
+        ("bFGF", "PI3K"),
+    },
+    "sources/146_BUDDING-YEAST-FAURE-2009/source.ginsim.zginml": {
+        ("Cln3", "BUD"),
+    },
+    "sources/157_CONTROL-OF-TH-DIFFERENTATION/source.ginsim.zginml": {
+        ("IL10R", "STAT3"),
+    },
+    "sources/159_BUDDING-YEAST-CORE/source.ginsim.zginml": {
+        ("Cln3", "BUD"),
+    },
+    "sources/161_DIFFERENTIATION-OF-MONOCYTES/source.ginsim.zginml": {
+        ("AKT", "MEK1"),
+        ("AP1", "AP1"),
+        ("CEBPa", "CEBPa"),
+        ("CEBPb", "CEBPb"),
+        ("DUSP6", "ERK"),
+        ("ERK", "MEK1"),
+        ("JAK2", "CSF2R"),
+        ("SOCS", "STAT3"),
+        ("STAT6", "NFKB1_RelA"),
+    },
+    "sources/168_DROSOPHILA-NOTCH-PATHWAY/source.ginsim.zginml": {
+        ("Bx42", "E_Spl"),
+        ("Su_H", "E_Spl"),
+        ("p300", "E_Spl"),
+    },
+    "sources/169_DROSOPHILA-GAP-A/source.ginsim.zginml": {
+        ("Gt", "Kni"),
+        ("Hb", "Gt"),
+        ("Hb", "Kni"),
+        ("Kr", "Hb"),
+    },
+    "sources/170_DROSOPHILA-GAP-B/source.ginsim.zginml": {
+        ("Gt", "Kni"),
+        ("Hb", "Gt"),
+        ("Hb", "Kni"),
+        ("Kr", "Hb"),
+    },
+    "sources/171_DROSOPHILA-GAP-C/source.ginsim.zginml": {
+        ("Hb", "Gt"),
+        ("Kr", "Hb"),
+    },
+    "sources/172_DROSOPHILA-GAP-D/source.ginsim.zginml": {
+        ("Gt", "Kr"),
+        ("Hb", "Kr"),
+        ("Kni", "Kr"),
+        ("Kr", "Hb"),
+    },
+    "sources/182_BOOLEAN-CELL-CYCLE/source.ginsim.zginml": {
+        ("p27_1", "E2F"),
+    },
+    "sources/190_BRAF-TREATMENT-RESPONSE/source.ginsim.zginml": {
+        ("ERBB2", "ERBB3"),
+    },
+    "sources/191_SEGMENT-POLARITY-1-CELL/source.ginsim.zginml": {
+        ("En", "En"),
+        ("Nkd", "En"),
+    },
+    "sources/192_SEGMENT-POLARITY-6-CELL/source.ginsim.zginml": {
+        ("En1", "En1"),
+        ("En2", "En2"),
+        ("En3", "En3"),
+        ("En4", "En4"),
+        ("En5", "En5"),
+        ("En6", "En6"),
+        ("Nkd1", "En1"),
+        ("Nkd2", "En2"),
+        ("Nkd3", "En3"),
+        ("Nkd4", "En4"),
+        ("Nkd5", "En5"),
+        ("Nkd6", "En6"),
+    },
+    "sources/194_VULVAR-PRECURSOR-CELLS/source.ginsim.ginml": {
+        ("AAPX1", "AAPX1"),
+        ("ADSL1", "ADSL1"),
+        ("ALAG2", "ALAG2"),
+        ("GAP1", "LET60"),
+    },
+    "sources/195_CTLA4-PD1-CHECKPOINT-INHIBITORS/source.ginsim.zginml": {
+        ("ABL1", "ABL1"),
+        ("ABL1", "LAT"),
+        ("ABL1", "PLCG1_binding"),
+        ("ABL1", "ZAP70"),
+        ("CAMK2G", "CARD11"),
+        ("CBL", "LCK_activity"),
+        ("CREBBP", "FOS"),
+        ("CSK", "FYN"),
+        ("CTLA4", "AKT1"),
+        ("DGKA", "DAG"),
+        ("FYN", "LCK_activity"),
+        ("FYN", "PAG1"),
+        ("GAB2", "PTPN11"),
+        ("GRAP", "LAT"),
+        ("INF2", "LCK"),
+        ("LAT", "INPP5D"),
+        ("LIME1", "FYN"),
+        ("MAP4K1", "LCP2"),
+        ("MAP4K1", "MAPK1"),
+        ("PDCD1", "BCL2L1"),
+        ("PDCD1", "Th2"),
+        ("PIP2", "ABL1"),
+        ("PTPN22", "FYN"),
+        ("f_AKAP5", "Calcineurin"),
+        ("f_ROS", "DUSP1"),
+        ("f_ROS", "DUSP5"),
+        ("f_UNC119", "FYN"),
+        ("pY394LCK", "pY394LCK"),
+    },
+    "sources/197_ANTERIOR-POSTERIOR-BOUNDARY/source.ginsim.zginml": {
+        ("CiA_4", "En_4"),
+    },
+    "sources/198_PAIR-RULE-MODULE/source.ginsim.zginml": {
+        ("Eve", "Prd"),
+        ("Ftz", "Odd"),
+        ("Ftz", "Prd"),
+    },
+}
+
 
 class GinsimAuditTests(unittest.TestCase):
     def test_published_boolean_models(self):
@@ -165,28 +292,50 @@ class GinsimAuditTests(unittest.TestCase):
                 self.assertEqual(audit(*model), inactive)
                 self.assertEqual(compare_sbml(source / "source.sbml", *model), [])
 
-    def test_all_boolean_models_and_notes(self):
+    def test_all_ginsim_models_and_notes(self):
         paths = sorted([*(ROOT / "sources").glob("*/*.ginml"), *(ROOT / "sources").glob("*/*.zginml")])
         boolean_files = 0
+        multivalued_files = 0
         seen = set()
         for path in paths:
             relative = path.relative_to(ROOT).as_posix()
-            try:
-                model = load_model(path)
-            except ValueError as error:
-                if "multivalued GINML" in str(error):
-                    continue
-                raise
-            boolean_files += 1
+            graph = read_graph(path)
+            multivalued = any(node.get("maxvalue", "1") != "1" for node in graph.findall("node"))
+            if multivalued:
+                multivalued_files += 1
+                inactive = audit_booleanized_exports(path)
+                expected = EXPECTED_MULTIVALUED_INACTIVE.get(relative, set())
+            else:
+                boolean_files += 1
+                inactive = audit(*load_model(path))
+                expected = EXPECTED_INACTIVE.get(relative, set())
             seen.add(relative)
             with self.subTest(model=relative):
-                inactive = audit(*model)
-                self.assertEqual(inactive, EXPECTED_INACTIVE.get(relative, set()))
+                self.assertEqual(inactive, expected)
                 notes = (path.parent / "notes.md").read_text()
                 for source, target in inactive:
                     self.assertIn(f"`{source} -> {target}`", notes)
         self.assertEqual(boolean_files, 42)
-        self.assertEqual(set(EXPECTED_INACTIVE) - seen, set())
+        self.assertEqual(multivalued_files, 52)
+        expected_paths = set(EXPECTED_INACTIVE) | set(EXPECTED_MULTIVALUED_INACTIVE)
+        self.assertEqual(expected_paths - seen, set())
+
+    def test_confirmed_multivalued_examples(self):
+        cases = {
+            "085": {
+                ("IGF1", "PI3K"),
+                ("PRDM14", "ETV5"),
+                ("Retinol", "PI3K"),
+                ("bFGF", "PI3K"),
+            },
+            "157": {("IL10R", "STAT3")},
+            "182": {("p27_1", "E2F")},
+        }
+        for model_id, expected in cases.items():
+            with self.subTest(model=model_id):
+                source = next((ROOT / "sources").glob(f"{model_id}_*"))
+                path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
+                self.assertEqual(audit_booleanized_exports(path), expected)
 
     def test_rule_less_input_with_incoming_edges(self):
         source = ROOT / "sources" / "027_WG-PATHWAY-OF-DROSOPHILA"
