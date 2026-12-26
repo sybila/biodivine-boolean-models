@@ -1,0 +1,34 @@
+{
+    "id": 312,
+    "name": "ZMNF-YC2-MAIZE-FLOWERING",
+    "url-publication": "https://doi.org/10.1093/jxb/erab364",
+    "url-model": "https://doi.org/10.1093/jxb/erab364",
+    "keywords": [
+        "curated"
+    ],
+    "variables": 10,
+    "variable-names": [
+        "v_ZCN8",
+        "v_ZMM4",
+        "v_ZmAP2",
+        "v_ZmCML42",
+        "v_ZmNF_YA3",
+        "v_ZmNF_YB8",
+        "v_ZmPIF3",
+        "v_ZmPRR9",
+        "v_ZmRap2_7"
+    ],
+    "inputs": 4,
+    "input-names": [
+        "v_DLF1",
+        "v_ID1",
+        "v_VGT1",
+        "v_ZmNF_YC2"
+    ],
+    "output-names": [
+        "v_Flowering"
+    ],
+    "regulations": 18,
+    "notes": "### Source and scope\n\nThe paper provides a schematic regulatory network in Figure 7, but no executable Boolean model or published truth tables. `source.raw.pdf` is the article supplied with the issue and `source.raw.supplementary.pdf` is its supplementary PDF. The BNET was manually reconstructed from Figure 7 and the accompanying text, including the DLF1\u2013ZCN8 complex described in the cited Dong et al. (2012) model.\n\nThe model contains 14 variables, including the `Flowering` output. Hyphens and periods in gene names were replaced by underscores for BNET compatibility (`ZmNF-YC2` becomes `ZmNF_YC2`, and `ZmRap2.7` becomes `ZmRap2_7`).\n\n### Modifications and interpretation\n\n- The large blue box in Figure 7 groups `ZmCML42`, `ZmPIF3`, `ZmNF-YB8`, and `ZmPRR9`. Each is represented as a separate variable, with `ZmNF_YC2` as its activator and each as an activator of `Flowering`; this expands the grouped drawing into individual Boolean variables.\n- `DLF1` and `ZCN8` are treated as a complex required for one activation path to `ZMM4`. The dashed direct `ID1` path to `ZMM4` is represented as an alternative activation path. `ZmAP2` and `ZmRap2_7` are inhibitory inputs to `ZMM4`.\n- Since the article does not specify Boolean logic, the update functions use the simple convention that activation paths are OR-ed and inhibition requires the inhibitor to be absent. Thus `ZMM4` is active when either the DLF1\u2013ZCN8 complex or `ID1` is active and both inhibitors are absent. `Flowering` is active when `ZMM4` or any of the four grouped target genes is active.\n- `ZmNF_YC2`, `VGT1`, `ID1`, and `DLF1` have no incoming regulations and are left as free inputs, following the dataset convention. No claim is made that these curator-assigned functions are the authors' original dynamical model.\n",
+    "bib": "@article{bbm-312,\n  author  = {Su, Huihui and Chen, Zhihui and Dong, Yahui and Ku, Lixia and Abou-Elwafa, Salah Fatouh and Ren, Zhenzhen and Cao, Yingying and Dou, Dandan and Liu, Zhixue and Liu, Huafeng and Tian, Lei and Zhang, Dongling and Zeng, Haixia and Han, Shengbo and Zhu, Fangfang and Du, Chunguang and Chen, Yanhui},\n  title   = {Identification of {ZmNF-YC2} and its regulatory network for maize flowering time},\n  journal = {Journal of Experimental Botany},\n  year    = {2021},\n  volume  = {72},\n  number  = {22},\n  pages   = {7792--7807},\n  doi     = {10.1093/jxb/erab364}\n}\n"
+}

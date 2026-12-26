@@ -1,0 +1,28 @@
+v_ZMM4 -? v_Flowering
+v_ZmCML42 -? v_Flowering
+v_ZmNF_YB8 -? v_Flowering
+v_ZmPIF3 -? v_Flowering
+v_ZmPRR9 -? v_Flowering
+v_ID1 -? v_ZCN8
+v_DLF1 -? v_ZMM4
+v_ID1 -? v_ZMM4
+v_ZCN8 -? v_ZMM4
+v_ZmAP2 -? v_ZMM4
+v_ZmRap2_7 -? v_ZMM4
+v_ZmNF_YA3 -? v_ZmAP2
+v_ZmNF_YC2 -? v_ZmCML42
+v_ZmNF_YC2 -? v_ZmNF_YA3
+v_ZmNF_YC2 -? v_ZmNF_YB8
+v_ZmNF_YC2 -? v_ZmPIF3
+v_ZmNF_YC2 -? v_ZmPRR9
+v_VGT1 -? v_ZmRap2_7
+$v_Flowering: v_ZMM4 | v_ZmCML42 | v_ZmPIF3 | v_ZmNF_YB8 | v_ZmPRR9
+$v_ZCN8: v_ID1
+$v_ZMM4: ((v_DLF1 & v_ZCN8) | v_ID1) & !v_ZmAP2 & !v_ZmRap2_7
+$v_ZmAP2: !v_ZmNF_YA3
+$v_ZmCML42: v_ZmNF_YC2
+$v_ZmNF_YA3: v_ZmNF_YC2
+$v_ZmNF_YB8: v_ZmNF_YC2
+$v_ZmPIF3: v_ZmNF_YC2
+$v_ZmPRR9: v_ZmNF_YC2
+$v_ZmRap2_7: !v_VGT1
