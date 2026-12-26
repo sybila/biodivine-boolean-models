@@ -1,0 +1,38 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_DyingTumorCell -? v_ATP
+v_ATP -? v_ActDC
+v_ActDC -? v_ActDC
+v_CALR -? v_ActDC
+v_DC -? v_ActDC
+v_HMGB1 -? v_ActDC
+v_CALR -? v_CALR
+v_Death -? v_CALR
+v_DyingTumorCell -? v_CALR
+v_CTL -? v_CTL
+v_TCell -? v_CTL
+v_CTL -? v_Death
+v_Death -? v_Death
+v_DyingTumorCell -? v_Death
+v_TumorCell -? v_Death
+v_Division -? v_Division
+v_TumorCell -? v_Division
+v_DyingTumorCell -? v_DyingTumorCell
+v_TumorCell -? v_DyingTumorCell
+v_DyingTumorCell -? v_HMGB1
+v_LNodeDC -? v_LNodeDC
+v_MigrDC -? v_LNodeDC
+v_ActDC -? v_MigrDC
+v_MigrDC -? v_MigrDC
+v_LNodeDC -? v_TCell
+v_TCell -? v_TCell
+$v_ATP: v_DyingTumorCell
+$v_ActDC: (!v_ActDC & v_DC & v_CALR & v_ATP & v_HMGB1) | v_ActDC
+$v_CALR: (!v_CALR & v_DyingTumorCell) | (v_CALR & !v_Death)
+$v_CTL: (!v_CTL & v_TCell) | v_CTL
+$v_Death: (!v_Death & ((v_TumorCell & v_CTL) | (v_CTL & v_TumorCell) | v_DyingTumorCell)) | v_Death
+$v_Division: (!v_Division & v_TumorCell) | v_Division
+$v_DyingTumorCell: (!v_DyingTumorCell & v_TumorCell) | v_DyingTumorCell
+$v_HMGB1: v_DyingTumorCell
+$v_LNodeDC: (!v_LNodeDC & v_MigrDC) | v_LNodeDC
+$v_MigrDC: (!v_MigrDC & v_ActDC) | v_MigrDC
+$v_TCell: (!v_TCell & v_LNodeDC) | v_TCell
