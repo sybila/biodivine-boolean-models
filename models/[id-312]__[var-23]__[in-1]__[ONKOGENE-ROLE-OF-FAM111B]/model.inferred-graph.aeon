@@ -1,0 +1,74 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_DNA_Damage -> v_ATM
+v_Caspase -> v_Apoptosis
+v_FAM111B -> v_BAG3
+v_BCL2 -| v_BAX
+v_PUMA -> v_BAX
+v_Wip1 -| v_BAX
+v_BAG3 -> v_BCL2
+v_E2F1 -> v_BCL2
+v_PUMA -| v_BCL2
+v_CDKN1A -| v_CDK1_CycB
+v_Cdc25c -> v_CDK1_CycB
+v_Sigma14_3_3 -| v_CDK1_CycB
+v_Caspase -| v_CDKN1A
+v_p53_Low -> v_CDKN1A
+v_BAX -> v_Caspase
+v_BCL2 -| v_Caspase
+v_CDKN1A -| v_Caspase
+v_ATM -| v_Cdc25c
+v_Sigma14_3_3 -| v_Cdc25c
+v_CDKN1A -> v_Cell_cycle_Arrest
+v_ATM -> v_E2F1
+v_Cdc25c -> v_E2F1
+v_E2F1 -> v_E2F1
+v_RB -| v_E2F1
+v_Sirt_1 -| v_E2F1
+v_p53 -| v_FAM111B
+v_ATM -| v_Mdm2
+v_Wip1 -| v_Mdm2
+v_p53 -> v_Mdm2
+v_p53_High -> v_PUMA
+v_CDK1_CycB -> v_Proliferation
+v_CDK1_CycB -| v_RB
+v_p53_Low -> v_Sigma14_3_3
+v_E2F1 -> v_Sirt_1
+v_p53_Low -> v_Wip1
+v_ATM -> v_p53
+v_BAG3 -| v_p53
+v_Mdm2 -| v_p53
+v_Sigma14_3_3 -> v_p53
+v_Sirt_1 -| v_p53
+v_Sirt_1 -| v_p53_High
+v_Wip1 -| v_p53_High
+v_p53 -> v_p53_High
+v_p53_Low -| v_p53_High
+v_p53_High -> v_p53_INP1
+v_p53_Low -> v_p53_INP1
+v_Sirt_1 -| v_p53_Low
+v_p53 -> v_p53_Low
+v_p53_High -| v_p53_Low
+v_p53_INP1 -| v_p53_Low
+$v_ATM: v_DNA_Damage
+$v_Apoptosis: v_Caspase
+$v_BAG3: v_FAM111B
+$v_BAX: !v_BCL2 & !v_Wip1 & v_PUMA
+$v_BCL2: (v_E2F1 | v_BAG3) & !v_PUMA
+$v_CDK1_CycB: v_Cdc25c & !v_Sigma14_3_3 & !v_CDKN1A
+$v_CDKN1A: v_p53_Low & !v_Caspase
+$v_Caspase: !(v_BCL2 & v_CDKN1A) & v_BAX
+$v_Cdc25c: !v_ATM & !v_Sigma14_3_3
+$v_Cell_cycle_Arrest: v_CDKN1A
+$v_E2F1: !v_RB & ((v_Cdc25c & v_ATM) | !v_Sirt_1 | v_E2F1)
+$v_FAM111B: !v_p53
+$v_Mdm2: (!v_Wip1 | v_p53) & !v_ATM
+$v_PUMA: v_p53_High
+$v_Proliferation: v_CDK1_CycB
+$v_RB: !v_CDK1_CycB
+$v_Sigma14_3_3: v_p53_Low
+$v_Sirt_1: v_E2F1
+$v_Wip1: v_p53_Low
+$v_p53: (v_ATM | !v_Sirt_1 | v_Sigma14_3_3) & !v_Mdm2 & !v_BAG3
+$v_p53_High: !v_p53_Low & (!v_Sirt_1 | !v_Wip1) & v_p53
+$v_p53_INP1: v_p53_Low | v_p53_High
+$v_p53_Low: !v_Sirt_1 & !v_p53_High & (v_p53 | !v_p53_INP1)
