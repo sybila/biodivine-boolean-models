@@ -1,0 +1,13 @@
+v_ATP* = v_DyingTumorCell
+v_ActDC* = not v_ActDC and v_DC and v_CALR and v_ATP and v_HMGB1 or v_ActDC
+v_CALR* = not v_CALR and v_DyingTumorCell or v_CALR and not v_Death
+v_CTL* = not v_CTL and v_TCell or v_CTL
+v_DC* = v_DC
+v_Death* = not v_Death and (v_TumorCell and v_CTL or v_CTL and v_TumorCell or v_DyingTumorCell) or v_Death
+v_Division* = not v_Division and v_TumorCell or v_Division
+v_DyingTumorCell* = not v_DyingTumorCell and v_TumorCell or v_DyingTumorCell
+v_HMGB1* = v_DyingTumorCell
+v_LNodeDC* = not v_LNodeDC and v_MigrDC or v_LNodeDC
+v_MigrDC* = not v_MigrDC and v_ActDC or v_MigrDC
+v_TCell* = not v_TCell and v_LNodeDC or v_TCell
+v_TumorCell* = v_TumorCell
