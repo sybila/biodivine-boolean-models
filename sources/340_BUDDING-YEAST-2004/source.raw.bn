@@ -1,0 +1,11 @@
+CIn3 = 0
+MBF = (CIn3 | MBF) & !CIb12
+SBF = (CIn3 | SBF) & !CIb12
+CIn12 = SBF
+Cdh1 = (Cdh1 | Cdc20) & !CIb12 & !CIn12 & !CIb56
+Swi5 = (Mcm1 | Cdc20) & !CIb12
+Cdc20 = Mcm1 | CIb12
+CIb56 = (CIb56 | MBF) & !Cdc20 & !Sic1
+Sic1 = (Swi5 | Cdc20 | Sic1) & !CIb12 & !CIn12 & !CIb56
+CIb12 = (CIb56 | Mcm1 | CIb12) & !Cdc20 & !Cdh1 & !Sic1
+Mcm1 = CIb56 | CIb12
