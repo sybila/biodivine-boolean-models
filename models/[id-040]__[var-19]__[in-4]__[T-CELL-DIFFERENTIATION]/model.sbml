@@ -1,1 +1,418 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_GATA3" qual:id="v_GATA3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IFNb" qual:id="v_IFNb"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IFNbR" qual:id="v_IFNbR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IFNg" qual:id="v_IFNg"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IFNgR" qual:id="v_IFNgR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL10" qual:id="v_IL10"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL10R" qual:id="v_IL10R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL12" qual:id="v_IL12"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL12R" qual:id="v_IL12R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL18" qual:id="v_IL18"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL18R" qual:id="v_IL18R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL4" qual:id="v_IL4"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL4R" qual:id="v_IL4R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IRAK" qual:id="v_IRAK"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_JAK1" qual:id="v_JAK1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_NFAT" qual:id="v_NFAT"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SOCS1" qual:id="v_SOCS1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT1" qual:id="v_STAT1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT3" qual:id="v_STAT3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT4" qual:id="v_STAT4"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT6" qual:id="v_STAT6"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_TCR" qual:id="v_TCR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Tbet" qual:id="v_Tbet"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_GATA3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GATA3_in_v_GATA3" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GATA3_in_v_STAT6" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbet" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_GATA3_in_v_Tbet" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_GATA3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNb"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IFNb" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IFNb_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IFNbR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IFNb" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IFNbR_in_v_IFNb" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IFNbR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IFNbR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IFNb</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNg"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IRAK" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IFNg_in_v_IRAK" essential="true"/><qual:input qual:qualitativeSpecies="v_NFAT" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IFNg_in_v_NFAT" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT3" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IFNg_in_v_STAT3" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT4" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IFNg_in_v_STAT4" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbet" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IFNg_in_v_Tbet" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IFNg" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IFNg_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT4</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_IRAK</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_NFAT</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNgR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IFNg" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IFNgR_in_v_IFNg" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IFNgR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IFNgR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IFNg</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL10"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL10_in_v_GATA3" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL10" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL10_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL10R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL10" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL10R_in_v_IL10" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL10R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL10R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL10</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL12"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL12" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL12_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL12R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL12" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL12R_in_v_IL12" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL12R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL12R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL12</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL18"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL18" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL18_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL18R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL18" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL18R_in_v_IL18" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IL18R_in_v_STAT6" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL18R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL18R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IL18</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL4"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL4_in_v_GATA3" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IL4_in_v_STAT1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL4" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL4_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL4R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL4" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL4R_in_v_IL4" essential="true"/><qual:input qual:qualitativeSpecies="v_SOCS1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IL4R_in_v_SOCS1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL4R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL4R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IL4</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SOCS1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IRAK"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL18R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IRAK_in_v_IL18R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IRAK" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IRAK_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL18R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_JAK1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IFNgR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_JAK1_in_v_IFNgR" essential="true"/><qual:input qual:qualitativeSpecies="v_SOCS1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_JAK1_in_v_SOCS1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_JAK1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_JAK1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IFNgR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SOCS1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NFAT"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_TCR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NFAT_in_v_TCR" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_NFAT" qual:transitionEffect="assignmentLevel" qual:id="tr_v_NFAT_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_TCR</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SOCS1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_STAT1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SOCS1_in_v_STAT1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbet" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SOCS1_in_v_Tbet" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SOCS1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SOCS1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_STAT1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IFNbR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT1_in_v_IFNbR" essential="true"/><qual:input qual:qualitativeSpecies="v_JAK1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT1_in_v_JAK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_JAK1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_IFNbR</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL10R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT3_in_v_IL10R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL10R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT4"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_STAT4_in_v_GATA3" essential="true"/><qual:input qual:qualitativeSpecies="v_IL12R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT4_in_v_IL12R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT4" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT4_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IL12R</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT6"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL4R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT6_in_v_IL4R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT6_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL4R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TCR"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_TCR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_TCR_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Tbet"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Tbet_in_v_GATA3" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Tbet_in_v_STAT1" essential="true"/><qual:input qual:qualitativeSpecies="v_Tbet" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Tbet_in_v_Tbet" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Tbet" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Tbet_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M2901" metaid="ddd27c91-0a43-4806-bd30-6be8b116e419" name="T cell differentiation"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Regulatory network governing the differentiation of CD4+ T cells.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#ddd27c91-0a43-4806-bd30-6be8b116e419">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Helikar</vCard:Family>
+	<vCard:Given>Tomas</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>thelika@unmc.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska - Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-06-03T09:30:44Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-01-27T19:10:25Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16542429"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_152ea4f0-39d4-4e65-b301-4f526666ab1f" qual:constant="false" qual:id="v_GATA3" qual:maxLevel="1" qual:name="v_GATA3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Gene Name: GATA3</p><p>GATA binding protein 3 [Homo sapiens(human)]</p><p>NCBI Gene ID: 2625</p><p>UniProt Accession ID: P23771</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_152ea4f0-39d4-4e65-b301-4f526666ab1f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_14912180-363a-4b90-8704-cd0e7889cb5e" qual:constant="false" qual:id="v_IFNb" qual:maxLevel="1" qual:name="v_IFNb"><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_14912180-363a-4b90-8704-cd0e7889cb5e">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_04c610c0-f5c0-439e-89e1-05878fbc26da" qual:constant="false" qual:id="v_IFNbR" qual:maxLevel="1" qual:name="v_IFNbR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>interferon beta receptor [Homo sapiens (human)]</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_04c610c0-f5c0-439e-89e1-05878fbc26da">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_139acf30-abb6-4f11-8f79-750023b7042f" qual:constant="false" qual:id="v_IFNg" qual:maxLevel="1" qual:name="v_IFNg"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interferon, gamma [Homo sapiens(human)]</p><p>UniProt Accession ID: P01579</p><p>Gene Name: IFNG</p><p>NCBI Gene ID: 3458</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_139acf30-abb6-4f11-8f79-750023b7042f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6b6b8e42-f888-4079-9e69-18c6df40d23f" qual:constant="false" qual:id="v_IFNgR" qual:maxLevel="1" qual:name="v_IFNgR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>interferon gamma receptor 1 [Homo sapiens (human)]</p><p>Uniprot ID: P15260</p><p>Gene Name: IFNGR1</p><p>NCBI Gene ID: 3459</p><p>Interferon gamma receptor2 (interferon gamma transducer 1) [Homo sapiens (human)]</p><p>Uniprot ID: P38484</p><p>Gene Name: IFNGR2</p><p>NCBI Gene ID: 3460</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6b6b8e42-f888-4079-9e69-18c6df40d23f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a8da8e76-ab63-4e4a-b412-64b29e72a312" qual:constant="false" qual:id="v_IL10" qual:maxLevel="1" qual:name="v_IL10"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 10</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a8da8e76-ab63-4e4a-b412-64b29e72a312">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_51c4593e-13e0-4a75-9aa6-9a66be951941" qual:constant="false" qual:id="v_IL10R" qual:maxLevel="1" qual:name="v_IL10R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 10 receptor</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_51c4593e-13e0-4a75-9aa6-9a66be951941">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_154103c5-6fa2-4d85-8557-49df9473d9f7" qual:constant="false" qual:id="v_IL12" qual:maxLevel="1" qual:name="v_IL12"><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_154103c5-6fa2-4d85-8557-49df9473d9f7">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_152e0222-4e81-4812-a512-d587c88d9571" qual:constant="false" qual:id="v_IL12R" qual:maxLevel="1" qual:name="v_IL12R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 12 receptor, beta 1 [Homo sapiens(human)]</p><p>UniProt ID: P42701</p><p>Gene Name: IL12RB1</p><p>NCBI Gene ID: 3594</p><p>Interleukin 12 receptor, beta 2 [Homo sapiens(human)]</p><p>UniProt ID: Q99665</p><p>Gene Name: IL12RB2</p><p>NCBi Gene ID: 3595</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_152e0222-4e81-4812-a512-d587c88d9571">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_14722d4c-7268-4718-bd05-9a8ff495b086" qual:constant="false" qual:id="v_IL18" qual:maxLevel="1" qual:name="v_IL18"><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_14722d4c-7268-4718-bd05-9a8ff495b086">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6f0b248b-58c4-4296-9367-a329fc267250" qual:constant="false" qual:id="v_IL18R" qual:maxLevel="1" qual:name="v_IL18R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 18receptor 1 [Homo sapiens (human)]</p><p>UniProt ID: Q13478</p><p>Gene Name: IL18R1</p><p>NCBI Gene Name: 8809</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6f0b248b-58c4-4296-9367-a329fc267250">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="de8c3dfc-750e-4448-ad5f-f51c986be951" qual:constant="false" qual:id="v_IL4" qual:maxLevel="1" qual:name="v_IL4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 4 [Homo sapiens (human)]</p><p>UniProt ID: P05112</p><p>Gene Name: IL4</p><p>NCBI Gene ID: 3565</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#de8c3dfc-750e-4448-ad5f-f51c986be951">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a4d2e716-4a49-4ac8-8b10-bb74bdd81537" qual:constant="false" qual:id="v_IL4R" qual:maxLevel="1" qual:name="v_IL4R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 4 receptor [Homo sapiens (human)]</p><p>UniProt ID: P24394</p><p>Gene Name: IL4R</p><p>NCBI Gene ID: 3566</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a4d2e716-4a49-4ac8-8b10-bb74bdd81537">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_76c43240-d005-46d9-98d7-36cf9c18c3f2" qual:constant="false" qual:id="v_IRAK" qual:maxLevel="1" qual:name="v_IRAK"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin-1 receptor-associated kinase 1 [Homo sapiens (human)]</p><p>UniProt ID: P51617</p><p>Gene Name: IRAK1</p><p>NCBI Gene ID: 3654</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_76c43240-d005-46d9-98d7-36cf9c18c3f2">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="aa4ecb65-71ef-46f1-8741-59352a4c22bf" qual:constant="false" qual:id="v_JAK1" qual:maxLevel="1" qual:name="v_JAK1"><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#aa4ecb65-71ef-46f1-8741-59352a4c22bf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7f818e81-839f-4713-9c49-efdf9667f66a" qual:constant="false" qual:id="v_NFAT" qual:maxLevel="1" qual:name="v_NFAT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Nuclear factor of activated T-cells, cytoplasmic 1</p><p>Uniprot ID: O95644</p><p>Gene: NFATC1</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7f818e81-839f-4713-9c49-efdf9667f66a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="fa6852ca-14bd-4a15-8755-7c0dd284c7bd" qual:constant="false" qual:id="v_SOCS1" qual:maxLevel="1" qual:name="v_SOCS1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Suppressor of cytokine signaling 1</p><p>Uniprot ID: O15524</p><p>Gene Name: SOCS1</p><p>Gene ID: 8651</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#fa6852ca-14bd-4a15-8755-7c0dd284c7bd">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_57adb08b-2fb0-45b2-8369-ac1b2baf15e3" qual:constant="false" qual:id="v_STAT1" qual:maxLevel="1" qual:name="v_STAT1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 1</p><p>Uniport ID: P42224</p><p>Gene Name: STAT1</p><p>Gene ID: 6772</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_57adb08b-2fb0-45b2-8369-ac1b2baf15e3">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_44e8bc6f-fb01-41ea-aa0e-034a07a71a6b" qual:constant="false" qual:id="v_STAT3" qual:maxLevel="1" qual:name="v_STAT3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 3</p><p>Uniprot ID: P40763</p><p>Gene: STAT3</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_44e8bc6f-fb01-41ea-aa0e-034a07a71a6b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1eb3141e-580c-4abf-ad4e-4a2f236a5d35" qual:constant="false" qual:id="v_STAT4" qual:maxLevel="1" qual:name="v_STAT4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 4 [Homo sapiens(human)]</p><p>UniProt ID: Q14765</p><p>Gene Name: STAT4</p><p>NCBI Gene ID: 6775</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1eb3141e-580c-4abf-ad4e-4a2f236a5d35">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a7753ac8-fd1f-42d6-b993-18d00a50b21f" qual:constant="false" qual:id="v_STAT6" qual:maxLevel="1" qual:name="v_STAT6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 6, interleukin-4 induced [Homo sapiens(human)]</p><p>UniProt ID: P42226</p><p>Gene Name: STAT6</p><p>NCBI Gene ID: 6778</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a7753ac8-fd1f-42d6-b993-18d00a50b21f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_3144885d-52ab-42f9-af8e-4ce2a88791e6" qual:constant="false" qual:id="v_TCR" qual:maxLevel="1" qual:name="v_TCR"><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_3144885d-52ab-42f9-af8e-4ce2a88791e6">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_91be53bb-43fd-403f-931b-1508405a4b11" qual:constant="false" qual:id="v_Tbet" qual:maxLevel="1" qual:name="v_Tbet"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>T-box expressed in T cells</p><p>T-box 21 (TBX21)</p><p>UniProt Accession ID: Q9UL17</p><p>Gene Name: TBX21</p><p>NCBI Gene ID: 30009</p><p>Eomesodermin homolog (Xenopus laevis) (EOMES)</p><p>UniProt Accession ID: P79944</p><p>Gene Name: tbx21</p><p>NCBI Gene ID: 495078</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_91be53bb-43fd-403f-931b-1508405a4b11">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T21:16:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_GATA3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GATA3 is activated by STAT6 or GATA3. GATA3 is inhibited by T-bet.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_GATA3_in_v_GATA3" qual:qualitativeSpecies="v_GATA3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>In human cells, this interaction is unclear.</p><p>Some studies suggest an auto-activatory loop [3-6] in mice.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_GATA3_in_v_STAT6" qual:qualitativeSpecies="v_STAT6" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT6 activates GATA3</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_GATA3_in_v_Tbet" qual:qualitativeSpecies="v_Tbet" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>T-bet inhibits GATA3</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_GATA3_out" qual:qualitativeSpecies="v_GATA3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNb"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_IFNb_out" qual:qualitativeSpecies="v_IFNb" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IFNbR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IFNbR is activated upon ligand binding (INFb)</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IFNbR_in_v_IFNb" qual:qualitativeSpecies="v_IFNb" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>INFb is a ligand for INFb receptor</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IFNbR_out" qual:qualitativeSpecies="v_IFNbR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IFNb</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNg"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IFNg is activated by Tbet, STAT4, OR IRAK.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IFNg_in_v_IRAK" qual:qualitativeSpecies="v_IRAK" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IRAK activates IFNg. Q: Any experimental evidence?</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IFNg_in_v_NFAT" qual:qualitativeSpecies="v_NFAT" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_IFNg_in_v_STAT3" qual:qualitativeSpecies="v_STAT3" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_IFNg_in_v_STAT4" qual:qualitativeSpecies="v_STAT4" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT4 might directly activate IFNg.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IFNg_in_v_Tbet" qual:qualitativeSpecies="v_Tbet" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>T-bet transactivates the IFNg gene and results in increased production of IFNg</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IFNg_out" qual:qualitativeSpecies="v_IFNg" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT4</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_IRAK</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_NFAT</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IFNgR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IFNg receptor is activated by IFNg.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IFNgR_in_v_IFNg" qual:qualitativeSpecies="v_IFNg" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IFNg is IFNg receptor ligand</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IFNgR_out" qual:qualitativeSpecies="v_IFNgR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IFNg</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL10"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GATA3 induces IL10.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL10_in_v_GATA3" qual:qualitativeSpecies="v_GATA3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL10 signaling is dependent on GATA3</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL10_out" qual:qualitativeSpecies="v_IL10" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL10R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL receptor is activated by its ligand, IL10</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL10R_in_v_IL10" qual:qualitativeSpecies="v_IL10" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL10 binds and activates its receptor, IL10R</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL10R_out" qual:qualitativeSpecies="v_IL10R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL10</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL12"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_IL12_out" qual:qualitativeSpecies="v_IL12" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL12R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL12 receptor is activated by IL12.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL12R_in_v_IL12" qual:qualitativeSpecies="v_IL12" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL12 is IL12R ligand.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL12R_out" qual:qualitativeSpecies="v_IL12R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL12</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL18"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_IL18_out" qual:qualitativeSpecies="v_IL18" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL18R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL18R is activated by IL18, and inhibited by STAT6</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL18R_in_v_IL18" qual:qualitativeSpecies="v_IL18" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL18 activates IL18 receptor.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IL18R_in_v_STAT6" qual:qualitativeSpecies="v_STAT6" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL4 can inhibit IL18R via STAT6</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL18R_out" qual:qualitativeSpecies="v_IL18R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IL18</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL4 is activated by GATA3, and inihibited by STAT1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL4_in_v_GATA3" qual:qualitativeSpecies="v_GATA3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL4 can be induced by GATA3</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IL4_in_v_STAT1" qual:qualitativeSpecies="v_STAT1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT1 (via IRF1/2) inhibits IL4</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL4_out" qual:qualitativeSpecies="v_IL4" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STAT1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL4R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL4 receptor is activated by IL4, and inhibited by SOCS1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL4R_in_v_IL4" qual:qualitativeSpecies="v_IL4" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL4 is IL4 receptor ligand</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IL4R_in_v_SOCS1" qual:qualitativeSpecies="v_SOCS1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>SOCS1 inhibits IL4R</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL4R_out" qual:qualitativeSpecies="v_IL4R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IL4</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SOCS1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IRAK"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IRAK is activated by IL18R</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IRAK_in_v_IL18R" qual:qualitativeSpecies="v_IL18R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL18 receptor activates IRAK</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IRAK_out" qual:qualitativeSpecies="v_IRAK" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL18R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_JAK1"><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_JAK1_in_v_IFNgR" qual:qualitativeSpecies="v_IFNgR" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_JAK1_in_v_SOCS1" qual:qualitativeSpecies="v_SOCS1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>SOCS1 directly inhibits JAK1</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_JAK1_out" qual:qualitativeSpecies="v_JAK1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IFNgR</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SOCS1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NFAT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>NFAT is activated by TCR</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_NFAT_in_v_TCR" qual:qualitativeSpecies="v_TCR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>TCR binds to, and activates NFAT</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_NFAT_out" qual:qualitativeSpecies="v_NFAT" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_TCR</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SOCS1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>STAT1 or Tbet can activate SOCS1</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_SOCS1_in_v_STAT1" qual:qualitativeSpecies="v_STAT1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT1 induced the activation of SOCS1</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SOCS1_in_v_Tbet" qual:qualitativeSpecies="v_Tbet" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>T-bet can activate SOCS1 directly or indirectly (via a pathway independent of IFNgR/STAT1)</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_SOCS1_out" qual:qualitativeSpecies="v_SOCS1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_STAT1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>STAT1 is activated by IFNgR OR JAK1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT1_in_v_IFNbR" qual:qualitativeSpecies="v_IFNbR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT1 can be activated by IFNg or IFNb pathway</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_STAT1_in_v_JAK1" qual:qualitativeSpecies="v_JAK1" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT1_out" qual:qualitativeSpecies="v_STAT1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_JAK1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_IFNbR</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Stat3 is activated by IL10R</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT3_in_v_IL10R" qual:qualitativeSpecies="v_IL10R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>IL10R directly binds to Stat3</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT3_out" qual:qualitativeSpecies="v_STAT3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL10R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL12R activates whereas GATA3 inhibits STAT4.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT4_in_v_GATA3" qual:qualitativeSpecies="v_GATA3" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>GATA can reduce the expression of STAT4</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_STAT4_in_v_IL12R" qual:qualitativeSpecies="v_IL12R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT4 mediates IL12R signaling.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT4_out" qual:qualitativeSpecies="v_STAT4" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_IL12R</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL4R is activated by STAT6</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT6_in_v_IL4R" qual:qualitativeSpecies="v_IL4R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STAT6 is activated by IL4R</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT6_out" qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL4R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TCR"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_TCR_out" qual:qualitativeSpecies="v_TCR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Tbet"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Tbet is activated by STAT1 or Tbet. GATA3 inhibits Tbet.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Tbet_in_v_GATA3" qual:qualitativeSpecies="v_GATA3" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>T-bet mRNA is inhibited by virus-induced GATA-3 expression. Q: What about under normal conditions?</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbet_in_v_STAT1" qual:qualitativeSpecies="v_STAT1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>T-bet induction is STAT1-dependent</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Tbet_in_v_Tbet" qual:qualitativeSpecies="v_Tbet" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>T-bet can auto-activate.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Tbet_out" qual:qualitativeSpecies="v_Tbet" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Tbet</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_GATA3</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

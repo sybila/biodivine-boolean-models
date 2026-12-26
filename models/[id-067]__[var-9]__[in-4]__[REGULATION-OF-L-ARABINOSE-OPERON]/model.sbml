@@ -1,1 +1,260 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_A" qual:id="v_A"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ae" qual:id="v_Ae"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Aem" qual:id="v_Aem"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Am" qual:id="v_Am"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_C" qual:id="v_C"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_E" qual:id="v_E"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ge" qual:id="v_Ge"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_L" qual:id="v_L"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MS" qual:id="v_MS"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MT" qual:id="v_MT"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_S_2_Ara_" qual:id="v_S_2_Ara_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_S_7_Ara_" qual:id="v_S_7_Ara_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_T" qual:id="v_T"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_A"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_A_in_v_Ae" essential="true"/><qual:input qual:qualitativeSpecies="v_T" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_A_in_v_T" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_A" qual:transitionEffect="assignmentLevel" qual:id="tr_v_A_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Ae</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_T</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ae"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ae" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ae_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Aem"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Aem" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Aem_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Am"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Am_in_v_Ae" essential="true"/><qual:input qual:qualitativeSpecies="v_Aem" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Am_in_v_Aem" essential="true"/><qual:input qual:qualitativeSpecies="v_T" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Am_in_v_T" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Am" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Am_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Aem</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_T</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Ae</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_C"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ge" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_C_in_v_Ge" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_C" qual:transitionEffect="assignmentLevel" qual:id="tr_v_C_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_E"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_MS" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_E_in_v_MS" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_E" qual:transitionEffect="assignmentLevel" qual:id="tr_v_E_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_MS</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ge"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ge" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ge_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_L"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_S_2_Ara_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_L_in_v_S_2_Ara_" essential="true"/><qual:input qual:qualitativeSpecies="v_S_7_Ara_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_L_in_v_S_7_Ara_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_L" qual:transitionEffect="assignmentLevel" qual:id="tr_v_L_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_2_Ara_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_S_7_Ara_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MS"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_C" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MS_in_v_C" essential="true"/><qual:input qual:qualitativeSpecies="v_L" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_MS_in_v_L" essential="false"/><qual:input qual:qualitativeSpecies="v_S_7_Ara_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MS_in_v_S_7_Ara_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MS" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MS_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_7_Ara_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_C</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MT"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_C" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MT_in_v_C" essential="true"/><qual:input qual:qualitativeSpecies="v_S_7_Ara_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MT_in_v_S_7_Ara_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MT" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MT_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_7_Ara_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_C</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S_2_Ara_"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_S_2_Ara_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_S_2_Ara__out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_S_7_Ara_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_A" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_S_7_Ara__in_v_A" essential="true"/><qual:input qual:qualitativeSpecies="v_Am" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_S_7_Ara__in_v_Am" essential="true"/><qual:input qual:qualitativeSpecies="v_S_2_Ara_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_S_7_Ara__in_v_S_2_Ara_" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_S_7_Ara_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_S_7_Ara__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_2_Ara_</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_A</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Am</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_T"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_MT" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_T_in_v_MT" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_T" qual:transitionEffect="assignmentLevel" qual:id="tr_v_T_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_MT</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M6885" metaid="_8b30268d-a571-4099-a45f-7482c8e07c53" name="Regulation of the L-arabinose operon of Escherichia coli."><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">The lactose operon in Escherichia coli was the first known gene regulatory network, and it is frequently used as a prototype for new modeling paradigms. Historically, many of these modeling frameworks use differential equations. More recently, Stigler and Veliz-Cuba proposed a Boolean network model that captures the bistability of the system and all of the biological steady states. In this paper, we model the wellknown arabinose operon in E. coli with a Boolean network. This has several complex features not found in the lac operon, such as a protein that is both an activator and repressor, a DNA looping mechanism for gene repression, and the lack of inducer exclusion by glucose. For 11 out of 12 choices of initial conditions, we use computational algebra and Sage to verify that the state space contains a single fixed point that correctly matches the biology. The final initial condition, medium levels of arabinose and no glucose, successfully predicts the system’s bistability. Finally, we compare the state space under synchronous and asynchronous update, and see that the former has several artificial cycles that go away under a general asynchronous update.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_8b30268d-a571-4099-a45f-7482c8e07c53">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Crowther</vCard:Family>
+	<vCard:Given>Audrey</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>audrey.crowther@huskers.unl.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T11:02:47Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-18T15:44:25Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:28639170"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="f352349f-ab1e-46ee-a8a2-c90c450d7cdd" qual:constant="false" qual:id="v_A" qual:maxLevel="1" qual:name="v_A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>intracellular arabinose (high levels)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f352349f-ab1e-46ee-a8a2-c90c450d7cdd">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:45:16Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9d000f27-3c4d-4506-9a48-6f360756f5f2" qual:constant="false" qual:id="v_Ae" qual:maxLevel="1" qual:name="v_Ae"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>extracellular arabinose (high levels)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9d000f27-3c4d-4506-9a48-6f360756f5f2">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:56:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="afb26425-e417-453c-a09b-a1d6328e85e0" qual:constant="false" qual:id="v_Aem" qual:maxLevel="1" qual:name="v_Aem"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>extracellular arabinose (at least medium levels)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#afb26425-e417-453c-a09b-a1d6328e85e0">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:56:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_22effb8e-500a-47ce-a99a-5e43055b459b" qual:constant="false" qual:id="v_Am" qual:maxLevel="1" qual:name="v_Am"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>intracellular arabinose (medium levels)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_22effb8e-500a-47ce-a99a-5e43055b459b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:45:16Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f96cba63-a3f0-4cdd-829f-acff6e167292" qual:constant="false" qual:id="v_C" qual:maxLevel="1" qual:name="v_C"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>cAMP-CAP protein complex</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f96cba63-a3f0-4cdd-829f-acff6e167292">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-30T15:15:09Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9e01b2c2-208e-4f7c-8859-373fdf6f5fa4" qual:constant="false" qual:id="v_E" qual:maxLevel="1" qual:name="v_E"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>enzymes AraA, AraB, and AraD, coded for by the structural genes</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9e01b2c2-208e-4f7c-8859-373fdf6f5fa4">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:39:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_5b447dde-e5d6-43fe-a53b-b07994420506" qual:constant="false" qual:id="v_Ge" qual:maxLevel="1" qual:name="v_Ge"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>extracellular glucose</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_5b447dde-e5d6-43fe-a53b-b07994420506">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:56:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1cd9704f-d119-4cc9-8869-188282fe4d4d" qual:constant="false" qual:id="v_L" qual:maxLevel="1" qual:name="v_L"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>DNA loop</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1cd9704f-d119-4cc9-8869-188282fe4d4d">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:43:41Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="ee0db7ef-38b5-42fc-8e9e-2a206cff664f" qual:constant="false" qual:id="v_MS" qual:maxLevel="1" qual:name="v_MS"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>mRNA of the structural genes (araBAD)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ee0db7ef-38b5-42fc-8e9e-2a206cff664f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-30T15:13:20Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_30ff97d4-e6aa-4b2e-9b82-1608412624ed" qual:constant="false" qual:id="v_MT" qual:maxLevel="1" qual:name="v_MT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>mRNA of the transport genes (araEFGH)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_30ff97d4-e6aa-4b2e-9b82-1608412624ed">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-30T15:15:09Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b54a6c24-c3a5-46ca-a770-57e1d65b2ad7" qual:constant="false" qual:id="v_S_2_Ara_" qual:maxLevel="1" qual:name="v_S_2_Ara_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AraC protein (unbound to arabinose)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b54a6c24-c3a5-46ca-a770-57e1d65b2ad7">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:56:39Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="e1b14257-b41b-4f95-8a7d-6650a8c4052d" qual:constant="false" qual:id="v_S_7_Ara_" qual:maxLevel="1" qual:name="v_S_7_Ara_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>arabinose-bound AraC protein</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#e1b14257-b41b-4f95-8a7d-6650a8c4052d">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-30T15:15:09Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9395c756-47c1-44f2-adf2-80614431ea60" qual:constant="false" qual:id="v_T" qual:maxLevel="1" qual:name="v_T"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>transport proteins, coded for by the transport genes</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9395c756-47c1-44f2-adf2-80614431ea60">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-03-12T13:43:41Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ae in conjunction with T activates A.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_A_in_v_Ae" qual:qualitativeSpecies="v_Ae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular arabinose at high levels (Ae) is transported into the cell by transport proteins (T).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_A_in_v_T" qual:qualitativeSpecies="v_T" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular arabinose at high levels (Ae) is transported into the cell by transport proteins (T).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_A_out" qual:qualitativeSpecies="v_A" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Ae</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_T</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ae"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Ae_out" qual:qualitativeSpecies="v_Ae" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Aem"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Aem_out" qual:qualitativeSpecies="v_Aem" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Am"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ae activates Am. Aem in conjunction with T activates Am.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Am_in_v_Ae" qual:qualitativeSpecies="v_Ae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular arabinose at high levels (Ae) is sufficient for at least medium levels in intracellular arabinose (Am) by means of passive transport.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Am_in_v_Aem" qual:qualitativeSpecies="v_Aem" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular arabinose at mediumm levels (Aem) is transported into the cell by transport proteins (T).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Am_in_v_T" qual:qualitativeSpecies="v_T" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular arabinose at mediumm levels (Aem) is transported into the cell by transport proteins (T).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Am_out" qual:qualitativeSpecies="v_Am" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Aem</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_T</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Ae</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_C"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ge inhibits C.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_C_in_v_Ge" qual:qualitativeSpecies="v_Ge" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>cAMP-CAP complex (C) is produced as a result of the absence of external glucose (Ge).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_C_out" qual:qualitativeSpecies="v_C" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_E"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>MS activates E.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_E_in_v_MS" qual:qualitativeSpecies="v_MS" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>After the structural genes' mRNA is produced, it is translated to make the enzymes needed for arabinose metabolism (AraA, AraB, and AraD).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_E_out" qual:qualitativeSpecies="v_E" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_MS</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ge"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Ge_out" qual:qualitativeSpecies="v_Ge" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_L"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ara- activates L. Ara+ inhibits L and is dominant to Ara-.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_L_in_v_S_2_Ara_" qual:qualitativeSpecies="v_S_2_Ara_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>AraC protein not bound to arabinose (Ara-) binds to the operon in such a way (specifically to the I1 and O2 elements) to form an inhibitory DNA loop (L).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_L_in_v_S_7_Ara_" qual:qualitativeSpecies="v_S_7_Ara_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>AraC protein bound to arabinose (Ara+) binds to the operon in such a way ( specifically to the adjacent I1 and I2 elements) that does not favor the DNA loop (L) formation.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_L_out" qual:qualitativeSpecies="v_L" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_2_Ara_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_S_7_Ara_</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MS"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ara+ in conjunction with C activates MS. L inhibits MS and is dominant over Ara+.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MS_in_v_C" qual:qualitativeSpecies="v_C" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>cAMP-CAP (C) stimulates the operon's promoter. This is needed to initiate the transcription of the structural genes (MS).</p></body>
+            </notes></qual:input><qual:input essential="false" qual:id="tr_v_MS_in_v_L" qual:qualitativeSpecies="v_L" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Formation of a DNA loop (L) prevents RNA polymerase from binding and thus inhibits transcription of the structural genes (MS).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MS_in_v_S_7_Ara_" qual:qualitativeSpecies="v_S_7_Ara_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The AraC protein (Ara+) is an inducer of the arabinose operon. This is needed for to initiate the transcription of the structural genes (MS).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MS_out" qual:qualitativeSpecies="v_MS" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_7_Ara_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_C</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ara+ in conjunction with C activates MT.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MT_in_v_C" qual:qualitativeSpecies="v_C" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>cAMP-CAP (C) stimulates the operon's promoter. This is needed for the transcription of the  transport genes (MT).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MT_in_v_S_7_Ara_" qual:qualitativeSpecies="v_S_7_Ara_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The AraC protein (Ara+) is an inducer of the arabinose operon. This is needed for the transcription of the  transport genes (MT).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MT_out" qual:qualitativeSpecies="v_MT" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_7_Ara_</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_C</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S_2_Ara_"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_S_2_Ara__out" qual:qualitativeSpecies="v_S_2_Ara_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_S_7_Ara_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ara- in conjunction with A or Am activates Ara+.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_S_7_Ara__in_v_A" qual:qualitativeSpecies="v_A" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The arabinose-bound form of the AraC protein (Ara+) requires the presence of the unbound form of the protein (Ara-) as well intracellular arabinose at either high (A) or medium (Am) levels. Arabinose binds to the arabinose-binding pocket located on AraC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_S_7_Ara__in_v_Am" qual:qualitativeSpecies="v_Am" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The arabinose-bound form of the AraC protein (Ara+) requires the presence of the unbound form of the protein (Ara-) as well intracellular arabinose at either high (A) or medium (Am) levels. Arabinose binds to the arabinose-binding pocket located on AraC.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_S_7_Ara__in_v_S_2_Ara_" qual:qualitativeSpecies="v_S_2_Ara_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The arabinose-bound form of the AraC protein (Ara+) requires the presence of the unbound form of the protein (Ara-) as well intracellular arabinose at either high (A) or medium (Am) levels. Arabinose binds to the arabinose-binding pocket located on AraC.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_S_7_Ara__out" qual:qualitativeSpecies="v_S_7_Ara_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_S_2_Ara_</ci><cn type="integer">1</cn></apply><apply><or/><apply><eq/><ci>v_A</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Am</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_T"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>MT activates T.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_T_in_v_MT" qual:qualitativeSpecies="v_MT" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The mRNA for the transport genes (MT) is translated to produce the transport proteins (T).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_T_out" qual:qualitativeSpecies="v_T" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_MT</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

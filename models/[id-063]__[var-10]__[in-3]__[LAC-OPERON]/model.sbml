@@ -1,1 +1,272 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_A" qual:id="v_A"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Am" qual:id="v_Am"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_B" qual:id="v_B"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_C" qual:id="v_C"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ge" qual:id="v_Ge"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_L" qual:id="v_L"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Le" qual:id="v_Le"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Lem" qual:id="v_Lem"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Lm" qual:id="v_Lm"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_M" qual:id="v_M"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_P" qual:id="v_P"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_R" qual:id="v_R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Rm" qual:id="v_Rm"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_A"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_B" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_A_in_v_B" essential="true"/><qual:input qual:qualitativeSpecies="v_L" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_A_in_v_L" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_A" qual:transitionEffect="assignmentLevel" qual:id="tr_v_A_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_L</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Am"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_L" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Am_in_v_L" essential="true"/><qual:input qual:qualitativeSpecies="v_Lm" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Am_in_v_Lm" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Am" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Am_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Lm</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_L</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_B"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_M" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_B_in_v_M" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_B" qual:transitionEffect="assignmentLevel" qual:id="tr_v_B_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_C"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ge" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_C_in_v_Ge" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_C" qual:transitionEffect="assignmentLevel" qual:id="tr_v_C_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ge"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ge" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ge_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_L"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ge" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_L_in_v_Ge" essential="true"/><qual:input qual:qualitativeSpecies="v_Le" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_L_in_v_Le" essential="true"/><qual:input qual:qualitativeSpecies="v_P" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_L_in_v_P" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_L" qual:transitionEffect="assignmentLevel" qual:id="tr_v_L_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_Le</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_P</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Le"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Le" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Le_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Lem"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Lem" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Lem_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Lm"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ge" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Lm_in_v_Ge" essential="true"/><qual:input qual:qualitativeSpecies="v_Le" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lm_in_v_Le" essential="true"/><qual:input qual:qualitativeSpecies="v_Lem" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lm_in_v_Lem" essential="true"/><qual:input qual:qualitativeSpecies="v_P" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lm_in_v_P" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Lm" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Lm_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_Lem</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_P</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Le</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_M"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_C" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_M_in_v_C" essential="true"/><qual:input qual:qualitativeSpecies="v_R" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_M_in_v_R" essential="true"/><qual:input qual:qualitativeSpecies="v_Rm" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_M_in_v_Rm" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_M" qual:transitionEffect="assignmentLevel" qual:id="tr_v_M_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_C</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_R</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Rm</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_P"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_M" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_P_in_v_M" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_P" qual:transitionEffect="assignmentLevel" qual:id="tr_v_P_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_A" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_R_in_v_A" essential="true"/><qual:input qual:qualitativeSpecies="v_Am" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_R_in_v_Am" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Am</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_A</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Rm"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_A" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Rm_in_v_A" essential="true"/><qual:input qual:qualitativeSpecies="v_Am" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Rm_in_v_Am" essential="true"/><qual:input qual:qualitativeSpecies="v_R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Rm_in_v_R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Rm" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Rm_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_R</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_R</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Am</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_A</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M5128" metaid="c682fd1a-174f-4e6a-a012-cf146b0a1719" name="Lac Operon"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Our model includes the two main glucose control mechanisms of catabolite repression and inducer exclusion. We show that this Boolean model is capable of predicting the ON and OFF steady states and bistability. Further, we present a reduced model which shows that lac mRNA and lactose form the core of the lac operon, and that this reduced model exhibits the same dynamics.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#c682fd1a-174f-4e6a-a012-cf146b0a1719">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Crowther</vCard:Family>
+	<vCard:Given>Audrey</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>audrey.crowther@huskers.unl.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-08T10:38:26Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T15:58:31Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:21563979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_37360d43-cfce-4096-b2bf-807536e4555d" qual:constant="false" qual:id="v_A" qual:maxLevel="1" qual:name="v_A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>allolactose at high concentrations</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_37360d43-cfce-4096-b2bf-807536e4555d">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T10:05:24Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_94f1db4a-59fd-45fb-90e8-90757256bc7e" qual:constant="false" qual:id="v_Am" qual:maxLevel="1" qual:name="v_Am"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>allolactose at medium concentrations</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_94f1db4a-59fd-45fb-90e8-90757256bc7e">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T10:27:22Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b683f48e-ef64-4980-b5e8-20a2f617aa03" qual:constant="false" qual:id="v_B" qual:maxLevel="1" qual:name="v_B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>lac b-galactosidase</p><p>Gene Name: lacZ</p><p>UniProt ID: P00722</p><p>Gene ID: 945006</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b683f48e-ef64-4980-b5e8-20a2f617aa03">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T09:58:27Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_38469c89-3d1b-45a4-9770-91eea1d867f5" qual:constant="false" qual:id="v_C" qual:maxLevel="1" qual:name="v_C"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CAP (also known as CRP: cAMP receptor protein)</p><p>Gene Name: crp</p><p>UniProt ID: P0ACJ8</p><p>Gene ID: 947867</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_38469c89-3d1b-45a4-9770-91eea1d867f5">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T09:54:05Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9b550d8c-1dbd-4c06-90fb-a8af85fdb703" qual:constant="false" qual:id="v_Ge" qual:maxLevel="1" qual:name="v_Ge"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>extracellular glucose</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9b550d8c-1dbd-4c06-90fb-a8af85fdb703">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T11:13:28Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1fb9d181-bbb5-4f6c-998a-6c2dd4522112" qual:constant="false" qual:id="v_L" qual:maxLevel="1" qual:name="v_L"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>internal lactose at high concentrations</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1fb9d181-bbb5-4f6c-998a-6c2dd4522112">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T15:55:57Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="e0133245-b4c7-4b91-8ce2-b7c41a7107e4" qual:constant="false" qual:id="v_Le" qual:maxLevel="1" qual:name="v_Le"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>extracellular lactose at high concentrations</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#e0133245-b4c7-4b91-8ce2-b7c41a7107e4">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T15:55:57Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_487c5c17-f60d-45b6-9647-09d536cb4f5e" qual:constant="false" qual:id="v_Lem" qual:maxLevel="1" qual:name="v_Lem"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>extracellular lactose at medium concentrations</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_487c5c17-f60d-45b6-9647-09d536cb4f5e">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T15:56:16Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_01cac44d-d386-4c74-87a2-4ad71bfcc231" qual:constant="false" qual:id="v_Lm" qual:maxLevel="1" qual:name="v_Lm"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>internal lactose in medium levels</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_01cac44d-d386-4c74-87a2-4ad71bfcc231">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T15:56:16Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_48952320-b20f-453f-a962-2e0dae98ed27" qual:constant="false" qual:id="v_M" qual:maxLevel="1" qual:name="v_M"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>lac mRNA</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_48952320-b20f-453f-a962-2e0dae98ed27">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T09:37:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a99d7785-a445-48bd-a6db-56c6a40915a9" qual:constant="false" qual:id="v_P" qual:maxLevel="1" qual:name="v_P"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>lac permease</p><p>Gene: lacY</p><p>UniProt ID: P02920</p><p>Gene ID: ID: 949083</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a99d7785-a445-48bd-a6db-56c6a40915a9">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-19T15:56:16Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_160fedc2-415e-4c2b-aa79-d571b326d4e1" qual:constant="false" qual:id="v_R" qual:maxLevel="1" qual:name="v_R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Gene Name: lacI</p><p>lac operon repressor protein at high concentrations</p><p>UniProt ID: P03023</p><p>Gene ID: 945007</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_160fedc2-415e-4c2b-aa79-d571b326d4e1">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T09:55:23Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1ab7ca90-5385-43f6-b716-4b68743b795a" qual:constant="false" qual:id="v_Rm" qual:maxLevel="1" qual:name="v_Rm"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>lac operon repressor protein at medium concentrations</p><p>Gene Name: lacI</p><p>UniProt ID: P03023</p><p>Gene ID: 945007</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1ab7ca90-5385-43f6-b716-4b68743b795a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-11-16T10:56:42Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Internal lactose combined with beta-galactosidase produces allolactose.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_A_in_v_B" qual:qualitativeSpecies="v_B" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Beta-galactosidase hydrolyzes lactose into glucose and galactose. In a separate reaction, beta-galactosidase also converts lactose into allolactose.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_A_in_v_L" qual:qualitativeSpecies="v_L" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Beta-galactosidase hydrolyzes lactose into glucose and galactose. In a separate reaction, beta-galactosidase also converts lactose into allolactose.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_A_out" qual:qualitativeSpecies="v_A" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_L</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Am"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Internal lactose, at medium or high concentrations, is needed for the formation of allolactose. The conversion of lactose to allolactose is being  preformed by a basal level of beta-galactosidase proteins, not shown in this model.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Am_in_v_L" qual:qualitativeSpecies="v_L" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Internal lactose, at medium or high concentrations, is needed for the formation of allolactose. The conversion of lactose to allolactose is being  preformed by a basal level of beta-galactosidase proteins, not shown in this model.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Am_in_v_Lm" qual:qualitativeSpecies="v_Lm" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Internal lactose, at medium or high concentrations, is needed for the formation of allolactose. The conversion of lactose to allolactose is being  preformed by a basal level of beta-galactosidase proteins, not shown in this model.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Am_out" qual:qualitativeSpecies="v_Am" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Lm</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_L</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Translation of the lac mRNA later gives rise to b-galactosidase.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_B_in_v_M" qual:qualitativeSpecies="v_M" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Translation of the lac mRNA gives rise to b-galactosidase.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_B_out" qual:qualitativeSpecies="v_B" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_C"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Extracellular glucose prevents the formation of CAP.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_C_in_v_Ge" qual:qualitativeSpecies="v_Ge" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>In the absencse of extracellular glucose, CAP forms a complex with cAMP and binds to a site upstream of the lac promoter. Binding of the CAP-cAMP complex induces a conformational change that permits higher receptivity for mRNA polymerase.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_C_out" qual:qualitativeSpecies="v_C" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ge"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Ge_out" qual:qualitativeSpecies="v_Ge" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_L"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The presence of extracellular glucose inhibits the uptake of lactose into the cell.</p><p>Lac permease, with the presence of extracellular lactose, leads to the presence of internal lactose.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_L_in_v_Ge" qual:qualitativeSpecies="v_Ge" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The presence of extracelllular glucose inhibits the uptake of lactose into the cell.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_L_in_v_Le" qual:qualitativeSpecies="v_Le" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular lactose must be present in order for lac permease to transport lactose into the cell.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_L_in_v_P" qual:qualitativeSpecies="v_P" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>lac permease is a membrane-bound protein whose function is to transport extracellular lactose into the cell.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_L_out" qual:qualitativeSpecies="v_L" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_Le</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_P</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Le"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Le_out" qual:qualitativeSpecies="v_Le" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Lem"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Lem_out" qual:qualitativeSpecies="v_Lem" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Lm"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Lac permease, with the presence of extracellular lactose at a medium concentration, leads to the presence of internal lactose.</p><p>The presence of extracelllular glucose inhibits the uptake of lactose into the cell.</p><p>Extracellular lactose at a high concentration is able to enter the cell via diffusion or through the basal value of permeases in the cell membrane (not modeled).</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Lm_in_v_Ge" qual:qualitativeSpecies="v_Ge" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The presence of extracelllular glucose inhibits the uptake of lactose into the cell.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lm_in_v_Le" qual:qualitativeSpecies="v_Le" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Extracellular lactose at a high concentration is able to enter the cell via diffusion or through the basal value of permeases in the cell membrane (not modeled).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lm_in_v_Lem" qual:qualitativeSpecies="v_Lem" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Lac permease, with the presence of extracellular lactose at a medium concentration, leads to the presence of internal lactose.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lm_in_v_P" qual:qualitativeSpecies="v_P" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Lac permease, with the presence of extracellular lactose at a medium concentration, leads to the presence of internal lactose.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Lm_out" qual:qualitativeSpecies="v_Lm" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_Lem</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_P</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Le</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Ge</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_M"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The lac repressor, at high and medium levels, inhibits transcription of the lac operon.</p><p>CAP upregulates lac mRNA expression.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_M_in_v_C" qual:qualitativeSpecies="v_C" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CAP is the activator protein for the lac operon and is needed to form lac mRNA.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_M_in_v_R" qual:qualitativeSpecies="v_R" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The lac operon repressor inhibits lac mRNA formation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_M_in_v_Rm" qual:qualitativeSpecies="v_Rm" qual:sign="negative" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_M_out" qual:qualitativeSpecies="v_M" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_C</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_R</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Rm</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_P"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Translation of the lac mRNA later gives rise to lac permease.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_P_in_v_M" qual:qualitativeSpecies="v_M" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Translation of the lac mRNA later gives rise to lac permease.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_P_out" qual:qualitativeSpecies="v_P" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The lac repressor is active unless inhibited by allolactose (at high and medium concentrations).</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_R_in_v_A" qual:qualitativeSpecies="v_A" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The lac repressor is inhibited by allolactose.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_R_in_v_Am" qual:qualitativeSpecies="v_Am" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The lac repressor is inhibited by allolactose.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_R_out" qual:qualitativeSpecies="v_R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><eq/><ci>v_Am</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_A</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Rm"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The lac repressor is active at least at medium levels unless inhibited by allolactose (at high and medium concentrations) or if the lac repressor is already on.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Rm_in_v_A" qual:qualitativeSpecies="v_A" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The lac repressor is active unless inhibited by allolactose (at high and medium concentrations).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Rm_in_v_Am" qual:qualitativeSpecies="v_Am" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The lac repressor is active unless inhibited by allolactose (at high and medium concentrations).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Rm_in_v_R" qual:qualitativeSpecies="v_R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>If the lac repressor is already active, then it will automatically be at least at a medium concentration.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Rm_out" qual:qualitativeSpecies="v_Rm" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_R</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_R</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Am</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_A</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

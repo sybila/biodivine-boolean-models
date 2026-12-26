@@ -1,1 +1,480 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_AJUBA" qual:id="v_AJUBA"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_AURKAActive" qual:id="v_AURKAActive"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_AURKAPresent" qual:id="v_AURKAPresent"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_BORA" qual:id="v_BORA"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CDC25B" qual:id="v_CDC25B"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CDK1CCNBComplex" qual:id="v_CDK1CCNBComplex"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CentrosomeMat" qual:id="v_CentrosomeMat"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cytokinesis" qual:id="v_Cytokinesis"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ENSA" qual:id="v_ENSA"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_GSK3B" qual:id="v_GSK3B"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_GWL_MASTL" qual:id="v_GWL_MASTL"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MT" qual:id="v_MT"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MTCanAct" qual:id="v_MTCanAct"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_NEDD9" qual:id="v_NEDD9"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_PLK1" qual:id="v_PLK1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_PP1" qual:id="v_PP1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_PP2A" qual:id="v_PP2A"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STMN" qual:id="v_STMN"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STMNCanAct" qual:id="v_STMNCanAct"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SpindleAssembly" qual:id="v_SpindleAssembly"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_TPX2" qual:id="v_TPX2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_WEE1" qual:id="v_WEE1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_hCPEB" qual:id="v_hCPEB"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_AJUBA"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_AJUBA" qual:transitionEffect="assignmentLevel" qual:id="tr_v_AJUBA_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_AURKAActive"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AJUBA" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AURKAActive_in_v_AJUBA" essential="true"/><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_AURKAActive_in_v_AURKAActive" essential="true"/><qual:input qual:qualitativeSpecies="v_AURKAPresent" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AURKAActive_in_v_AURKAPresent" essential="true"/><qual:input qual:qualitativeSpecies="v_BORA" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AURKAActive_in_v_BORA" essential="true"/><qual:input qual:qualitativeSpecies="v_NEDD9" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AURKAActive_in_v_NEDD9" essential="true"/><qual:input qual:qualitativeSpecies="v_PP1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_AURKAActive_in_v_PP1" essential="true"/><qual:input qual:qualitativeSpecies="v_TPX2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AURKAActive_in_v_TPX2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="assignmentLevel" qual:id="tr_v_AURKAActive_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_TPX2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAPresent</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_PP1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_AJUBA</ci><cn type="integer">1</cn></apply><apply><or/><apply><and/><apply><eq/><ci>v_BORA</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAPresent</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_NEDD9</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAPresent</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_PP1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_AURKAPresent"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PP2A" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_AURKAPresent_in_v_PP2A" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_AURKAPresent" qual:transitionEffect="assignmentLevel" qual:id="tr_v_AURKAPresent_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_PP2A</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_BORA"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_BORA_in_v_Cytokinesis" essential="true"/><qual:input qual:qualitativeSpecies="v_GSK3B" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_BORA_in_v_GSK3B" essential="true"/><qual:input qual:qualitativeSpecies="v_PLK1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_BORA_in_v_PLK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_BORA" qual:transitionEffect="assignmentLevel" qual:id="tr_v_BORA_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_GSK3B</ci><cn type="integer">1</cn></apply><apply><not/><apply><and/><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDC25B"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDC25B_in_v_AURKAActive" essential="true"/><qual:input qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDC25B_in_v_Cytokinesis" essential="true"/><qual:input qual:qualitativeSpecies="v_PLK1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDC25B_in_v_PLK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CDC25B" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CDC25B_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK1CCNBComplex"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CDC25B" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDK1CCNBComplex_in_v_CDC25B" essential="true"/><qual:input qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDK1CCNBComplex_in_v_Cytokinesis" essential="true"/><qual:input qual:qualitativeSpecies="v_WEE1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDK1CCNBComplex_in_v_WEE1" essential="true"/><qual:input qual:qualitativeSpecies="v_hCPEB" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDK1CCNBComplex_in_v_hCPEB" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CDK1CCNBComplex_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_hCPEB</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_CDC25B</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_hCPEB</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDC25B</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_WEE1</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CentrosomeMat"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CentrosomeMat_in_v_CDK1CCNBComplex" essential="true"/><qual:input qual:qualitativeSpecies="v_SpindleAssembly" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CentrosomeMat_in_v_SpindleAssembly" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CentrosomeMat" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CentrosomeMat_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CDK1CCNBComplex</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SpindleAssembly</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cytokinesis"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CentrosomeMat" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Cytokinesis_in_v_CentrosomeMat" essential="true"/><qual:input qual:qualitativeSpecies="v_SpindleAssembly" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cytokinesis_in_v_SpindleAssembly" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cytokinesis_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_SpindleAssembly</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CentrosomeMat</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ENSA"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_GWL_MASTL" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ENSA_in_v_GWL_MASTL" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ENSA" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ENSA_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_GWL_MASTL</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_GSK3B"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_GSK3B" qual:transitionEffect="assignmentLevel" qual:id="tr_v_GSK3B_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_GWL_MASTL"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_GWL_MASTL_in_v_CDK1CCNBComplex" essential="true"/><qual:input qual:qualitativeSpecies="v_PP2A" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_GWL_MASTL_in_v_PP2A" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_GWL_MASTL" qual:transitionEffect="assignmentLevel" qual:id="tr_v_GWL_MASTL_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CDK1CCNBComplex</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_PP2A</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MT"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_STMN" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_MT_in_v_STMN" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MT" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MT_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_STMN</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MTCanAct"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MTCanAct" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MTCanAct_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_NEDD9"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NEDD9_in_v_AURKAActive" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_NEDD9" qual:transitionEffect="assignmentLevel" qual:id="tr_v_NEDD9_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PLK1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PLK1_in_v_AURKAActive" essential="true"/><qual:input qual:qualitativeSpecies="v_MT" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PLK1_in_v_MT" essential="true"/><qual:input qual:qualitativeSpecies="v_MTCanAct" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PLK1_in_v_MTCanAct" essential="true"/><qual:input qual:qualitativeSpecies="v_STMN" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_PLK1_in_v_STMN" essential="true"/><qual:input qual:qualitativeSpecies="v_STMNCanAct" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PLK1_in_v_STMNCanAct" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_PLK1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_PLK1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_STMNCanAct</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STMN</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_MT</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MTCanAct</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PP1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_PP1_in_v_AURKAActive" essential="true"/><qual:input qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_PP1_in_v_CDK1CCNBComplex" essential="true"/><qual:input qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_PP1_in_v_Cytokinesis" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_PP1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_PP1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK1CCNBComplex</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PP2A"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ENSA" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_PP2A_in_v_ENSA" essential="true"/><qual:input qual:qualitativeSpecies="v_PP1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PP2A_in_v_PP1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_PP2A" qual:transitionEffect="assignmentLevel" qual:id="tr_v_PP2A_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_PP1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_ENSA</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STMN"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_STMN_in_v_AURKAActive" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STMN" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STMN_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STMNCanAct"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STMNCanAct" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STMNCanAct_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_SpindleAssembly"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CentrosomeMat" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SpindleAssembly_in_v_CentrosomeMat" essential="true"/><qual:input qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SpindleAssembly_in_v_Cytokinesis" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SpindleAssembly" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SpindleAssembly_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CentrosomeMat</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TPX2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PLK1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_TPX2_in_v_PLK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_TPX2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_TPX2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_WEE1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PLK1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_WEE1_in_v_PLK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_WEE1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_WEE1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_hCPEB"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_hCPEB_in_v_AURKAActive" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_hCPEB" qual:transitionEffect="assignmentLevel" qual:id="tr_v_hCPEB_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M7916" metaid="_8c06ed12-ff17-43fe-9cfc-cbcec6ece12b" name="Aurora Kinase A in Neuroblastoma"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Aurora Kinase A (AURKA) is often overexpressed in neuroblastoma (NB) with poor outcome. The causes of AURKA overexpression in NB are unknown. Here, we describe a gene regulatory network consisting of core regulators of AURKA protein expression and activation during mitosis to identify potential causes. This network was transformed to a dynamic Boolean model. Simulated activation of the serine/threonine protein kinase Greatwall (GWL, encoded by MASTL) that attenuates the pivotal AURKA inhibitor PP2A, predicted stabilization of AURKA. Consistent with this notion, gene set enrichment analysis showed enrichment of mitotic spindle assembly genes and MYCN target genes in NB with high GWL/MASTL expression. In line with the prediction of GWL/MASTL enhancing AURKA, elevated expression of GWL/MASTL was associated with NB risk factors and poor survival of patients. These results establish Boolean network modeling of oncogenic pathways in NB as a useful means for guided discovery in this enigmatic cancer.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_8c06ed12-ff17-43fe-9cfc-cbcec6ece12b">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Crowther</vCard:Family>
+	<vCard:Given>Audrey</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>audrey.crowther@huskers.unl.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-20T16:52:20Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-04-23T08:16:31Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:26616283"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="d55d3a3b-42b3-4513-8f57-f240419814ff" qual:constant="false" qual:id="v_AJUBA" qual:maxLevel="1" qual:name="v_AJUBA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>LIM domain-containing protein ajuba/ sprindle pole protein</p><p>Uniprot ID: Q96IF1</p><p>Gene Name: AJUBA</p><p>Gene ID: 84962</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d55d3a3b-42b3-4513-8f57-f240419814ff">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T16:20:27Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_0012a96b-96df-4cdd-b99d-4fcfa08aed91" qual:constant="false" qual:id="v_AURKAActive" qual:maxLevel="1" qual:name="v_AURKAActive"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Aurora Kinase A Active Form</p><p>Uniprot ID: O14965</p><p>Gene Name: AURKA</p><p>Gene ID: 6790</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_0012a96b-96df-4cdd-b99d-4fcfa08aed91">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T10:54:05Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_06f65986-b75e-4aed-ab30-e6f285f570bf" qual:constant="false" qual:id="v_AURKAPresent" qual:maxLevel="1" qual:name="v_AURKAPresent"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Aurora Kinase A presence</p><p>Gene Name: AURKA</p><p>Uniprot ID: O14965</p><p>Gene ID: 6790</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_06f65986-b75e-4aed-ab30-e6f285f570bf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T10:54:05Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1744e0eb-6c1f-46eb-9b99-2e797bed01e9" qual:constant="false" qual:id="v_BORA" qual:maxLevel="1" qual:name="v_BORA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Protein aurora borealis/ spindle pole protein</p><p>Uniprot ID: Q6PGQ7</p><p>Gene Name: BORA</p><p>Gene ID: 79866</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1744e0eb-6c1f-46eb-9b99-2e797bed01e9">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T14:05:21Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f07cb024-9534-4d82-8db1-262eb7fd79f7" qual:constant="false" qual:id="v_CDC25B" qual:maxLevel="1" qual:name="v_CDC25B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>M-phase inducer phosphatase 2</p><p>Uniprot ID: P30305</p><p>Gene Name: CDC25B</p><p>Gene ID: 994</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f07cb024-9534-4d82-8db1-262eb7fd79f7">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-14T17:19:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d84d288b-a3bb-4883-b0d3-75fa04e1fcf9" qual:constant="false" qual:id="v_CDK1CCNBComplex" qual:maxLevel="1" qual:name="v_CDK1CCNBComplex"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CDK1 bound to CCNB</p><p>Gene Name: CDK1</p><p>Gene Name: CCNB1</p><p>Protein: G2/mitotic-specific cyclin-B1</p><p>Uniprot ID: P14635</p><p>Protein: Cyclin-dependent kinase 1</p><p>Uniprot ID: P06493</p><p>Gene ID: 983</p><p>Gene ID: 891</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d84d288b-a3bb-4883-b0d3-75fa04e1fcf9">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-05T19:42:00Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9ee47272-429e-40a1-84f7-9624915a5336" qual:constant="false" qual:id="v_CentrosomeMat" qual:maxLevel="1" qual:name="v_CentrosomeMat"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Centrosome maturation</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9ee47272-429e-40a1-84f7-9624915a5336">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-20T17:31:02Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_09cf2786-f7c4-4aa4-b67a-ca046477e837" qual:constant="false" qual:id="v_Cytokinesis" qual:maxLevel="1" qual:name="v_Cytokinesis"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Last process required for cell cycle division</p><p>The physical division into two daughter cells</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_09cf2786-f7c4-4aa4-b67a-ca046477e837">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T14:05:21Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_75ada9f8-1690-494e-ab7c-90747b71605a" qual:constant="false" qual:id="v_ENSA" qual:maxLevel="1" qual:name="v_ENSA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Alpha-Endosulfine</p><p>Uniprot ID: O43768</p><p>Gene Name: ENSA</p><p>Gene ID: 2029</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_75ada9f8-1690-494e-ab7c-90747b71605a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-21T14:00:13Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_34a62e1f-a25c-4dd6-8fe1-96627f2688cf" qual:constant="false" qual:id="v_GSK3B" qual:maxLevel="1" qual:name="v_GSK3B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Glycogen synthase kinase-3 beta</p><p>Uniprot ID: P49841</p><p>Gene Name: GSK3B</p><p>Gene ID: 2932</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_34a62e1f-a25c-4dd6-8fe1-96627f2688cf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T16:20:27Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9518864d-1d73-453f-9b53-0f2876d015e6" qual:constant="false" qual:id="v_GWL_MASTL" qual:maxLevel="1" qual:name="v_GWL_MASTL"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Serine/threonine-protein kinase greatwall</p><p>Uniprot ID: Q96GX5</p><p>Gene Name: MASTL</p><p>Gene ID: 84930</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9518864d-1d73-453f-9b53-0f2876d015e6">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-05-19T13:16:00Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="ae7baf0c-e353-43e8-8c9f-2ee764f52e90" qual:constant="false" qual:id="v_MT" qual:maxLevel="1" qual:name="v_MT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Microtubule</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ae7baf0c-e353-43e8-8c9f-2ee764f52e90">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-21T13:56:57Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f40ab863-1e1f-4f00-80db-09061343d440" qual:constant="false" qual:id="v_MTCanAct" qual:maxLevel="1" qual:name="v_MTCanAct"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The possible activation of PLK1 by microtubule (MT)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f40ab863-1e1f-4f00-80db-09061343d440">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T16:20:27Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:26616283"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="fad11b0b-4abb-4191-b136-da964a74352e" qual:constant="false" qual:id="v_NEDD9" qual:maxLevel="1" qual:name="v_NEDD9"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Enhancer of filamentation 1/ Spindle Protein</p><p>Uniprot ID: Q14511</p><p>Gene Name: NEDD9</p><p>Gene ID: 4739</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#fad11b0b-4abb-4191-b136-da964a74352e">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T10:54:05Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_95a5efe3-482b-43b3-b37d-a55541427c37" qual:constant="false" qual:id="v_PLK1" qual:maxLevel="1" qual:name="v_PLK1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Serine/threonine-protein kinase PLK1 / polo-like kinase</p><p>Uniprot ID: P53350</p><p>Gene Name: PLK1</p><p>Gene ID: 5499</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_95a5efe3-482b-43b3-b37d-a55541427c37">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T14:05:21Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6010969c-1b93-472f-b9a2-3e7b69811421" qual:constant="false" qual:id="v_PP1" qual:maxLevel="1" qual:name="v_PP1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Serine/threonine-protein phosphatase PP1-alpha catalytic subunit</p><p>Uniprot ID: P62136</p><p>Gene Name: PPP1CA</p><p>Gene ID: 5499</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6010969c-1b93-472f-b9a2-3e7b69811421">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-22T16:25:44Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_59f16add-b973-4d05-a39a-d19795be9e8a" qual:constant="false" qual:id="v_PP2A" qual:maxLevel="1" qual:name="v_PP2A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Serine/threonine-protein phosphatase 2A catalytic subunit alpha isoform</p><p>Uniprot ID: P67775</p><p>Gene Name: PPP2CA</p><p>Gene ID: 5515</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_59f16add-b973-4d05-a39a-d19795be9e8a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-21T14:00:13Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="dab32bd1-efde-4a16-8c97-6f88a0c1a453" qual:constant="false" qual:id="v_STMN" qual:maxLevel="1" qual:name="v_STMN"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Stathmin</p><p>Uniprot ID: P16949</p><p>Gene Name: STMN1</p><p>Gene ID: 3925</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#dab32bd1-efde-4a16-8c97-6f88a0c1a453">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-21T14:00:59Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="cef866a9-7655-4ced-a7f4-b16a308914e6" qual:constant="false" qual:id="v_STMNCanAct" qual:maxLevel="1" qual:name="v_STMNCanAct"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The concentration of STMN required to regulate PLK1.</p><p>Protein: Stathmin</p><p>UniProt ID: P16949</p><p>Gene: STMN1</p><p>Gene ID: 3925</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#cef866a9-7655-4ced-a7f4-b16a308914e6">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-03-21T16:20:27Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4d1091dc-c4e0-47e8-94e5-ecc1e51b7c2b" qual:constant="false" qual:id="v_SpindleAssembly" qual:maxLevel="1" qual:name="v_SpindleAssembly"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>mitotic spindle assembly</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4d1091dc-c4e0-47e8-94e5-ecc1e51b7c2b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-20T17:31:02Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_034f1819-a9c7-4274-b15a-2e69e7c5f1db" qual:constant="false" qual:id="v_TPX2" qual:maxLevel="1" qual:name="v_TPX2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Targeting protein for Xklp2 / Spindle Protein</p><p>Uniprot ID: Q9ULW0</p><p>Gene Name: TPX2</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_034f1819-a9c7-4274-b15a-2e69e7c5f1db">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-14T17:19:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_400b335f-92c4-4a93-ad5b-72d6291394bf" qual:constant="false" qual:id="v_WEE1" qual:maxLevel="1" qual:name="v_WEE1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Wee1-like protein kinase</p><p>Uniprot ID: P30291</p><p>Gene Name: WEE1</p><p>Gene ID: 7465</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_400b335f-92c4-4a93-ad5b-72d6291394bf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-14T17:19:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4aa5d009-2ac9-4e9c-8fbd-1697d683f437" qual:constant="false" qual:id="v_hCPEB" qual:maxLevel="1" qual:name="v_hCPEB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cytoplasmic polyadenylation element-binding protein 1</p><p>Uniprot ID: Q9BZB8</p><p>Gene Name: CPEB1</p><p>Gene ID: 64506</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4aa5d009-2ac9-4e9c-8fbd-1697d683f437">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-07-14T17:19:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_AJUBA"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_AJUBA_out" qual:qualitativeSpecies="v_AJUBA" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_AURKAActive"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PP1 inhibits AURKAActive when is AURKAActive is active and is dominant to AJUBA and PP1.</p><p>AJUBA activates AURAActive when either BORA and AURKAPresent are active or when NEDD9 and AURKAPresent are active. TPX2 activates AURKAActive when AURKAPresent is active.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_AJUBA" qual:qualitativeSpecies="v_AJUBA" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Binding of AJUBA to Aurora A kinase (AURKAPresent) induces autophosphorylation  and activation of Aurora A kinase.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PP1 inhibits hyperphosphorylated active Aurora A kinase (AURKAActive) via dephosphorylation of Thr288. Thus AURKAActive is required for inhibition of AURKAActive via PP1.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_AURKAPresent" qual:qualitativeSpecies="v_AURKAPresent" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Aurora A kinase needs to be present in the system (AURKAPresent) in order to be activated.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_BORA" qual:qualitativeSpecies="v_BORA" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>BORA binds to and activates Aurora kinase A (AURKAPresent). Activation of Aurora A kinase by BORA requires autophosphorylation of Aurora A kinase.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_NEDD9" qual:qualitativeSpecies="v_NEDD9" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>NEDD9 binding to Aurora A kinase (AURKAPresent) is required for protein stabilization and decreases the efficacy of Aurora A kinase inhibitors.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_PP1" qual:qualitativeSpecies="v_PP1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PP1 inhibits hyperphosphorylated active Aurora A kinase (AURKAActive) via dephosphorylation of Thr288. Thus AURKAActive is required for inhibition of AURKAActive via PP1.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_AURKAActive_in_v_TPX2" qual:qualitativeSpecies="v_TPX2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The N-terminal of TPX2 interacts with Aurora A kinase (AURKPresent), which induces a conformational change to induce autophosphorylation of Aurora A kinase.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_AURKAActive_out" qual:qualitativeSpecies="v_AURKAActive" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_TPX2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAPresent</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_PP1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_AJUBA</ci><cn type="integer">1</cn></apply><apply><or/><apply><and/><apply><eq/><ci>v_BORA</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAPresent</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_NEDD9</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAPresent</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><and/><apply><eq/><ci>v_PP1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_AURKAPresent"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PP2A inhibits AURKAPresent.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_AURKAPresent_in_v_PP2A" qual:qualitativeSpecies="v_PP2A" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PP2A inhibits AURKAPresent via dephosphorylation of Ser51, leading to proteosomal degradation.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_AURKAPresent_out" qual:qualitativeSpecies="v_AURKAPresent" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_PP2A</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_BORA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GSK3B activates BORA.</p><p>PLK1 inhibits BORA when cytokinesis is active and is dominant to GSK3B.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_BORA_in_v_Cytokinesis" qual:qualitativeSpecies="v_Cytokinesis" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>While PLK1 is activated during the G2/M transition, BORA is protected from PLK1-induced degratation during early mitosis. This protection is lost later during mitosis.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_BORA_in_v_GSK3B" qual:qualitativeSpecies="v_GSK3B" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>GSK3B phosphorylates Ser274 and Ser278 of BORA.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_BORA_in_v_PLK1" qual:qualitativeSpecies="v_PLK1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PLK1 binds to BORA and initiates β-TrCP-mediated degradation.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_BORA_out" qual:qualitativeSpecies="v_BORA" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_GSK3B</ci><cn type="integer">1</cn></apply><apply><not/><apply><and/><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDC25B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AURKAActive and PLK1 activate CDC25B.</p><p>Cytokinesis inhibit CDC25B and is dominant to AURKAActive and PLK1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CDC25B_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Aurora A (AURKAActive) phosphorylates CDC25B on Ser353.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDC25B_in_v_Cytokinesis" qual:qualitativeSpecies="v_Cytokinesis" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>βTrCP-dependent degradation of CDC25B begins after the first stages of mitosis. This is required for mitotic exit.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDC25B_in_v_PLK1" qual:qualitativeSpecies="v_PLK1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PLK1 promotes nuclear localization and subequent activation of CDC25B.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CDC25B_out" qual:qualitativeSpecies="v_CDC25B" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK1CCNBComplex"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CDC25B and hCPEB activate CDK1CCNBComplex.</p><p>Cytokinesis inhibits CDK1CCNBComplex and is dominant to CDC25B and hCPEB.</p><p>CDK1CCNBComplex is active when all positive and negative regulators are inactive.</p><p>WEE1 inhibits CDK1CCNBComplex but is not dominant to CDC25B and hCPEB.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CDK1CCNBComplex_in_v_CDC25B" qual:qualitativeSpecies="v_CDC25B" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CDC25B is required for cyclin B accumulation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK1CCNBComplex_in_v_Cytokinesis" qual:qualitativeSpecies="v_Cytokinesis" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>βTrCP-dependent degradation of CDC25B begins after the first stages of mitosis. Thus, Cytokinesis inhibits the activation of  CDK1CCNBComplex by CDC25B inhibition.</p><p>After mitotic exist (completion of Cytokinesis), Cdk1-cyclin B complex (CDK1CCNBComplex) activity decreases.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK1CCNBComplex_in_v_WEE1" qual:qualitativeSpecies="v_WEE1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>WEE1 inhibits the Cdk1-cyclin B complex (CDK1CCNBComplex) by phosphorylating Tyr15 on Cdk1. This inhibition is relieved by the dephosphorylation of Cdk1 via CDC25B.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK1CCNBComplex_in_v_hCPEB" qual:qualitativeSpecies="v_hCPEB" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>hCPEB stimulates elongation of the poly(A) tails of cyclin B1 and Cdk1.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CDK1CCNBComplex_out" qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_hCPEB</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_CDC25B</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_hCPEB</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDC25B</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_WEE1</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CentrosomeMat"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CDK1CCNBComplex activates CentrosomeMat.</p><p>SpindleAssembly inhibits CentrosomeMat and is dominant to CDK1CCNBComplex.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CentrosomeMat_in_v_CDK1CCNBComplex" qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Activation of CDK1CCNBComplex is required for mitotic entry (represented as CentrosomeMat).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CentrosomeMat_in_v_SpindleAssembly" qual:qualitativeSpecies="v_SpindleAssembly" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Mitotic spindle assembly (SpindleAssembly) occurs after Centrosome maturation (CentrosomeMat). Thus, SpindleAssembly and CentrosomeMat are mutually exclusive events.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CentrosomeMat_out" qual:qualitativeSpecies="v_CentrosomeMat" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CDK1CCNBComplex</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_SpindleAssembly</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cytokinesis"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>SpindleAssembly activates Cytokinesis.</p><p>CentrosomeMat inhibits Cytokinesis and is dominant to SpindleAssembly.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Cytokinesis_in_v_CentrosomeMat" qual:qualitativeSpecies="v_CentrosomeMat" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Centrosome maturation (CentrosomeMat) occurs prior to spindle assembly (SpindleAssembly) during mitotic progression. Thus, SpindleAssembly cannot activate Cytokinesis until CentrosomeMat is inactive.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cytokinesis_in_v_SpindleAssembly" qual:qualitativeSpecies="v_SpindleAssembly" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Spindle assembly (SpindleAssembly) occurs before Cytokinesis during mitotic progression. Successful completion of SpindleAssembly activates Cytokinesis.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Cytokinesis_out" qual:qualitativeSpecies="v_Cytokinesis" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_SpindleAssembly</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CentrosomeMat</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ENSA"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GWL_MASTL activates ENSA.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ENSA_in_v_GWL_MASTL" qual:qualitativeSpecies="v_GWL_MASTL" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>GWL_MASTL phosphorylates and activates ENSA.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ENSA_out" qual:qualitativeSpecies="v_ENSA" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_GWL_MASTL</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_GSK3B"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_GSK3B_out" qual:qualitativeSpecies="v_GSK3B" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_GWL_MASTL"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CDK1CCNBComplex activates GWL_MASTL.</p><p>PP2A inhibits GWL_MASTL and is dominant to CDK1CCNBComplex.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_GWL_MASTL_in_v_CDK1CCNBComplex" qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>GWL_MASTL is activated downstream of CDK1CCNBComplex.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_GWL_MASTL_in_v_PP2A" qual:qualitativeSpecies="v_PP2A" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PP2A dephosphorylates CDK1 substrates in addition to inhibiting Cdc25, an activator for CADK1CCNBComplex.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_GWL_MASTL_out" qual:qualitativeSpecies="v_GWL_MASTL" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CDK1CCNBComplex</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_PP2A</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>STMN inhibits MT.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MT_in_v_STMN" qual:qualitativeSpecies="v_STMN" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Stathmin (STMN) is a microtubule (MT) destabilizer.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MT_out" qual:qualitativeSpecies="v_MT" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_STMN</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MTCanAct"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_MTCanAct_out" qual:qualitativeSpecies="v_MTCanAct" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_NEDD9"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AURKAActive activates NEDD9.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_NEDD9_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Activated Aurora A kinase (AURKAActive) phosphorylates NEDD9.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_NEDD9_out" qual:qualitativeSpecies="v_NEDD9" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PLK1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AURKAActive activates PLK1. MT activates PLK1 when MTCanAct is active. STMNCanAct activates PLK1 when STMN is inactive.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_PLK1_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>AURKAActive activates PLK1 by phosphorylation of Thr210.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PLK1_in_v_MT" qual:qualitativeSpecies="v_MT" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Microtubules (MT) restores PLK1 activation in stathmin-depleted cells.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PLK1_in_v_MTCanAct" qual:qualitativeSpecies="v_MTCanAct" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>MTCanAct models the possible activation of PLK1 by MT. Microtubules are required for the activation of PLK1.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PLK1_in_v_STMN" qual:qualitativeSpecies="v_STMN" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Stathmin (STMN) overexpression decreases PLK1 activity.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PLK1_in_v_STMNCanAct" qual:qualitativeSpecies="v_STMNCanAct" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STMNCanAct represents the required concentration of STMN to activate PLK1.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_PLK1_out" qual:qualitativeSpecies="v_PLK1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_STMNCanAct</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_STMN</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_MT</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MTCanAct</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PP1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AURKAActive, CDK1CCNBComplex, and Cytokinesis inhibit PP1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_PP1_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Hyperphosphorylation Aurora A kinase (AURKAActive) phosphorylates and inhibits PP1.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PP1_in_v_CDK1CCNBComplex" qual:qualitativeSpecies="v_CDK1CCNBComplex" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CDK1CCNBComplex phosphorylates and inhibits PP1</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PP1_in_v_Cytokinesis" qual:qualitativeSpecies="v_Cytokinesis" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PP1 is important in progession through mitosis, and thus PP1 activity increase during G2. Successful completion of mitosis leads to a decrease in PP1 activity and the decrease in nuclear concentrations of PP1.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_PP1_out" qual:qualitativeSpecies="v_PP1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK1CCNBComplex</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_PP2A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PP1 activates PP2A.</p><p>ENSA inhibit PP2A and is dominant to PP1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_PP2A_in_v_ENSA" qual:qualitativeSpecies="v_ENSA" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>When ENSA is phosphorylated on Ser67 by Greatwall, it inhibits PP2A.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_PP2A_in_v_PP1" qual:qualitativeSpecies="v_PP1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Recruitment of PP1 to the regulatory subunits of PP2A activates PP2A.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_PP2A_out" qual:qualitativeSpecies="v_PP2A" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_PP1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_ENSA</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STMN"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AURKAActive inhibit STMN.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STMN_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The active form of Aurora A kinase (AURKAActive) phosphorylates Stathmin (STMN).</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STMN_out" qual:qualitativeSpecies="v_STMN" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STMNCanAct"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_STMNCanAct_out" qual:qualitativeSpecies="v_STMNCanAct" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_SpindleAssembly"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CentrosomeMat activates SpindleAssembly.</p><p>Cytokinesis inhibits SpindleAssembly and is dominant to CentrosomeMat.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_SpindleAssembly_in_v_CentrosomeMat" qual:qualitativeSpecies="v_CentrosomeMat" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Centrosome maturation (CentrosomeMat) occurs prior to mitotic spindle assembly (SpindleAssembly).</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SpindleAssembly_in_v_Cytokinesis" qual:qualitativeSpecies="v_Cytokinesis" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Cytokinesis occurs after mitotic spindle assembly (SpindleAssembly). Thus, Cytokinesis and SpindleAssembly are mutually exclusive events.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_SpindleAssembly_out" qual:qualitativeSpecies="v_SpindleAssembly" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CentrosomeMat</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Cytokinesis</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_TPX2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PLK1 activates TPX2.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_TPX2_in_v_PLK1" qual:qualitativeSpecies="v_PLK1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PLK1 phosphorylates TPX2 at Ser204.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_TPX2_out" qual:qualitativeSpecies="v_TPX2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_WEE1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PLK1 inhibits WEE1.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_WEE1_in_v_PLK1" qual:qualitativeSpecies="v_PLK1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>PLK1 promotes degradation of WEE1 through phosphorylation of Ser53.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_WEE1_out" qual:qualitativeSpecies="v_WEE1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_PLK1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_hCPEB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AURKAActive activates hCPEB.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_hCPEB_in_v_AURKAActive" qual:qualitativeSpecies="v_AURKAActive" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Aurora A kinase (AURKAActive) binds to and phosphorylates hCPEB.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_hCPEB_out" qual:qualitativeSpecies="v_hCPEB" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_AURKAActive</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

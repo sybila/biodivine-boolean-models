@@ -1,1 +1,732 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_B" qual:id="v_B"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CD" qual:id="v_CD"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CKI" qual:id="v_CKI"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cdc14" qual:id="v_Cdc14"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cdc20" qual:id="v_Cdc20"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cdh1" qual:id="v_Cdh1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Clb2" qual:id="v_Clb2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Clb5" qual:id="v_Clb5"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cln2" qual:id="v_Cln2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cln3" qual:id="v_Cln3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_FEAR" qual:id="v_FEAR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_M" qual:id="v_M"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MEN" qual:id="v_MEN"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_S" qual:id="v_S"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SFF" qual:id="v_SFF"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_SMBF" qual:id="v_SMBF"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Swi5" qual:id="v_Swi5"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Yhp1" qual:id="v_Yhp1"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_B"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_B" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_B_in_v_B" essential="true"/><qual:input qual:qualitativeSpecies="v_CD" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_B_in_v_CD" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_B_in_v_Clb5" essential="true"/><qual:input qual:qualitativeSpecies="v_Cln2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_B_in_v_Cln2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_B" qual:transitionEffect="assignmentLevel" qual:id="tr_v_B_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CD"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CD" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CD_in_v_CD" essential="true"/><qual:input qual:qualitativeSpecies="v_Cdc14" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CD_in_v_Cdc14" essential="true"/><qual:input qual:qualitativeSpecies="v_FEAR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CD_in_v_FEAR" essential="true"/><qual:input qual:qualitativeSpecies="v_M" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CD_in_v_M" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CD" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CD_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FEAR</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CKI"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CKI" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CKI_in_v_CKI" essential="true"/><qual:input qual:qualitativeSpecies="v_Cdc14" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CKI_in_v_Cdc14" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CKI_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb5" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CKI_in_v_Clb5" essential="true"/><qual:input qual:qualitativeSpecies="v_Cln2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CKI_in_v_Cln2" essential="true"/><qual:input qual:qualitativeSpecies="v_Swi5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CKI_in_v_Swi5" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CKI" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CKI_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Swi5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Swi5</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cdc14"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_FEAR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cdc14_in_v_FEAR" essential="true"/><qual:input qual:qualitativeSpecies="v_MEN" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cdc14_in_v_MEN" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cdc14" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cdc14_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_FEAR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MEN</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cdc20"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cdc20_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_M" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cdc20_in_v_M" essential="true"/><qual:input qual:qualitativeSpecies="v_SFF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cdc20_in_v_SFF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cdc20" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cdc20_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cdh1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Cdc14" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cdh1_in_v_Cdc14" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Cdh1_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb5" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Cdh1_in_v_Clb5" essential="true"/><qual:input qual:qualitativeSpecies="v_Cln2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Cdh1_in_v_Cln2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cdh1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cdh1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Clb2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_B" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Clb2_in_v_B" essential="true"/><qual:input qual:qualitativeSpecies="v_CKI" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Clb2_in_v_CKI" essential="true"/><qual:input qual:qualitativeSpecies="v_Cdc20" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Clb2_in_v_Cdc20" essential="true"/><qual:input qual:qualitativeSpecies="v_Cdh1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Clb2_in_v_Cdh1" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Clb2_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_SFF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Clb2_in_v_SFF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Clb2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdh1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><and/><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdh1</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Clb5"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CKI" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Clb5_in_v_CKI" essential="false"/><qual:input qual:qualitativeSpecies="v_Cdc20" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Clb5_in_v_Cdc20" essential="true"/><qual:input qual:qualitativeSpecies="v_SMBF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Clb5_in_v_SMBF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Clb5" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Clb5_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cln2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_SMBF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Cln2_in_v_SMBF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cln2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cln2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cln3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Yhp1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Cln3_in_v_Yhp1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cln3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cln3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Yhp1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FEAR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Cdc20" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_FEAR_in_v_Cdc20" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_FEAR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_FEAR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_M"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CD" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_M_in_v_CD" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_M_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_M" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_M_in_v_M" essential="true"/><qual:input qual:qualitativeSpecies="v_S" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_M_in_v_S" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_M" qual:transitionEffect="assignmentLevel" qual:id="tr_v_M_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_S</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MEN"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEN_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_FEAR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEN_in_v_FEAR" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MEN" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MEN_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_FEAR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CD" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_S_in_v_CD" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_S_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_S_in_v_Clb5" essential="true"/><qual:input qual:qualitativeSpecies="v_S" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_S_in_v_S" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_S" qual:transitionEffect="assignmentLevel" qual:id="tr_v_S_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_S</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SFF"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_B" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SFF_in_v_B" essential="true"/><qual:input qual:qualitativeSpecies="v_CKI" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SFF_in_v_CKI" essential="true"/><qual:input qual:qualitativeSpecies="v_Cdc20" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SFF_in_v_Cdc20" essential="true"/><qual:input qual:qualitativeSpecies="v_Cdh1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SFF_in_v_Cdh1" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SFF_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_SFF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SFF_in_v_SFF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SFF" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SFF_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdh1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SMBF"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_SMBF_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_Cln2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SMBF_in_v_Cln2" essential="true"/><qual:input qual:qualitativeSpecies="v_Cln3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SMBF_in_v_Cln3" essential="true"/><qual:input qual:qualitativeSpecies="v_SMBF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_SMBF_in_v_SMBF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_SMBF" qual:transitionEffect="assignmentLevel" qual:id="tr_v_SMBF_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Cln3</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Swi5"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Cdc14" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Swi5_in_v_Cdc14" essential="true"/><qual:input qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Swi5_in_v_Clb2" essential="true"/><qual:input qual:qualitativeSpecies="v_SFF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Swi5_in_v_SFF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Swi5" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Swi5_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Yhp1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_SMBF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Yhp1_in_v_SMBF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Yhp1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Yhp1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M2423" metaid="a2969415-361a-428b-bd18-0a8990b63ab9" name="Budding Yeast Cell Cycle 2009"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Abstract The budding yeast Saccharomyces cerevisiae is a model organism that is commonly used to investigate control of the eukaryotic cell cycle. Moreover, because of the extensive experimental data on wild type and mutant phenotypes, it is also particularly suitable for mathematical modelling and analysis. Here, I present a new Boolean model of the budding yeast cell cycle. This model is consistent with a wide range of wild type and mutant phenotypes and shows remarkable robustness against perturbations, both to reaction times and the states of component genes/proteins. Because of its simple logical nature, the model is suitable for sub-network analysis, which can be used to identify a four node core regulatory circuit underlying cell cycle regulation. Sub-network analysis can also be used to identify key sub-dynamics that are essential for viable cell cycle control, as well as identifying the sub-dynamics that are most variable between different mutants.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#a2969415-361a-428b-bd18-0a8990b63ab9">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Helikar</vCard:Family>
+	<vCard:Given>Tomas</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>thelika@unmc.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska - Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2014-06-18T11:38:15Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T23:24:54Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="dd945df4-be18-48be-bf23-db853aeca99f" qual:constant="false" qual:id="v_B" qual:maxLevel="1" qual:name="v_B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Bud Growth-- a cell cycle event (from the Budding Yeast Cell Cycle 2009)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#dd945df4-be18-48be-bf23-db853aeca99f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4c018ba1-488f-449a-8ecf-e600902909bf" qual:constant="false" qual:id="v_CD" qual:maxLevel="1" qual:name="v_CD"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cell Division-- a cell cycle event (from Budding Yeast Cell Cycle 2009)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4c018ba1-488f-449a-8ecf-e600902909bf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15520278"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d7a0455c-4217-4574-999f-6a6e53a19663" qual:constant="false" qual:id="v_CKI" qual:maxLevel="1" qual:name="v_CKI"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>cyclin-dependent kinase inhibitors&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P21268" style="border-bottom-width: 0px; cursor: pointer;"&gt;P21268&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d7a0455c-4217-4574-999f-6a6e53a19663">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T15:01:01Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9885559"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16285853"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_101339bb-c709-469b-9e67-f8bec198007d" qual:constant="false" qual:id="v_Cdc14" qual:maxLevel="1" qual:name="v_Cdc14"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" style="font-style: normal;"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Tyrosine-protein phosphatase CDC14 (&lt;/span&gt;&lt;i style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae&lt;/i&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;)&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div style="font-style: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 15.989583969116211px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q00684&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-style: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;em&gt;Homo sapiens&lt;/em&gt;&amp;nbsp;has three homologs of CDC14, each with a specific area of functionality.&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style="font-family: Georgia; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Dual specificity protein phosphatase CDC14A, UniProt ID:&lt;/span&gt;&lt;span style="font-family: Georgia; background-color: rgb(255, 255, 255);"&gt;Q9UNH5&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style="font-family: Georgia; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Dual specificity protein phosphatase CDC14B, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Georgia; background-color: rgb(255, 255, 255);"&gt;O60729&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style="font-family: Georgia; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Dual specificity protein phosphatase CDC14C, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Georgia; background-color: rgb(255, 255, 255);"&gt;A4D256&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_101339bb-c709-469b-9e67-f8bec198007d">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11832211"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15520278"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_5fd341a1-9212-4041-a800-cc148b660323" qual:constant="false" qual:id="v_Cdc20" qual:maxLevel="1" qual:name="v_Cdc20"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" style="font-weight: normal; font-style: normal;"&gt;&lt;span style="font-style: normal; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;APC/C activator protein CDC20 (&lt;/span&gt;&lt;i style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae&lt;/i&gt;&lt;i style="font-style: normal; line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;)&lt;/i&gt;&lt;/font&gt;&lt;div style="font-weight: normal; font-style: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P26309&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-weight: normal; font-style: normal;"&gt;&lt;strong style="background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Cell division cycle protein 20 homolog (&lt;em&gt;Homo sapiens)&lt;/em&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;UniProt ID&lt;em&gt;:&amp;nbsp;&lt;/em&gt;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q12834&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_5fd341a1-9212-4041-a800-cc148b660323">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T12:47:17Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:1752436"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10871279"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15838511"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_321cf37e-5546-49d7-bb90-b3c4361e4324" qual:constant="false" qual:id="v_Cdh1" qual:maxLevel="1" qual:name="v_Cdh1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span style="font-style: normal; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;PC/C activator protein CDH1 (&lt;/span&gt;&lt;i style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae&lt;/i&gt;&lt;i style="font-style: normal; line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;)&lt;/i&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P53197&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Fizzy-related protein homolog (&lt;em&gt;Homo sapiens)&lt;/em&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;acronym class="ALTERNATIVE" title="A synonym of the recommended name." style="border: none; cursor: pointer; font-style: italic; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Alternative name(s):&lt;/acronym&gt;&lt;br style="line-height: 16px; background-color: rgb(255, 255, 255);"/&gt;&lt;span style="padding-left: 1em; line-height: 16px;"&gt;&lt;acronym class="names FULL" style="border: none; cursor: pointer; padding-left: 1em; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;/acronym&gt;&lt;/span&gt;&lt;span class="FULL_NAME" style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;CDC20-like protein 1&lt;/span&gt;&lt;br style="line-height: 16px; background-color: rgb(255, 255, 255);"/&gt;&lt;span style="padding-left: 1em; line-height: 16px;"&gt;&lt;acronym class="names FULL" style="border: none; cursor: pointer; padding-left: 1em; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;/acronym&gt;&lt;/span&gt;&lt;span class="FULL_NAME" style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Cdh1/Hct1 homolog&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span class="FULL_NAME" style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q9UM11&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_321cf37e-5546-49d7-bb90-b3c4361e4324">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T12:47:17Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9831566"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9885559"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7ae8aa7a-f644-45bd-b18f-568039cfca25" qual:constant="false" qual:id="v_Clb2" qual:maxLevel="1" qual:name="v_Clb2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Clb2p [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae S288c&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P24869" style="font-size: small; text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P24869&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/856236" ref="ordinalpos=1&amp;amp;ncbi_uid=856236&amp;amp;link_uid=856236" style="font-size: 10pt; line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;CLB2&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;NCBI Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255); font-size: 12px; line-height: 16.19982147216797px;"&gt;856236&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7ae8aa7a-f644-45bd-b18f-568039cfca25">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T15:01:01Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11809822"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16612388"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7760809"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10882135"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7954792"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15838511"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16285853"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d92b36b7-3f36-4a67-ba23-4416a75260dc" qual:constant="false" qual:id="v_Clb5" qual:maxLevel="1" qual:name="v_Clb5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;S-phase entry cyclin-5 (&lt;/span&gt;&lt;i style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae)&lt;/i&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P30283&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;div style="font-size: 12px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.4000005722046px; background-color: rgb(255, 255, 255);"&gt;&lt;div&gt;For Budding Yeast Cell Cycle 2009 [1]:&lt;/div&gt;&lt;div&gt;Clb5 includes the following genes, proteins, events:&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Clb5&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P30283" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13px; line-height: 20.0819721221924px;"&gt;P30283&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;Clb6&lt;/div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P32943" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13px; line-height: 20.0819721221924px;"&gt;P32943&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;Clb5-Cdc28 complex&lt;/div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;Clb6-Cdc28 complex&lt;/div&gt;&lt;div style="line-height: 14.4000005722046px;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style="font-size: 12px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.4000005722046px; background-color: rgb(255, 255, 255);"&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d92b36b7-3f36-4a67-ba23-4416a75260dc">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T15:01:01Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7954792"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10647015"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_43afc563-56cf-4dda-aad3-e954ab1e8504" qual:constant="false" qual:id="v_Cln2" qual:maxLevel="1" qual:name="v_Cln2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Cln2p [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae S288c&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;]&lt;/span&gt;&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P20438" style="font-size: small; text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P20438&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/855819" ref="ordinalpos=1&amp;amp;ncbi_uid=855819&amp;amp;link_uid=855819" style="font-size: 10pt; line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;CLN2&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;NCBI Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255); font-size: 12px; line-height: 16.19982147216797px;"&gt;855819&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255); font-size: 12px; line-height: 16.19982147216797px;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;For Budding Yeast Cell Cycle 2009 [1]:&lt;/div&gt;&lt;div&gt;Cln2 includes the following genes, proteins, events:&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Cln1&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P20437" style="border-bottom-width: 0px; cursor: pointer;"&gt;P20437&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Cln2&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P20438" style="border-bottom-width: 0px; cursor: pointer;"&gt;P20438&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Clb1:&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P24868" style="border-bottom-width: 0px; cursor: pointer;"&gt;P24868&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;Clb2:&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P24869" style="border-bottom-width: 0px; cursor: pointer;"&gt;P24869&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_43afc563-56cf-4dda-aad3-e954ab1e8504">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b14c8f98-2c5d-4458-9c17-468eeb101fce" qual:constant="false" qual:id="v_Cln3" qual:maxLevel="1" qual:name="v_Cln3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" style="font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal; font-family: Arial, Verdana;"&gt;&lt;span style="font-style: normal; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;G1/S-specific cyclin CLN3 (&lt;/span&gt;&lt;i style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae&lt;/i&gt;&lt;i style="font-style: normal; line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;)&lt;/i&gt;&lt;/font&gt;&lt;div style="font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal; font-family: Arial, Verdana;"&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&lt;/span&gt;&lt;i style="font-style: normal; line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;&lt;/i&gt;&lt;span style="font-style: normal; background-color: rgb(255, 255, 255);"&gt;P13365&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal; font-family: Arial, Verdana;"&gt;&lt;font face="Georgia"&gt;&lt;span style="font-style: normal; background-color: rgb(255, 255, 255);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;For Budding Yeast Cell Cycle 2009:&lt;/div&gt;&lt;div&gt;Cln3 includes the following genes, proteins, events:&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Cln3&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;P13365&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Cln3-Cdc28&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P00546" style="border-bottom-width: 0px; cursor: pointer;"&gt;P00546&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Bck2:&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P33306" style="border-bottom-width: 0px; cursor: pointer;"&gt;P33306&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b14c8f98-2c5d-4458-9c17-468eeb101fce">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_580eeaa6-d8e3-49fe-b4a1-1d78c68231ae" qual:constant="false" qual:id="v_FEAR" qual:maxLevel="1" qual:name="v_FEAR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana" size="2"&gt;This node represents the FEAR Network [1].&amp;nbsp;&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Cdc fourteen early anaphase release-- a mitotic pathway (from Budding Yeast Cell Cycle 2009) [2]&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_580eeaa6-d8e3-49fe-b4a1-1d78c68231ae">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15520278"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4dd4d944-9bd9-43e2-8753-79a0ce328ad5" qual:constant="false" qual:id="v_M" qual:maxLevel="1" qual:name="v_M"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Entry into mitosis-- a cell cycle event (from Budding Yeast Cell Cycle 2009)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4dd4d944-9bd9-43e2-8753-79a0ce328ad5">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:1849457"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17245415"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:1427070"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6ab73b40-ec75-453c-9d0a-24ae82052d90" qual:constant="false" qual:id="v_MEN" qual:maxLevel="1" qual:name="v_MEN"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>This node represents the MEN (miototic exit network) [1].&amp;nbsp;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;A mitotic pathway [2]&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6ab73b40-ec75-453c-9d0a-24ae82052d90">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16713564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11733064"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16303563"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="eb9d6eb4-3037-4032-9136-1fcb0799b096" qual:constant="false" qual:id="v_S" qual:maxLevel="1" qual:name="v_S"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>DNA synthesis-- a cell cycle event (from the Budding Yeast Cell Cycle 2009)</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#eb9d6eb4-3037-4032-9136-1fcb0799b096">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15956196"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8319908"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f7843d51-6b9a-40dd-9a89-5ab77c79e231" qual:constant="false" qual:id="v_SFF" qual:maxLevel="1" qual:name="v_SFF"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana" size="2"&gt;Represents the yeast cell cycle transcription factor: Swi Five Factor [1].&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Transcript factor complex including: Fkh2 and Ndd1 [2]&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Nuclear division defective protein 1&lt;/div&gt;&lt;div&gt;Uniprot AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q08887" style="border-bottom-width: 0px; cursor: pointer;"&gt;Q08887&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;Fork head protein homolog 2&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P41813" style="border-bottom-width: 0px; cursor: pointer;"&gt;P41813&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f7843d51-6b9a-40dd-9a89-5ab77c79e231">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T12:47:17Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15838511"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16285853"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_61371dd1-dc76-4b6d-b9b4-3f7ba16dd35e" qual:constant="false" qual:id="v_SMBF" qual:maxLevel="1" qual:name="v_SMBF"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Budding Yeast Cell Cycle 2009 includes:&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;font face="Arial, Verdana" size="2"&gt;two transcription factor complexes (Swi6-Swi4) and MBF (Swi6-Mbp1)&lt;/font&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;(Swi6)&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P09959" style="border-bottom-width: 0px; cursor: pointer;"&gt;P09959&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;MBF (Mbp1)&lt;/div&gt;&lt;div&gt;UniProt AccessionID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P39678" style="border-bottom-width: 0px; cursor: pointer;"&gt;P39678&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_61371dd1-dc76-4b6d-b9b4-3f7ba16dd35e">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-03-29T23:24:54Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15838511"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_72b39040-aafb-4701-8872-1dad976ea6de" qual:constant="false" qual:id="v_Swi5" qual:maxLevel="1" qual:name="v_Swi5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span style="font-style: normal; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Transcriptional factor SWI5 (&lt;/span&gt;&lt;i style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae&lt;/i&gt;&lt;i style="font-style: normal; line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;)&lt;/i&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 19.1875px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P08153&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_72b39040-aafb-4701-8872-1dad976ea6de">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:1752436"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9885559"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15838511"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16285853"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7b4d728f-0020-4b1d-80e5-414a78357ef3" qual:constant="false" qual:id="v_Yhp1" qual:maxLevel="1" qual:name="v_Yhp1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Homeobox protein&lt;strong style="font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; font-style: normal; font-variant: normal; font-weight: normal; line-height: 20.081974029541px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;&lt;/strong&gt;&lt;font face="Georgia" size="2" style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Yhp1p [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Saccharomyces cerevisiae S288c&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;]&lt;/span&gt;&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/Q04116" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;Q04116&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/852062" ref="ordinalpos=1&amp;amp;ncbi_uid=852062&amp;amp;link_uid=852062" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;YHP1&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;NCBI Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255); line-height: 16.19982147216797px;"&gt;852062&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7b4d728f-0020-4b1d-80e5-414a78357ef3">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:18:34Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12464632"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16285853"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12464633"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19185585"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_B"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cln2 positively regulates B [1].&amp;nbsp;Clb5 positively regulates B [1]. B positively regulates B [1]. CD negatively regulates B [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_B_in_v_B" qual:qualitativeSpecies="v_B" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;S/MBF, CKI, S, B and M can all maintains their own activity in the&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;absence of inhibitors. [1]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_B_in_v_CD" qual:qualitativeSpecies="v_CD" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;CD resets S, B, M and CD [1]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_B_in_v_Clb5" qual:qualitativeSpecies="v_Clb5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cln2 and Clb5 promote Bud formation [1]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_B_in_v_Cln2" qual:qualitativeSpecies="v_Cln2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: small;"&gt;Cln2 and Clb5 promote Bud formation [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_B_out" qual:qualitativeSpecies="v_B" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CD"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>M positively regulates CD [1, 2]. FEAR positively regulates CD [1, 2]. Cdc14 positively regulates CD [1, 2]. CD negatively regulates itself [1]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CD_in_v_CD" qual:qualitativeSpecies="v_CD" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: small;"&gt;CD resets S, B, M and CD [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CD_in_v_Cdc14" qual:qualitativeSpecies="v_Cdc14" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Cell division is dependent on&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;mitotic entry (M), FEAR and Cdc14, since they are essential for&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;completing anaphase and providing a safe passage to mitotic exit [1, 2]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CD_in_v_FEAR" qual:qualitativeSpecies="v_FEAR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cell division is dependent on&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;mitotic entry (M), FEAR and Cdc14, since they are essential for&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: small;"&gt;completing anaphase and providing a safe passage to mitotic exit [1, 2]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CD_in_v_M" qual:qualitativeSpecies="v_M" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cell division is dependent on&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;mitotic entry (M), FEAR and Cdc14, since they are essential for&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: small;"&gt;completing anaphase and providing a safe passage to mitotic exit [1, 2]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CD_out" qual:qualitativeSpecies="v_CD" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_FEAR</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CKI"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: small; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;CKI positively regulates itself [1].&amp;nbsp;&lt;/span&gt;Cdc14 positively regulates CKI [1, 2].&amp;nbsp;&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: small; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Swi5 positively regulates CKI [1, 2, 3].&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: small; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Cln2, Clb5 or Clb2 inhibit CKI [1].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CKI_in_v_CKI" qual:qualitativeSpecies="v_CKI" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;S/MBF, CKI, S, B and M can all maintains their own activity in the&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;absence of inhibitors. [1]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CKI_in_v_Cdc14" qual:qualitativeSpecies="v_Cdc14" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2" style="color: rgb(79, 79, 79); orphans: 3; widows: 3; line-height: 14.4000005722046px; background-color: rgb(255, 255, 255);"&gt;Cdc14 can de-phosphorylate and activate Cdh1-APC, Swi5 and&amp;nbsp;&lt;/font&gt;&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; orphans: 3; widows: 3; line-height: 14.4000005722046px; font-size: small; background-color: rgb(255, 255, 255);"&gt;Sic1 (CKI) [1, 2]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CKI_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: small;"&gt;Cln2, Clb5 or Clb2 can inhibit CKI [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CKI_in_v_Clb5" qual:qualitativeSpecies="v_Clb5" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cln2, Clb5 or Clb2 can inhibit CKI [1]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CKI_in_v_Cln2" qual:qualitativeSpecies="v_Cln2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: small;"&gt;Cln2, Clb5 or Clb2 can inhibit CKI [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CKI_in_v_Swi5" qual:qualitativeSpecies="v_Swi5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Swi5 can activate target genes of CKI [1, 2, 3]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CKI_out" qual:qualitativeSpecies="v_CKI" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Swi5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Swi5</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cdc14"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cdc14 is positively regulates by FEAR and MEN [1, 2, 3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Cdc14_in_v_FEAR" qual:qualitativeSpecies="v_FEAR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Once FEAR and MEN pathways are both active, they combine to&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;activate Cdc15 and Cdc14 [1, 2, 3]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cdc14_in_v_MEN" qual:qualitativeSpecies="v_MEN" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Once FEAR and MEN pathways are both active, they combine to&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;activate Cdc15 and Cdc14 [1, 2, 3]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Cdc14_out" qual:qualitativeSpecies="v_Cdc14" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_FEAR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MEN</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cdc20"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>M positively regulates Cdc20 [1]. Clb2 positively regulates Cdc20 [1, 4]. SFF activates Cdc20 [1, 2, 3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Cdc20_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;phosphorylation by Clb2 has also been shown to be necessary for&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;Cdc20-APC activation [1, 4]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cdc20_in_v_M" qual:qualitativeSpecies="v_M" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>The cell must enter M phase before Cdc20 can become activated [1]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cdc20_in_v_SFF" qual:qualitativeSpecies="v_SFF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;SFF transcriptionally&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;activates CDC20 and SWI5 [1, 2, 3]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Cdc20_out" qual:qualitativeSpecies="v_Cdc20" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cdh1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cdc14 activates Cdh1 [1, 3]. Clb2 inhibits Cdh1 [1].&amp;nbsp;Clb5 inhibits Cdh1 [1, 2].&amp;nbsp;Cln2 inhibits Cdh1 [1, 2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Cdh1_in_v_Cdc14" qual:qualitativeSpecies="v_Cdc14" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Cdc14 can de-phosphorylate and activate Cdh1-APC, Swi5 and&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;Sic1 (CKI) [1, 3]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cdh1_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;Cln2, Clb5 or Clb2 can inhibit Cdh1 [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cdh1_in_v_Clb5" qual:qualitativeSpecies="v_Clb5" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Clb5 and Clb2 have also been shown to phosphorylate and inhibit&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;another key protein Cdh1 [1, 2]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Cdh1_in_v_Cln2" qual:qualitativeSpecies="v_Cln2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Clb5 and Clb2 have also been shown to phosphorylate and inhibit&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;another key protein Cdh1 [1, 2]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Cdh1_out" qual:qualitativeSpecies="v_Cdh1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Clb2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>B positively regulates Clb2 [1]. SFF positively regulates Clb2 [1, 2, 3, 4]. Clb2 positively regulates itself [1]. Cdc20 inhibits Clb2 [1, 5, 6, 7]. &amp;nbsp;Cdh1 inhibits Clb2 [1, 5, 6, 7]. CKI inhibits Clb2 [1, 8].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Clb2_in_v_B" qual:qualitativeSpecies="v_B" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Clb2 and&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;SFF are not initially activated until Bud formation has occurred. [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb2_in_v_CKI" qual:qualitativeSpecies="v_CKI" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;CKIs, such as Sic1, can bind and inhibit Clb2 [1, 8]&lt;/font&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb2_in_v_Cdc20" qual:qualitativeSpecies="v_Cdc20" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Cdc20-APC reduces&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;Clb2 to low/medium levels, whereas Cdh1 can degrade low levels&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;of Clb2 [1, 5, 6, 7]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb2_in_v_Cdh1" qual:qualitativeSpecies="v_Cdh1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cdc20-APC reduces&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;Clb2 to low/medium levels, whereas Cdh1 can degrade low levels&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: small;"&gt;of Clb2 [1, 5, 6, 7]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb2_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;In the absence of inhibition, low levels of Clb2&amp;nbsp;can activate a positive feedback loop that is capable of maintaining its activation [1]&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb2_in_v_SFF" qual:qualitativeSpecies="v_SFF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;In G2 phase, CLB2 is activated by the transcription factor complex&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;SFF [1, 2, 3, 4]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Clb2_out" qual:qualitativeSpecies="v_Clb2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdh1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><and/><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdh1</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Clb5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>S_MBF positively regulates Clb5 [1]. Cdc20 negatively regulates Clb5 [1, 2].&amp;nbsp;CKI negatively regulates Clb5 [1, 3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="false" qual:id="tr_v_Clb5_in_v_CKI" qual:qualitativeSpecies="v_CKI" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;CKIs, such as Sic1, can bind and inhibit &lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;Clb5 [1, 3]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb5_in_v_Cdc20" qual:qualitativeSpecies="v_Cdc20" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cdc20-APC leads to the degradation of Clb5 [1, 2]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clb5_in_v_SMBF" qual:qualitativeSpecies="v_SMBF" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Clb5_out" qual:qualitativeSpecies="v_Clb5" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cln2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>S_MBF positively regulates Cln2 [1]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Cln2_in_v_SMBF" qual:qualitativeSpecies="v_SMBF" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Cln2_out" qual:qualitativeSpecies="v_Cln2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cln3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Yhp1 inhibits Cln3 [1]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Cln3_in_v_Yhp1" qual:qualitativeSpecies="v_Yhp1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;In the model Yhp1 corresponds to the two proteins Yox1&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;and Yhp1 that inhibit Cln3 up until late M phase [1]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Cln3_out" qual:qualitativeSpecies="v_Cln3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Yhp1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_FEAR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Cdc20 positively regulates FEAR [1, 2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_FEAR_in_v_Cdc20" qual:qualitativeSpecies="v_Cdc20" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;font face="Arial, Verdana" size="2"&gt;Cdc20 becomes functionally active and&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;triggers a chain of events that activates two important mitotic&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;pathways, FEAR (?Cdc fourteen early anaphase release?) and MEN&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;(?mitotic exit network?). [1]&lt;/span&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Once active, Cdc20-APC leads to the degradation of Clb5 and Pds1&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;. The degradation of Pds1 (Securin) then&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;leads to the activation of the FEAR pathway [1, 2]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_FEAR_out" qual:qualitativeSpecies="v_FEAR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_M"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Clb2 positively regulates M [1, 2, 3, 4]. S positively regulates M [1]. M positively regulates itself [1]. CD negatively regulates M [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_M_in_v_CD" qual:qualitativeSpecies="v_CD" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;CD resets S, B, M and CD [1]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_M_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;The main protein responsible for promoting mitotic entry is Clb2 [1, 2, 3, 4]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_M_in_v_M" qual:qualitativeSpecies="v_M" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;S/MBF, CKI, S, B and M can all maintains their own activity in the&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;absence of inhibitors. [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_M_in_v_S" qual:qualitativeSpecies="v_S" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Clb2 and S are necessary for M [1]&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_M_out" qual:qualitativeSpecies="v_M" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_M</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_S</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MEN"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Clb2 positively regulates MEN [1, 2, 3, 4]. FEAR positively regulates MEN [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MEN_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;FEAR and Clb2 then combine to a&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;ctivate the MEN signalling cascade (via Tem1). [1, 2, 3, 4]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MEN_in_v_FEAR" qual:qualitativeSpecies="v_FEAR" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cdc20 becomes functionally active and&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;triggers a chain of events that activates two important mitotic&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: small;"&gt;pathways, FEAR (?Cdc fourteen early anaphase release?) and MEN&amp;nbsp;&lt;/span&gt;&lt;span style="font-size: small;"&gt;(?mitotic exit network?). [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MEN_out" qual:qualitativeSpecies="v_MEN" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_FEAR</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_S"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>S positively regulates itself [1]. Clb2 positively regulates S [1, 2, 3]. Clb5 positively regulates S [1]. CD inhibits S [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_S_in_v_CD" qual:qualitativeSpecies="v_CD" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: small;"&gt;CD resets S, B, M and CD [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_S_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Clbs (e.g. Clb2) can initiate S phase once they are&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;expressed [1, 2, 3]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_S_in_v_Clb5" qual:qualitativeSpecies="v_Clb5" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Clb5 and Clb2 activate S [1]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_S_in_v_S" qual:qualitativeSpecies="v_S" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;S/MBF, CKI, S, B and M can all maintains their own activity in the&amp;nbsp;&lt;/font&gt;&lt;span style="font-size: small;"&gt;absence of inhibitors. [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_S_out" qual:qualitativeSpecies="v_S" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Clb5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_S</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_CD</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SFF"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>B positively regulates SFF [1]. Clb2 positively regulates SFF [1, 2, 3]. SFF positively regulates itself [1].&amp;nbsp;Cdc20 inhibits SFF [1].&amp;nbsp;Cdh1 inhibits SFF [1]. CKI inhibits SFF [1].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_SFF_in_v_B" qual:qualitativeSpecies="v_B" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Clb2 and&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;SFF are not initially activated until Bud formation has occurred. [1]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SFF_in_v_CKI" qual:qualitativeSpecies="v_CKI" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>CKI inhibits SFF [1].</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SFF_in_v_Cdc20" qual:qualitativeSpecies="v_Cdc20" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Cdc20 inhibits SFF [1].</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SFF_in_v_Cdh1" qual:qualitativeSpecies="v_Cdh1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Cdh1 inhibits SFF [1].</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SFF_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;In G2 phase, CLB2 is activated by the transcription factor complex&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;SFF (consisting of the proteins Fkh2 and Ndd1) that function&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;alongside Mcm1.&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;&amp;nbsp;Under normal conditions, Mcm1 and Fkh2 are&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;assumed present throughout the relevant phases of the cell cycle,&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;and the crucial regulatory step is the recruitment of Ndd1, which&amp;nbsp;&lt;/span&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;primarily requires Clb2 itself (1, 2, 3)&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SFF_in_v_SFF" qual:qualitativeSpecies="v_SFF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>SFF must regulate itself [1].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_SFF_out" qual:qualitativeSpecies="v_SFF" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_B</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Cdc20</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Cdh1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_CKI</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_SMBF"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: small; line-height: 18px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Cln3 or Cln2 can activate S/MBF [1]. S_MBF positively regulates itself [1]. Clb2 negatively regulates S_MBF [1, 2].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_SMBF_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Clb2 leads to the inhibition of G1/S phase proteins by&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;inhibiting SBF [1, 2]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SMBF_in_v_Cln2" qual:qualitativeSpecies="v_Cln2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2"&gt;Cln3 or Cln2 can activate S/MBF [1]&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SMBF_in_v_Cln3" qual:qualitativeSpecies="v_Cln3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: small;"&gt;Cln3 or Cln2 can activate S/MBF [1]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_SMBF_in_v_SMBF" qual:qualitativeSpecies="v_SMBF" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_SMBF_out" qual:qualitativeSpecies="v_SMBF" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Cln3</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Cln2</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Swi5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>SFF activates Swi5 [1, 2, 3]. Cdc14 activates Swi5 [1, 5].&amp;nbsp;Clb2 ihhibits Swi5 [1, 4].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Swi5_in_v_Cdc14" qual:qualitativeSpecies="v_Cdc14" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2" style="color: rgb(79, 79, 79); line-height: 14.4000005722046px; background-color: rgb(255, 255, 255);"&gt;Cdc14 can de-phosphorylate and activate Cdh1-APC, Swi5 and&amp;nbsp;&lt;/font&gt;&lt;span style="color: rgb(79, 79, 79); line-height: 14.4000005722046px; font-size: small; background-color: rgb(255, 255, 255);"&gt;Sic1 (CKI) [1, 5]&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Swi5_in_v_Clb2" qual:qualitativeSpecies="v_Clb2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;Swi5 protein is then phosphorylated&amp;nbsp;&lt;/font&gt;&lt;span style="font-family: Arial, Verdana; font-size: small;"&gt;and removed from the nucleus because of Clb2 activity [1, 4]&lt;/span&gt;&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Swi5_in_v_SFF" qual:qualitativeSpecies="v_SFF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Arial, Verdana" size="2" style="color: rgb(79, 79, 79); line-height: 14.4000005722046px; background-color: rgb(255, 255, 255);"&gt;SFF transcriptionally&amp;nbsp;&lt;/font&gt;&lt;span style="color: rgb(79, 79, 79); line-height: 14.4000005722046px; font-size: small; background-color: rgb(255, 255, 255);"&gt;activates CDC20 and SWI5 [1, 2, 3]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Swi5_out" qual:qualitativeSpecies="v_Swi5" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Cdc14</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_SFF</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clb2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Yhp1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Yhp1 is positively regulates by S_MBF [1, 2, 3, 4].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Yhp1_in_v_SMBF" qual:qualitativeSpecies="v_SMBF" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Yhp1_out" qual:qualitativeSpecies="v_Yhp1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_SMBF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

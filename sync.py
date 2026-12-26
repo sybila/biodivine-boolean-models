@@ -13,6 +13,7 @@ from os.path import isfile, isdir, join
 from biodivine_aeon import *
 
 from utils import input_list, inputs_identity, normalize_names, output_list, relax_dual_regulations, to_aeon_legacy, to_aeon_v2, variable_list
+from sbml_metadata import migrate_metadata
 
 if not isdir("sources"):
 	print("ERROR: Missing input `sources` directory.")
@@ -148,22 +149,30 @@ for model_dir in source_directories:
 	check_metadata(model_id, model_name, metadata, bib)
 
 
-	# Load the model (including syntactic check)
+	# Load the model (including syntactic check).  Keep the SBML text only when
+	# it is the format used for the model, so metadata is not taken from a
+	# different source format.
 	model = None
+	source_sbml = None
 	if isfile(f'sources/{model_dir}/source.sbml'):
 		source = Path(f'sources/{model_dir}/source.sbml').read_text()
+		source_sbml = source
 		model = BooleanNetwork.from_sbml(source)
 	if isfile(f'sources/{model_dir}/source.aeon'):
 		source = Path(f'sources/{model_dir}/source.aeon').read_text()
+		source_sbml = None
 		model = BooleanNetwork.from_aeon(source)
 	if isfile(f'sources/{model_dir}/source.bnet'):
 		source = Path(f'sources/{model_dir}/source.bnet').read_text()
+		source_sbml = None
 		model = BooleanNetwork.from_bnet(source)
 	if isfile(f'sources/{model_dir}/source.bma.json'):
 		source = Path(f'sources/{model_dir}/source.bma.json').read_text()
+		source_sbml = None
 		model = BooleanNetwork.from_bma_json(source)
 	if isfile(f'sources/{model_dir}/source.booleannet.txt'):
 		source = Path(f'sources/{model_dir}/source.booleannet.txt').read_text()
+		source_sbml = None
 		model = BooleanNetwork.from_booleannet(source)
 	
 	if model == None:
@@ -217,7 +226,10 @@ for model_dir in source_directories:
 	Path(f'models/{output_directory}/model.v2.aeon').write_text(to_aeon_v2(model))
 	# The inferred variant is less commonly consumed, so it uses the new format directly.
 	Path(f'models/{output_directory}/model.inferred-graph.aeon').write_text(to_aeon_v2(model_inferred))
-	Path(f'models/{output_directory}/model.sbml').write_text(model_legacy.to_sbml())
+	sbml_output = model_legacy.to_sbml()
+	if source_sbml is not None:
+		sbml_output = migrate_metadata(source_sbml, sbml_output)
+	Path(f'models/{output_directory}/model.sbml').write_text(sbml_output)
 	Path(f'models/{output_directory}/model.bnet').write_text(model_legacy.to_bnet())
 	Path(f'models/{output_directory}/model.bma.json').write_text(model_identity.to_bma_json(pretty=True))
 	Path(f'models/{output_directory}/model.booleannet.txt').write_text(model_identity_legacy.to_booleannet())

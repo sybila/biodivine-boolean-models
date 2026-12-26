@@ -1,1 +1,515 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Adenylate_cyclase" qual:id="v_Adenylate_cyclase"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_COMT" qual:id="v_COMT"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Calcineurin" qual:id="v_Calcineurin"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Calcium" qual:id="v_Calcium"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_DARPP32" qual:id="v_DARPP32"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Dopamine" qual:id="v_Dopamine"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Dopamine_Receptor_1" qual:id="v_Dopamine_Receptor_1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Dopamine_Receptor_2" qual:id="v_Dopamine_Receptor_2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Exocytosis" qual:id="v_Exocytosis"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Glutamate" qual:id="v_Glutamate"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Glutamate_Receptor" qual:id="v_Glutamate_Receptor"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Packaging_Proteins" qual:id="v_Packaging_Proteins"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Phospholipase_C" qual:id="v_Phospholipase_C"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Protein_Kinase_A" qual:id="v_Protein_Kinase_A"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Protein_Phosphatase_1" qual:id="v_Protein_Phosphatase_1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Tryosine_hydroxylase" qual:id="v_Tryosine_hydroxylase"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Adenylate_cyclase"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dopamine_Receptor_1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Adenylate_cyclase_in_v_Dopamine_Receptor_1" essential="true"/><qual:input qual:qualitativeSpecies="v_Dopamine_Receptor_2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Adenylate_cyclase_in_v_Dopamine_Receptor_2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Adenylate_cyclase" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Adenylate_cyclase_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Dopamine_Receptor_1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Dopamine_Receptor_2</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_COMT"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dopamine" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_COMT_in_v_Dopamine" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_COMT" qual:transitionEffect="assignmentLevel" qual:id="tr_v_COMT_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Calcineurin"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Calcium" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Calcineurin_in_v_Calcium" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Calcineurin" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Calcineurin_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Calcium</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Calcium"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Glutamate_Receptor" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Calcium_in_v_Glutamate_Receptor" essential="true"/><qual:input qual:qualitativeSpecies="v_Phospholipase_C" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Calcium_in_v_Phospholipase_C" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Calcium" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Calcium_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Phospholipase_C</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Glutamate_Receptor</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_DARPP32"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Calcineurin" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_DARPP32_in_v_Calcineurin" essential="true"/><qual:input qual:qualitativeSpecies="v_Protein_Kinase_A" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_DARPP32_in_v_Protein_Kinase_A" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_DARPP32" qual:transitionEffect="assignmentLevel" qual:id="tr_v_DARPP32_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Protein_Kinase_A</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Calcineurin</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dopamine"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_COMT" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Dopamine_in_v_COMT" essential="true"/><qual:input qual:qualitativeSpecies="v_Tryosine_hydroxylase" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Dopamine_in_v_Tryosine_hydroxylase" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Dopamine" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Dopamine_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Tryosine_hydroxylase</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_COMT</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dopamine_Receptor_1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dopamine" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Dopamine_Receptor_1_in_v_Dopamine" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Dopamine_Receptor_1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Dopamine_Receptor_1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dopamine_Receptor_2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dopamine" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Dopamine_Receptor_2_in_v_Dopamine" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Dopamine_Receptor_2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Dopamine_Receptor_2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Exocytosis"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Packaging_Proteins" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Exocytosis_in_v_Packaging_Proteins" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Exocytosis" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Exocytosis_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Packaging_Proteins</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Glutamate"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Glutamate" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Glutamate_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Glutamate_Receptor"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Glutamate" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Glutamate_Receptor_in_v_Glutamate" essential="true"/><qual:input qual:qualitativeSpecies="v_Protein_Kinase_A" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Glutamate_Receptor_in_v_Protein_Kinase_A" essential="true"/><qual:input qual:qualitativeSpecies="v_Protein_Phosphatase_1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Glutamate_Receptor_in_v_Protein_Phosphatase_1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Glutamate_Receptor" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Glutamate_Receptor_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_Protein_Kinase_A</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Glutamate</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Protein_Phosphatase_1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Packaging_Proteins"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Glutamate_Receptor" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Packaging_Proteins_in_v_Glutamate_Receptor" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Packaging_Proteins" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Packaging_Proteins_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Glutamate_Receptor</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Phospholipase_C"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dopamine_Receptor_2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Phospholipase_C_in_v_Dopamine_Receptor_2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Phospholipase_C" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Phospholipase_C_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine_Receptor_2</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Protein_Kinase_A"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Adenylate_cyclase" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Protein_Kinase_A_in_v_Adenylate_cyclase" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Protein_Kinase_A" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Protein_Kinase_A_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Adenylate_cyclase</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Protein_Phosphatase_1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_DARPP32" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Protein_Phosphatase_1_in_v_DARPP32" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Protein_Phosphatase_1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Protein_Phosphatase_1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_DARPP32</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Tryosine_hydroxylase"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Tryosine_hydroxylase" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Tryosine_hydroxylase_out"/></qual:listOfOutputs></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M2202" metaid="_9f523ff7-bd54-4aeb-8d48-f68958f9b2b4" name="Neurotransmitter Signaling Pathway"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Background  A Boolean network is a simple computational model that may provide insight into the overall behavior of genetic networks and is represented by variables with two possible states (on/off), of the individual nodes/genes of the network. In this study, a Boolean network model has been used to simulate a molecular pathway between two neurotransmitter receptor, dopamine and glutamate receptor, systems in order to understand the consequence of using logic gate rules between nodes, which have two possible states (active and inactive).  Results  The dynamical properties of this Boolean network model of the biochemical pathway shows that, the pathway is stable and that, deletion/knockout of certain biologically important nodes cause significant perturbation to this network. The analysis clearly shows that in addition to the expected components dopamine and dopamine receptor 2 (DRD2), Ca2+ ions play a critical role in maintaining stability of the pathway. Conclusion  So this method may be useful for the identification of potential genetic targets, whose loss of function in biochemical pathways may be responsible for disease onset. The molecular pathway considered in this study has been implicated with a complex disorder like schizophrenia, which has a complex multifactorial etiology.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_9f523ff7-bd54-4aeb-8d48-f68958f9b2b4">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Crowther</vCard:Family>
+	<vCard:Given>Audrey</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>audrey.crowther@huskers.unl.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2013-08-02T01:28:27Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-08-05T08:16:17Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="ba7a8b81-5ef0-415e-9f77-d194b2478b90" qual:constant="false" qual:id="v_Adenylate_cyclase" qual:maxLevel="1" qual:name="v_Adenylate_cyclase"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Adenylate cyclase type 9&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;font face="Georgia"&gt;UnitProt ID:&amp;nbsp;&lt;span style="background-color: rgb(255, 255, 255);"&gt;O60503&lt;/span&gt;&lt;/font&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ba7a8b81-5ef0-415e-9f77-d194b2478b90">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10500224"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c4ed0183-91bb-475b-ad5e-bfc5446fe0c1" qual:constant="false" qual:id="v_COMT" qual:maxLevel="1" qual:name="v_COMT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;COMT protein&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;UniProt ID:&amp;nbsp;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q9BWC7&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c4ed0183-91bb-475b-ad5e-bfc5446fe0c1">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6960045a-82e8-4345-8bd4-60051b298065" qual:constant="false" qual:id="v_Calcineurin" qual:maxLevel="1" qual:name="v_Calcineurin"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font style="font-style: normal; font-variant: normal; line-height: normal;" face="Georgia"&gt;Heterodimer composed of one catalytic subunit and one regulatory subunit.&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="font-style: normal; font-variant: normal; line-height: normal;"&gt;There are three isoforms of the catalytic subunit:&lt;/span&gt;&lt;font style="font-style: normal; font-variant: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/font&gt;&lt;div style="font-style: normal; font-variant: normal; line-height: normal;"&gt;&lt;ul&gt;&lt;li&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(249, 249, 249); line-height: 16.890625px; text-align: center;"&gt;&lt;span style="line-height: 16px; text-align: start; background-color: rgb(255, 255, 255);"&gt;Serine/threonine-protein phosphatase 2B catalytic subunit alpha isoform&lt;/span&gt;, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q08209&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16.890625px; text-align: center; background-color: rgb(249, 249, 249);"&gt;&lt;span style="line-height: 16px; text-align: start; background-color: rgb(255, 255, 255);"&gt;Serine/threonine-protein phosphatase 2B catalytic subunit beta isoform&lt;/span&gt;, UnitProt ID:&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P16298&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;Serine/threonine-protein phosphatase 2B catalytic subunit gamma isoform, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P48454&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;font face="Georgia"&gt;There are two isoforms of the regulatory subunit:&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Calcineurin subunit B type 1, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P63098&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;Calcineurin subunit B type 2, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q96LZ3&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div style="font-style: normal; font-variant: normal; line-height: normal;"&gt;&lt;span class="Apple-tab-span" style="white-space:pre"&gt;	&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6960045a-82e8-4345-8bd4-60051b298065">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c457044b-a803-49d8-bf0f-e7b823a1e0be" qual:constant="false" qual:id="v_Calcium" qual:maxLevel="1" qual:name="v_Calcium"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Calcium Ion&lt;div&gt;PubChem ID:&amp;nbsp;&lt;span style="color: rgb(85, 85, 85); font-family: Arial, Verdana, sans-serif; font-size: 14px; line-height: 19px; background-color: rgb(255, 255, 255);"&gt;CID&amp;nbsp;&lt;/span&gt;&lt;a name="cid2entrez" href="http://www.ncbi.nlm.nih.gov/sites/entrez?cmd=search&amp;amp;db=pccompound&amp;amp;term=271[uid]" style="border: 0px; outline: 0px; font-family: Arial, Verdana, sans-serif; font-size: 14px; line-height: 19px; vertical-align: baseline; margin: 0px; padding: 0px; text-decoration: none; color: rgb(0, 153, 78); background-color: rgb(255, 255, 255);"&gt;271&lt;/a&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c457044b-a803-49d8-bf0f-e7b823a1e0be">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10049997"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10500224"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_767deb42-d9ad-4a05-8115-0905ae49750d" qual:constant="false" qual:id="v_DARPP32" qual:maxLevel="1" qual:name="v_DARPP32"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Protein phosphatase 1 regulatory subunit 1B&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;Q9UD71&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_767deb42-d9ad-4a05-8115-0905ae49750d">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f94f9900-befd-4c53-b7fd-348f133f0f03" qual:constant="false" qual:id="v_Dopamine" qual:maxLevel="1" qual:name="v_Dopamine"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;PubChem ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 19px; background-color: rgb(255, 255, 255);"&gt;CID&amp;nbsp;&lt;/span&gt;&lt;a name="cid2entrez" href="http://www.ncbi.nlm.nih.gov/sites/entrez?cmd=search&amp;amp;db=pccompound&amp;amp;term=681[uid]" style="border: 0px; outline: 0px; line-height: 19px; vertical-align: baseline; margin: 0px; padding: 0px; text-decoration: none; background-color: rgb(255, 255, 255);"&gt;681&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f94f9900-befd-4c53-b7fd-348f133f0f03">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_88751dd9-0f9b-497e-96d0-fef55020a848" qual:constant="false" qual:id="v_Dopamine_Receptor_1" qual:maxLevel="1" qual:name="v_Dopamine_Receptor_1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>UniProt ID:&amp;nbsp;&lt;span style="font-family: sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);"&gt;P21728&lt;/span&gt;&lt;div style="font-weight: normal;"&gt;D(1A) domaine receptor&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_88751dd9-0f9b-497e-96d0-fef55020a848">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b0ba59e6-b5b0-40aa-9699-9398775634fe" qual:constant="false" qual:id="v_Dopamine_Receptor_2" qual:maxLevel="1" qual:name="v_Dopamine_Receptor_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;D(2) dopamine receptor&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P14416&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b0ba59e6-b5b0-40aa-9699-9398775634fe">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10500224"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_992602b5-504b-4ac4-9dce-9426785c20bd" qual:constant="false" qual:id="v_Exocytosis" qual:maxLevel="1" qual:name="v_Exocytosis"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>A form of active and bulk transport that enables cells to expell molecules, such as neurotransmitters, out of the cell.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_992602b5-504b-4ac4-9dce-9426785c20bd">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_99861b3f-bb55-4fac-930d-75f089ed431a" qual:constant="false" qual:id="v_Glutamate" qual:maxLevel="1" qual:name="v_Glutamate"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;PubChem ID:&amp;nbsp;&lt;span style="line-height: 19px; background-color: rgb(255, 255, 255);"&gt;CID&amp;nbsp;&lt;/span&gt;&lt;a name="cid2entrez" href="http://www.ncbi.nlm.nih.gov/sites/entrez?cmd=search&amp;amp;db=pccompound&amp;amp;term=23672308[uid]" style="border: 0px; outline: 0px; line-height: 19px; vertical-align: baseline; margin: 0px; padding: 0px; text-decoration: none; background-color: rgb(255, 255, 255);"&gt;23672308&lt;/a&gt;&lt;/font&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_99861b3f-bb55-4fac-930d-75f089ed431a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10049997"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_78d6e97f-7940-49f2-b2bc-4c543e45578c" qual:constant="false" qual:id="v_Glutamate_Receptor" qual:maxLevel="1" qual:name="v_Glutamate_Receptor"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;&lt;font face="Georgia"&gt;Glutamate Receptor 1&lt;/font&gt;&lt;/div&gt;&lt;font face="Georgia"&gt;&lt;span style="font-weight: normal;"&gt;UniProt ID:&lt;/span&gt;&amp;nbsp;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P42261&lt;/span&gt;&lt;/font&gt;&lt;div style="font-size: 10pt; font-family: Arial, Verdana;"&gt;&lt;span style="font-family: sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_78d6e97f-7940-49f2-b2bc-4c543e45578c">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10049997"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a60036cf-a84a-42ea-8f37-0d96488c9225" qual:constant="false" qual:id="v_Packaging_Proteins" qual:maxLevel="1" qual:name="v_Packaging_Proteins"><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a60036cf-a84a-42ea-8f37-0d96488c9225">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_3bbeff3e-73bf-4237-b978-f71a657a4fe0" qual:constant="false" qual:id="v_Phospholipase_C" qual:maxLevel="1" qual:name="v_Phospholipase_C"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;Membrane Associated:&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Phospholipase A2, membrane associated, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P14555&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;or cytosolic:&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Cytosolic phospholipase A2, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P47712&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_3bbeff3e-73bf-4237-b978-f71a657a4fe0">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10500224"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7971f526-66bd-4a91-8c2b-8acad24cb59b" qual:constant="false" qual:id="v_Protein_Kinase_A" qual:maxLevel="1" qual:name="v_Protein_Kinase_A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div style="font-style: normal; font-variant: normal; line-height: normal;"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Holoenzyme consisting of a regulatory subunit dimer and a catalytic subunit bound to each regulatory subunit.&amp;nbsp;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="font-style: normal; font-variant: normal; line-height: normal;"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Isoforms of the catalytic subunits:&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;ul&gt;&lt;li style="font-style: normal; font-variant: normal; line-height: 16px;"&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase catalytic subunit alpha,&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&lt;/span&gt;&lt;span style="line-height: normal;"&gt;P17612&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase catalytic subunit beta,&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&lt;/span&gt;P22694&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase catalytic subunit gamma,&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;P22612&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;Isoforms of the regulatory subunits:&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase type I-alpha regulatory subunit, UniProt ID:&lt;/span&gt;P10644&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase type I-beta regulatory subunit, UniProt ID:&lt;/span&gt;P31321&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase type II-alpha regulatory subunit, UniProt ID:&lt;/span&gt;P13861&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: 16px;"&gt;cAMP-dependent protein kinase type II-beta regulatory subunit, UniProt ID:&amp;nbsp;&lt;/span&gt;P31323&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7971f526-66bd-4a91-8c2b-8acad24cb59b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2effa7be-7b6d-4b65-bb1f-9858073a20ca" qual:constant="false" qual:id="v_Protein_Phosphatase_1" qual:maxLevel="1" qual:name="v_Protein_Phosphatase_1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div style="line-height: normal;"&gt;&lt;span class="RECOMMENDED" style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;span class="FULL" style="padding-left: 1em;"&gt;&lt;font face="Georgia"&gt;Each protein phosphatase 1 molecule consists of a catalytic subunit and one or several regulatory subunits.&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: normal;"&gt;&lt;span class="RECOMMENDED" style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;span class="FULL" style="padding-left: 1em;"&gt;&lt;font face="Georgia"&gt;Isoforms of the catalytic subunit&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;span class="RECOMMENDED" style="background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;&lt;/font&gt;&lt;/span&gt;&lt;ul style="line-height: 16px;"&gt;&lt;li&gt;&lt;span class="RECOMMENDED" style="line-height: 16px;"&gt;&lt;span class="FULL" style="padding-left: 1em;"&gt;Serine/threonine-protein phosphatase PP1-alpha catalytic subunit,&amp;nbsp;&lt;/span&gt;&lt;/span&gt;&lt;font style="line-height: normal;"&gt;UniProt ID:&lt;/font&gt;&lt;span style="line-height: normal;"&gt;P62136&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: normal;"&gt;&lt;span style="line-height: 16px;"&gt;Serine/threonine-protein phosphatase PP1-beta catalytic subunit UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;/span&gt;&lt;span style="line-height: normal;"&gt;P62140&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style="line-height: normal;"&gt;&lt;span style="line-height: 16px;"&gt;Serine/threonine-protein phosphatase PP1-gamma catalytic subunit, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;/span&gt;&lt;span style="line-height: normal;"&gt;P36873&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;The catalytic subunit can bind with hundreds of different regulatory subunits depending upon cell location and required function.&amp;nbsp;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2effa7be-7b6d-4b65-bb1f-9858073a20ca">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11691979"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9852567"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d20d5cc3-ee53-4daa-9038-6a37d75f5c56" qual:constant="false" qual:id="v_Tryosine_hydroxylase" qual:maxLevel="1" qual:name="v_Tryosine_hydroxylase"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="font-family: sans-serif; font-size: small; font-weight: bold; line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Tyrosine 3-monooxygenase, UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;strong style="font-family: sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);"&gt;P07101&lt;/strong&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d20d5cc3-ee53-4daa-9038-6a37d75f5c56">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T18:34:56Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17010384"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Adenylate_cyclase"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;\r\n		\r\n	\r\n	\r\n		&lt;/p&gt;&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;\r\n		\r\n	\r\n	\r\n		&lt;/p&gt;&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Adenylate cyclase is activated by\r\ndopamine receptor 1 and not by dopamine receptor 2 [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Adenylate_cyclase_in_v_Dopamine_Receptor_1" qual:qualitativeSpecies="v_Dopamine_Receptor_1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine receptor 1 (DRD1), stimulates adenylate cyclase&amp;nbsp;&lt;/span&gt;[1,3,4]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Adenylate_cyclase_in_v_Dopamine_Receptor_2" qual:qualitativeSpecies="v_Dopamine_Receptor_2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine receptor 2 (DRD2) inhibits adenylate cyclase&amp;nbsp;&lt;/span&gt;[1,2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Adenylate_cyclase_out" qual:qualitativeSpecies="v_Adenylate_cyclase" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Dopamine_Receptor_1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Dopamine_Receptor_2</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_COMT"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;\r\n		\r\n	\r\n	\r\n		&lt;/p&gt;&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Dopamine directly activates COMT [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_COMT_in_v_Dopamine" qual:qualitativeSpecies="v_Dopamine" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine directly activates COMT [1].&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_COMT_out" qual:qualitativeSpecies="v_COMT" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Calcineurin"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;The intracellular\r\ncalcium activates calcineurin [1,2]. &amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Calcineurin_in_v_Calcium" qual:qualitativeSpecies="v_Calcium" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Intracellular calcium activates calcineurin&amp;nbsp;&lt;/span&gt;[1,2].&amp;nbsp;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Calcineurin_out" qual:qualitativeSpecies="v_Calcineurin" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Calcium</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Calcium"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Calcium is activated by either\r\nphospholipase C or glutamate receptor [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Calcium_in_v_Glutamate_Receptor" qual:qualitativeSpecies="v_Glutamate_Receptor" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 15px; background-color: rgb(255, 255, 255);"&gt;The glutamate receptor is activated for calcium entry into the cell [1,4].&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Calcium_in_v_Phospholipase_C" qual:qualitativeSpecies="v_Phospholipase_C" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Phospholipase C elevates the intracellular calcium [1,2].&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Calcium_out" qual:qualitativeSpecies="v_Calcium" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Phospholipase_C</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Glutamate_Receptor</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_DARPP32"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;DARPP32 &amp;nbsp;is activated by protein\r\nkinase A and not by calcineurin [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_DARPP32_in_v_Calcineurin" qual:qualitativeSpecies="v_Calcineurin" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 15px; background-color: rgb(255, 255, 255);"&gt;Calcineurin inhibits DARPP32&amp;nbsp;&lt;/span&gt;[1, 2].&amp;nbsp;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_DARPP32_in_v_Protein_Kinase_A" qual:qualitativeSpecies="v_Protein_Kinase_A" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Protein kinase A activates of DARPP32&amp;nbsp;&lt;/span&gt;[1,2,3].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_DARPP32_out" qual:qualitativeSpecies="v_DARPP32" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Protein_Kinase_A</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Calcineurin</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dopamine"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Tyrosine hydroxylase up-regulates dopamine, and COMT down-regulates dopamine. T&lt;/span&gt;&lt;span style="font-family: AdvTimes; font-size: 10pt;"&gt;yrosine hydroxylase and not COMT activates dopamine [1].&lt;/span&gt;&lt;/p&gt;\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;&amp;nbsp;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Dopamine_in_v_COMT" qual:qualitativeSpecies="v_COMT" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine is catabolized by COMT [1].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Dopamine_in_v_Tryosine_hydroxylase" qual:qualitativeSpecies="v_Tryosine_hydroxylase" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine is synthesized by tyrosine hydroxylase [1].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Dopamine_out" qual:qualitativeSpecies="v_Dopamine" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Tryosine_hydroxylase</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_COMT</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dopamine_Receptor_1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;\r\n		\r\n	\r\n	\r\n		&lt;/p&gt;&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Dopamine directly activates dopamine receptor 1 [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;&lt;div class="page" title="Page 2"&gt;&lt;div class="layoutArea"&gt;&lt;div class="column"&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Dopamine_Receptor_1_in_v_Dopamine" qual:qualitativeSpecies="v_Dopamine" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine binds to the dopamine receptor 1 and stimulates its activity&amp;nbsp;&lt;/span&gt;[1,2,3].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Dopamine_Receptor_1_out" qual:qualitativeSpecies="v_Dopamine_Receptor_1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dopamine_Receptor_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;\r\n		\r\n	\r\n	\r\n		&lt;/p&gt;&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Dopamine directly activates dopamine receptor 2 [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;&lt;div class="page" title="Page 2"&gt;&lt;div class="layoutArea"&gt;&lt;div class="column"&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Dopamine_Receptor_2_in_v_Dopamine" qual:qualitativeSpecies="v_Dopamine" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine also binds to the dopamine receptor 2 and activates it&amp;nbsp;&lt;/span&gt;[1,2].&amp;nbsp;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Dopamine_Receptor_2_out" qual:qualitativeSpecies="v_Dopamine_Receptor_2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Exocytosis"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Presence of packaging proteins causes exocytosis [1].&amp;nbsp;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Exocytosis_in_v_Packaging_Proteins" qual:qualitativeSpecies="v_Packaging_Proteins" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: AdvTimes; font-size: 10pt;"&gt;Activation of the packaging proteins leads to the\r\nevent of exocytosis&amp;nbsp;&lt;/span&gt;[1].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Exocytosis_out" qual:qualitativeSpecies="v_Exocytosis" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Packaging_Proteins</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Glutamate"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Glutamate_out" qual:qualitativeSpecies="v_Glutamate" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Glutamate_Receptor"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;\r\n		\r\n	\r\n	\r\n		&lt;/p&gt;&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;The activation of glutamate receptor, needs\r\nthe presence of both protein kinase A and the ligand,\r\nglutamate therefore, a ??AND?? gate between protein\r\nkinase A and glutamate, ??AND NOT?? protein\r\nphosphatase 1 [1].&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Glutamate_Receptor_in_v_Glutamate" qual:qualitativeSpecies="v_Glutamate" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;In the presence of the ligand glutamate, the glutamate receptor is activated&amp;nbsp;&lt;/span&gt;[1,3]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Glutamate_Receptor_in_v_Protein_Kinase_A" qual:qualitativeSpecies="v_Protein_Kinase_A" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;The glutamate receptor is&amp;nbsp;&lt;span style="color: rgb(79, 79, 79); line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;activated by protein kinase A, in the presence of the ligand glutamate&amp;nbsp;&lt;/span&gt;[1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Glutamate_Receptor_in_v_Protein_Phosphatase_1" qual:qualitativeSpecies="v_Protein_Phosphatase_1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255); font-size: 10pt; font-family: AdvTimes;"&gt;After inhibition of protein phosphatase-1, &lt;/span&gt;&lt;span style="color: rgb(79, 79, 79); line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255); font-family: AdvTimes; font-size: 10pt;"&gt;the glutamate receptor is activated&amp;nbsp;&lt;/span&gt;[1,3].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Glutamate_Receptor_out" qual:qualitativeSpecies="v_Glutamate_Receptor" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><and/><apply><eq/><ci>v_Protein_Kinase_A</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Glutamate</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Protein_Phosphatase_1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Packaging_Proteins"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="color: rgb(79, 79, 79); line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255); font-family: AdvTimes; font-size: 10pt;"&gt;Activation of glutamate receptor results in activation of the packaging proteins&amp;nbsp;&lt;/span&gt;&lt;span style="color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;[1].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Packaging_Proteins_in_v_Glutamate_Receptor" qual:qualitativeSpecies="v_Glutamate_Receptor" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>\r\n		\r\n	\r\n	\r\n		&lt;span style="font-family: AdvTimes; font-size: 10pt;"&gt;Activation of glutamate receptor results in\r\nactivation of the packaging proteins&amp;nbsp;&lt;/span&gt;[1].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Packaging_Proteins_out" qual:qualitativeSpecies="v_Packaging_Proteins" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Glutamate_Receptor</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Phospholipase_C"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;The dopamine receptor 2 directly activates phospholipase C [1].&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Phospholipase_C_in_v_Dopamine_Receptor_2" qual:qualitativeSpecies="v_Dopamine_Receptor_2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Dopamine receptor 2&amp;nbsp;&lt;/span&gt;&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;activates phospholipase C&amp;nbsp;&lt;/span&gt;[1,2].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Phospholipase_C_out" qual:qualitativeSpecies="v_Phospholipase_C" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Dopamine_Receptor_2</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Protein_Kinase_A"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;Adenylate cyclase directly activates protein kinase\r\nA [1]. &amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Protein_Kinase_A_in_v_Adenylate_cyclase" qual:qualitativeSpecies="v_Adenylate_cyclase" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;Adenylate cyclase activates Protein kinase A&lt;/span&gt;[1,2,3].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Protein_Kinase_A_out" qual:qualitativeSpecies="v_Protein_Kinase_A" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Adenylate_cyclase</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Protein_Phosphatase_1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 3"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;span style="font-size: 10.000000pt; font-family: 'AdvTimes'"&gt;DARPP32 inhibits protein phosphatase 1 [1].&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Protein_Phosphatase_1_in_v_DARPP32" qual:qualitativeSpecies="v_DARPP32" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="color: rgb(79, 79, 79); font-family: AdvTimes; font-size: 12.222222328186035px; line-height: 17.98611068725586px; orphans: 3; widows: 3; background-color: rgb(255, 255, 255);"&gt;DARPP32 is an inhibitor of protein phosphatase-1 [1,2,3].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Protein_Phosphatase_1_out" qual:qualitativeSpecies="v_Protein_Phosphatase_1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_DARPP32</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Tryosine_hydroxylase"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Tryosine_hydroxylase_out" qual:qualitativeSpecies="v_Tryosine_hydroxylase" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition></qual:listOfTransitions></model></sbml>

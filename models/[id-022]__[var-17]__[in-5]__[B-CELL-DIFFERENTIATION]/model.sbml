@@ -1,1 +1,549 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_AID" qual:id="v_AID"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ag" qual:id="v_Ag"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_BCR" qual:id="v_BCR"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Bach2" qual:id="v_Bach2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Bcl6" qual:id="v_Bcl6"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Blimp1" qual:id="v_Blimp1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CD40" qual:id="v_CD40"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CD40L" qual:id="v_CD40L"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ERK" qual:id="v_ERK"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL_2" qual:id="v_IL_2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL_21" qual:id="v_IL_21"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL_21R" qual:id="v_IL_21R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL_2R" qual:id="v_IL_2R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL_4" qual:id="v_IL_4"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IL_4R" qual:id="v_IL_4R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Irf4" qual:id="v_Irf4"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_NF_kB" qual:id="v_NF_kB"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Pax5" qual:id="v_Pax5"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT3" qual:id="v_STAT3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT5" qual:id="v_STAT5"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_STAT6" qual:id="v_STAT6"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_XBP1" qual:id="v_XBP1"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_AID"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_AID_in_v_Blimp1" essential="true"/><qual:input qual:qualitativeSpecies="v_NF_kB" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AID_in_v_NF_kB" essential="true"/><qual:input qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_AID_in_v_Pax5" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_AID_in_v_STAT6" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_AID" qual:transitionEffect="assignmentLevel" qual:id="tr_v_AID_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_NF_kB</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ag"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ag" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ag_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_BCR"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Ag" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_BCR_in_v_Ag" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_BCR" qual:transitionEffect="assignmentLevel" qual:id="tr_v_BCR_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Ag</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Bach2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Bach2_in_v_Blimp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Bach2_in_v_Pax5" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Bach2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Bach2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Bcl6"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Bcl6" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Bcl6_in_v_Bcl6" essential="true"/><qual:input qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Bcl6_in_v_Blimp1" essential="true"/><qual:input qual:qualitativeSpecies="v_ERK" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Bcl6_in_v_ERK" essential="true"/><qual:input qual:qualitativeSpecies="v_Irf4" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Bcl6_in_v_Irf4" essential="true"/><qual:input qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Bcl6_in_v_Pax5" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Bcl6_in_v_STAT5" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Bcl6_in_v_STAT6" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Bcl6" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Bcl6_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Blimp1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Bach2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Blimp1_in_v_Bach2" essential="true"/><qual:input qual:qualitativeSpecies="v_Bcl6" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Blimp1_in_v_Bcl6" essential="true"/><qual:input qual:qualitativeSpecies="v_ERK" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Blimp1_in_v_ERK" essential="true"/><qual:input qual:qualitativeSpecies="v_Irf4" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Blimp1_in_v_Irf4" essential="true"/><qual:input qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Blimp1_in_v_Pax5" essential="true"/><qual:input qual:qualitativeSpecies="v_STAT3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Blimp1_in_v_STAT3" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Blimp1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply><apply><or/><apply><or/><apply><not/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CD40"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CD40L" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CD40_in_v_CD40L" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CD40" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CD40_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_CD40L</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CD40L"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CD40L" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CD40L_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_ERK"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_BCR" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ERK_in_v_BCR" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ERK" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ERK_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_BCR</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL_2"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL_2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL_2_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL_21"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL_21" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL_21_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL_21R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL_21" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL_21R_in_v_IL_21" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL_21R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL_21R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_21</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL_2R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL_2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL_2R_in_v_IL_2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL_2R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL_2R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_2</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL_4"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL_4" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL_4_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL_4R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL_4" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IL_4R_in_v_IL_4" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IL_4R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IL_4R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_4</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Irf4"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Bcl6" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Irf4_in_v_Bcl6" essential="true"/><qual:input qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Irf4_in_v_Blimp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Irf4" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Irf4_in_v_Irf4" essential="true"/><qual:input qual:qualitativeSpecies="v_NF_kB" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Irf4_in_v_NF_kB" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Irf4" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Irf4_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_NF_kB</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NF_kB"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CD40" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_NF_kB_in_v_CD40" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_NF_kB" qual:transitionEffect="assignmentLevel" qual:id="tr_v_NF_kB_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_CD40</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Pax5"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Pax5_in_v_Blimp1" essential="true"/><qual:input qual:qualitativeSpecies="v_ERK" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Pax5_in_v_ERK" essential="true"/><qual:input qual:qualitativeSpecies="v_Irf4" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Pax5_in_v_Irf4" essential="true"/><qual:input qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Pax5_in_v_Pax5" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Pax5_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><or/><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL_21R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT3_in_v_IL_21R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_21R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT5"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL_2R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT5_in_v_IL_2R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT5" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT5_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_2R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT6"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_IL_4R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_STAT6_in_v_IL_4R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="assignmentLevel" qual:id="tr_v_STAT6_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_4R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_XBP1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_XBP1_in_v_Blimp1" essential="true"/><qual:input qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_XBP1_in_v_Pax5" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_XBP1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_XBP1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M2394" metaid="_21aa7405-001a-451f-8912-de7f9c933b91" name="B cell differentiation"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">A dynamic model for the regulatory network that controls terminal B cell differentiation</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_21aa7405-001a-451f-8912-de7f9c933b91">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Mendez</vCard:Family>
+	<vCard:Given>Akram</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>akramsharim@gmail.com</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>Universidad Nacional Autónoma de México</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2014-05-12T11:52:07Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-01-27T22:29:04Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:26751566"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_9a285037-a7fd-41f8-9ba6-a6d3be533f6f" qual:constant="false" qual:id="v_AID" qual:maxLevel="1" qual:name="v_AID"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Single-stranded DNA-specific cytidine deaminase. Involved in somatic hypermutation, gene conversion, and class-switch recombination in B-lymphocytes.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9a285037-a7fd-41f8-9ba6-a6d3be533f6f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14581609"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14978013"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19966806"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7e73b4bb-2202-47bf-a0b0-5ef19539e59f" qual:constant="false" qual:id="v_Ag" qual:maxLevel="1" qual:name="v_Ag"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Extracellular antigen</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7e73b4bb-2202-47bf-a0b0-5ef19539e59f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19214191"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f0794b4f-a7db-4075-8123-61a7fd4845b8" qual:constant="false" qual:id="v_BCR" qual:maxLevel="1" qual:name="v_BCR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>B cell receptor</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f0794b4f-a7db-4075-8123-61a7fd4845b8">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19214191"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="be8f76c9-5c82-4e58-8257-f3c42bbf26df" qual:constant="false" qual:id="v_Bach2" qual:maxLevel="1" qual:name="v_Bach2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>BTB and CNC homology 1, basic leucine zipper transcription factor 2.Transcriptional regulator that acts as repressor or activator.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#be8f76c9-5c82-4e58-8257-f3c42bbf26df">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20953163"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17658281"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_72d6bf20-07a5-44d3-bfe3-1029902a9836" qual:constant="false" qual:id="v_Bcl6" qual:maxLevel="1" qual:name="v_Bcl6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>B-cell CLL/lymphoma 6</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_72d6bf20-07a5-44d3-bfe3-1029902a9836">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:24362533"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15711548"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20547840"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f8cf61bf-c99c-4af7-87c2-261e185efb4f" qual:constant="false" qual:id="v_Blimp1" qual:maxLevel="1" qual:name="v_Blimp1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PR domain containing 1, with ZNF domain. Transcriptional repressor, drives the maturation of B-lymphocytes into Ig secreting cells.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f8cf61bf-c99c-4af7-87c2-261e185efb4f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14563324"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16339522"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9649500"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:24159173"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20064451"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="cc6656ef-beed-4929-9a53-3aa903a359fe" qual:constant="false" qual:id="v_CD40" qual:maxLevel="1" qual:name="v_CD40"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Costimulatory receptor expressed on B cell surface. Mediates the direct contact between B and T cells.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#cc6656ef-beed-4929-9a53-3aa903a359fe">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17785208"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_35658ab2-1f4f-47eb-9a48-9a6212a4a112" qual:constant="false" qual:id="v_CD40L" qual:maxLevel="1" qual:name="v_CD40L"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>CD40 ligand</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_35658ab2-1f4f-47eb-9a48-9a6212a4a112">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17785208"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="aef69218-dfe6-4024-856b-6257023f04a1" qual:constant="false" qual:id="v_ERK" qual:maxLevel="1" qual:name="v_ERK"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Serine/threonine kinase which acts as an essential component of the MAP kinase signal transduction pathway.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#aef69218-dfe6-4024-856b-6257023f04a1">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:22593617"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9649500"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:21505187"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1a9b1a80-ad72-456b-9c3c-282391c608fe" qual:constant="false" qual:id="v_IL_2" qual:maxLevel="1" qual:name="v_IL_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin-2. Produced by T cells. Involved in Germinal Center maintenance and cell proliferation.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1a9b1a80-ad72-456b-9c3c-282391c608fe">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:24600453"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1a0f91d4-8ea5-4cf1-be53-0c2097269701" qual:constant="false" qual:id="v_IL_21" qual:maxLevel="1" qual:name="v_IL_21"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 21, produced by T cells. Promotes terminal B cell differentiation to plasma cells.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1a0f91d4-8ea5-4cf1-be53-0c2097269701">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20142429"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20142430"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:21169545"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_28e48483-bdb3-4495-8555-1e6928672666" qual:constant="false" qual:id="v_IL_21R" qual:maxLevel="1" qual:name="v_IL_21R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 21 receptor.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_28e48483-bdb3-4495-8555-1e6928672666">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20142429"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20142430"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:21169545"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4d37a032-52f8-49d8-a4b7-7bb56b1f4acb" qual:constant="false" qual:id="v_IL_2R" qual:maxLevel="1" qual:name="v_IL_2R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 2 receptor</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4d37a032-52f8-49d8-a4b7-7bb56b1f4acb">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:24600453"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f3ecd915-3c19-4b89-9af2-ac91e265b76c" qual:constant="false" qual:id="v_IL_4" qual:maxLevel="1" qual:name="v_IL_4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 4, produced by T cells</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f3ecd915-3c19-4b89-9af2-ac91e265b76c">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:24600453"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2d2739ed-1da0-4053-9ed6-7259137a4803" qual:constant="false" qual:id="v_IL_4R" qual:maxLevel="1" qual:name="v_IL_4R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interleukin 4 receptor</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2d2739ed-1da0-4053-9ed6-7259137a4803">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:24600453"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f675c815-9bdf-4bb1-92dd-1e08e092ec5b" qual:constant="false" qual:id="v_Irf4" qual:maxLevel="1" qual:name="v_Irf4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Interferon regulatory factor 4.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f675c815-9bdf-4bb1-92dd-1e08e092ec5b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18568025"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19345119"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17785208"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16919487"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b5e8cd86-e432-46f2-a745-4ba472cee84a" qual:constant="false" qual:id="v_NF_kB" qual:maxLevel="1" qual:name="v_NF_kB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Transcription factor involved in signal transduction.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b5e8cd86-e432-46f2-a745-4ba472cee84a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17785208"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b3fbb6d0-caec-42ed-bdbc-d4dbed7e3363" qual:constant="false" qual:id="v_Pax5" qual:maxLevel="1" qual:name="v_Pax5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Paired box protein Pax-5. Transcription factor, plays a key role in B cell differentiation.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b3fbb6d0-caec-42ed-bdbc-d4dbed7e3363">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17682124"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:22593617"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12052884"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="cf9846b5-25f7-4b4c-9884-cc828ed9d102" qual:constant="false" qual:id="v_STAT3" qual:maxLevel="1" qual:name="v_STAT3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 3</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#cf9846b5-25f7-4b4c-9884-cc828ed9d102">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20142429"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:20142430"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:21169545"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9a0cbb22-d96f-4941-859f-a0653301706c" qual:constant="false" qual:id="v_STAT5" qual:maxLevel="1" qual:name="v_STAT5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 5</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9a0cbb22-d96f-4941-859f-a0653301706c">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15711548"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_267ed8f7-4add-41e1-a107-fb7858ef7f86" qual:constant="false" qual:id="v_STAT6" qual:maxLevel="1" qual:name="v_STAT6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Signal transducer and activator of transcription 6</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_267ed8f7-4add-41e1-a107-fb7858ef7f86">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14978013"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_15fab437-4960-4105-a387-75c9b6624a16" qual:constant="false" qual:id="v_XBP1" qual:maxLevel="1" qual:name="v_XBP1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>X-box-binding protein 1. Functions as a transcription factor during endoplasmic reticulum stress by regulating the unfolded protein response. Involved in antibody production by plasma cells.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_15fab437-4960-4105-a387-75c9b6624a16">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T20:08:40Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19752183"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_AID"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>AID node is positively regulated by the presence of Pax5 in response to CD40 and IL-4 signals, transduced by NF-kappaB and STAT6 respectively. AID is active only if its inhibitor Blimp1 is absent.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_AID_in_v_Blimp1" qual:qualitativeSpecies="v_Blimp1" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_AID_in_v_NF_kB" qual:qualitativeSpecies="v_NF_kB" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_AID_in_v_Pax5" qual:qualitativeSpecies="v_Pax5" qual:sign="unknown" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_AID_in_v_STAT6" qual:qualitativeSpecies="v_STAT6" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_AID_out" qual:qualitativeSpecies="v_AID" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_NF_kB</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ag"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Ag_out" qual:qualitativeSpecies="v_Ag" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_BCR"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>BCR is activated and translocated by the presence of extracellular antigen inducing a intracellular signaling response</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_BCR_in_v_Ag" qual:qualitativeSpecies="v_Ag" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_BCR_out" qual:qualitativeSpecies="v_BCR" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Ag</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Bach2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Bach2 node is activated if its positive regulator Pax5 is active and the suppressor Blimp1 is absent.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Bach2_in_v_Blimp1" qual:qualitativeSpecies="v_Blimp1" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bach2_in_v_Pax5" qual:qualitativeSpecies="v_Pax5" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Bach2_out" qual:qualitativeSpecies="v_Bach2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Bcl6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The node Bcl6 is induced in response to IL-2 and IL-4, transduced by STAT5 and STAT6 respectively. Its activation depends on the presence of Pax5, and on the mechanisms maintaining its own expression. Bcl6 node is repressed if either the nodes Blimp1, Irf4 or ERK are active.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_Bcl6" qual:qualitativeSpecies="v_Bcl6" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_Blimp1" qual:qualitativeSpecies="v_Blimp1" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_ERK" qual:qualitativeSpecies="v_ERK" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_Irf4" qual:qualitativeSpecies="v_Irf4" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_Pax5" qual:qualitativeSpecies="v_Pax5" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_STAT5" qual:qualitativeSpecies="v_STAT5" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Bcl6_in_v_STAT6" qual:qualitativeSpecies="v_STAT6" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Bcl6_out" qual:qualitativeSpecies="v_Bcl6" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT5</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_STAT6</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Blimp1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Blimp1 is activated by Irf4 if all its inhibitors, Pax5, Bcl6 and Bach2 are inactive. Blimp1 is induced by Ag and IL-21 which are transduced by ERK and STAT3, respectively.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Blimp1_in_v_Bach2" qual:qualitativeSpecies="v_Bach2" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Blimp1_in_v_Bcl6" qual:qualitativeSpecies="v_Bcl6" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Blimp1_in_v_ERK" qual:qualitativeSpecies="v_ERK" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Blimp1_in_v_Irf4" qual:qualitativeSpecies="v_Irf4" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Blimp1_in_v_Pax5" qual:qualitativeSpecies="v_Pax5" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Blimp1_in_v_STAT3" qual:qualitativeSpecies="v_STAT3" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Blimp1_out" qual:qualitativeSpecies="v_Blimp1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_STAT3</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply><apply><or/><apply><or/><apply><not/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_Bach2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CD40"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The CD40 node is activated by the input node CD40L simulating the direct contact of B with T cells mediated by the union of the CD40 receptor with its ligand CD40L.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CD40_in_v_CD40L" qual:qualitativeSpecies="v_CD40L" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CD40_out" qual:qualitativeSpecies="v_CD40" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_CD40L</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CD40L"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_CD40L_out" qual:qualitativeSpecies="v_CD40L" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_ERK"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>BCR cross-linking promotes ERK activation after Ag stimulation.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ERK_in_v_BCR" qual:qualitativeSpecies="v_BCR" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ERK_out" qual:qualitativeSpecies="v_ERK" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_BCR</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL_2"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_IL_2_out" qual:qualitativeSpecies="v_IL_2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL_21"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_IL_21_out" qual:qualitativeSpecies="v_IL_21" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL_21R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The IL-21R receptor is induced by IL-21, a signal required for differentiation toward plasma cells.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL_21R_in_v_IL_21" qual:qualitativeSpecies="v_IL_21" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL_21R_out" qual:qualitativeSpecies="v_IL_21R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_21</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL_2R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The IL-2R node is induced by the input node IL-2, simulating the activation of the IL-2R receptor by IL-2 stimulation, a signal involved in differentiation of germinal center B cells.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL_2R_in_v_IL_2" qual:qualitativeSpecies="v_IL_2" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL_2R_out" qual:qualitativeSpecies="v_IL_2R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_2</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IL_4"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_IL_4_out" qual:qualitativeSpecies="v_IL_4" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_IL_4R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The IL-4 input node induces the IL-4R node simulating the activation of the IL-4R receptor activation by the cytokine IL-4 required for GC differentiation.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IL_4R_in_v_IL_4" qual:qualitativeSpecies="v_IL_4" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IL_4R_out" qual:qualitativeSpecies="v_IL_4R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_4</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Irf4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Irf4 is induced in response to CD40L signals, transduced by the node NF-kappaB. Irf4 regulates its own activation and is positively regulated by Blimp1 if its inhibitor Bcl6 is off.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Irf4_in_v_Bcl6" qual:qualitativeSpecies="v_Bcl6" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Irf4_in_v_Blimp1" qual:qualitativeSpecies="v_Blimp1" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Irf4_in_v_Irf4" qual:qualitativeSpecies="v_Irf4" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Irf4_in_v_NF_kB" qual:qualitativeSpecies="v_NF_kB" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Irf4_out" qual:qualitativeSpecies="v_Irf4" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_NF_kB</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Bcl6</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_NF_kB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Activation of the CD40 receptor promotes the activation of the transcription factor NF-$\\kappa$B in response to CD40L stimulation.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_NF_kB_in_v_CD40" qual:qualitativeSpecies="v_CD40" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_NF_kB_out" qual:qualitativeSpecies="v_NF_kB" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_CD40</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Pax5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Pax5 is maintained active by low levels of Irf4 and possibly by a positive regulatory circuit with Ebf1 that plays a key role during early B cell differentiation, included as a positive autoregulatory interaction. Pax5 is inhibited if Blimp1 or ERK are present.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Pax5_in_v_Blimp1" qual:qualitativeSpecies="v_Blimp1" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Pax5_in_v_ERK" qual:qualitativeSpecies="v_ERK" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Pax5_in_v_Irf4" qual:qualitativeSpecies="v_Irf4" qual:sign="negative" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_Pax5_in_v_Pax5" qual:qualitativeSpecies="v_Pax5" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Pax5_out" qual:qualitativeSpecies="v_Pax5" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><and/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply><apply><or/><apply><not/><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply><apply><not/><apply><or/><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ERK</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Irf4</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>IL-21 signals are transduced by STAT3, represented in the model as a positive interaction of the IL-21R receptor with STAT3.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT3_in_v_IL_21R" qual:qualitativeSpecies="v_IL_21R" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT3_out" qual:qualitativeSpecies="v_STAT3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_21R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT5"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Activation of the IL-2R receptor by IL-2 induces STAT5 activation.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT5_in_v_IL_2R" qual:qualitativeSpecies="v_IL_2R" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT5_out" qual:qualitativeSpecies="v_STAT5" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_2R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_STAT6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Activation of the IL-4R receptor induces STAT6 in response to IL-4 stimulation.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_STAT6_in_v_IL_4R" qual:qualitativeSpecies="v_IL_4R" qual:sign="positive" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_STAT6_out" qual:qualitativeSpecies="v_STAT6" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_IL_4R</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_XBP1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>XBP1 is activated by Blimp1 if the suppressor Pax5 is absent.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_XBP1_in_v_Blimp1" qual:qualitativeSpecies="v_Blimp1" qual:sign="positive" qual:transitionEffect="none"/><qual:input essential="true" qual:id="tr_v_XBP1_in_v_Pax5" qual:qualitativeSpecies="v_Pax5" qual:sign="negative" qual:transitionEffect="none"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_XBP1_out" qual:qualitativeSpecies="v_XBP1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Blimp1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Pax5</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

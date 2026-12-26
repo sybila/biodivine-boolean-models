@@ -1,1 +1,809 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Akt1" qual:id="v_Akt1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CDK2" qual:id="v_CDK2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CDK4" qual:id="v_CDK4"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CDK6" qual:id="v_CDK6"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CycD1" qual:id="v_CycD1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_CycE1" qual:id="v_CycE1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_EGF" qual:id="v_EGF"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ERa" qual:id="v_ERa"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ErbB1" qual:id="v_ErbB1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ErbB1_2" qual:id="v_ErbB1_2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ErbB1_3" qual:id="v_ErbB1_3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ErbB2" qual:id="v_ErbB2"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ErbB2_3" qual:id="v_ErbB2_3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_ErbB3" qual:id="v_ErbB3"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_IGF1R" qual:id="v_IGF1R"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_MEK1" qual:id="v_MEK1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_cMYC" qual:id="v_cMYC"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_p21" qual:id="v_p21"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_p27" qual:id="v_p27"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_pRB" qual:id="v_pRB"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Akt1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ErbB1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Akt1_in_v_ErbB1" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB1_2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Akt1_in_v_ErbB1_2" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB1_3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Akt1_in_v_ErbB1_3" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB2_3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Akt1_in_v_ErbB2_3" essential="true"/><qual:input qual:qualitativeSpecies="v_IGF1R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Akt1_in_v_IGF1R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Akt1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_IGF1R</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1_2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1_3</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CycE1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDK2_in_v_CycE1" essential="true"/><qual:input qual:qualitativeSpecies="v_p21" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDK2_in_v_p21" essential="true"/><qual:input qual:qualitativeSpecies="v_p27" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDK2_in_v_p27" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CDK2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CDK2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CycE1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_p21</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_p27</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK4"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CycD1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDK4_in_v_CycD1" essential="true"/><qual:input qual:qualitativeSpecies="v_p21" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDK4_in_v_p21" essential="true"/><qual:input qual:qualitativeSpecies="v_p27" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_CDK4_in_v_p27" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CDK4" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CDK4_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CycD1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_p21</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_p27</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK6"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CycD1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CDK6_in_v_CycD1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CDK6" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CDK6_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_CycD1</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CycD1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CycD1_in_v_Akt1" essential="true"/><qual:input qual:qualitativeSpecies="v_ERa" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CycD1_in_v_ERa" essential="true"/><qual:input qual:qualitativeSpecies="v_MEK1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CycD1_in_v_MEK1" essential="true"/><qual:input qual:qualitativeSpecies="v_cMYC" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CycD1_in_v_cMYC" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CycD1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CycD1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_MEK1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CycE1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_cMYC" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_CycE1_in_v_cMYC" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_CycE1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_CycE1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_EGF"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_EGF" qual:transitionEffect="assignmentLevel" qual:id="tr_v_EGF_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_ERa"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ERa_in_v_Akt1" essential="true"/><qual:input qual:qualitativeSpecies="v_MEK1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ERa_in_v_MEK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ERa" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ERa_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MEK1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_EGF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB1_in_v_EGF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ErbB1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ErbB1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_EGF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB1_2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ErbB1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB1_2_in_v_ErbB1" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB1_2_in_v_ErbB2" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ErbB1_2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ErbB1_2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB2</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB1_3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ErbB1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB1_3_in_v_ErbB1" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB1_3_in_v_ErbB3" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ErbB1_3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ErbB1_3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB3</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB2"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_EGF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB2_in_v_EGF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ErbB2" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ErbB2_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_EGF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB2_3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ErbB2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB2_3_in_v_ErbB2" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB2_3_in_v_ErbB3" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ErbB2_3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ErbB2_3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ErbB2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB3</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB3"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_EGF" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_ErbB3_in_v_EGF" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_ErbB3" qual:transitionEffect="assignmentLevel" qual:id="tr_v_ErbB3_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_EGF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IGF1R"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IGF1R_in_v_Akt1" essential="true"/><qual:input qual:qualitativeSpecies="v_ERa" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_IGF1R_in_v_ERa" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB2_3" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_IGF1R_in_v_ErbB2_3" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_IGF1R" qual:transitionEffect="assignmentLevel" qual:id="tr_v_IGF1R_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MEK1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_ErbB1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEK1_in_v_ErbB1" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB1_2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEK1_in_v_ErbB1_2" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB1_3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEK1_in_v_ErbB1_3" essential="true"/><qual:input qual:qualitativeSpecies="v_ErbB2_3" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEK1_in_v_ErbB2_3" essential="true"/><qual:input qual:qualitativeSpecies="v_IGF1R" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_MEK1_in_v_IGF1R" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_MEK1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_MEK1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB1_2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_IGF1R</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1_3</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_cMYC"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_cMYC_in_v_Akt1" essential="true"/><qual:input qual:qualitativeSpecies="v_ERa" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_cMYC_in_v_ERa" essential="true"/><qual:input qual:qualitativeSpecies="v_MEK1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_cMYC_in_v_MEK1" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_cMYC" qual:transitionEffect="assignmentLevel" qual:id="tr_v_cMYC_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><eq/><ci>v_MEK1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_p21"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p21_in_v_Akt1" essential="true"/><qual:input qual:qualitativeSpecies="v_CDK4" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p21_in_v_CDK4" essential="true"/><qual:input qual:qualitativeSpecies="v_ERa" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_p21_in_v_ERa" essential="true"/><qual:input qual:qualitativeSpecies="v_cMYC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p21_in_v_cMYC" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_p21" qual:transitionEffect="assignmentLevel" qual:id="tr_v_p21_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_p27"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p27_in_v_Akt1" essential="true"/><qual:input qual:qualitativeSpecies="v_CDK2" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p27_in_v_CDK2" essential="true"/><qual:input qual:qualitativeSpecies="v_CDK4" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p27_in_v_CDK4" essential="true"/><qual:input qual:qualitativeSpecies="v_ERa" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_p27_in_v_ERa" essential="true"/><qual:input qual:qualitativeSpecies="v_cMYC" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_p27_in_v_cMYC" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_p27" qual:transitionEffect="assignmentLevel" qual:id="tr_v_p27_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_CDK2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_pRB"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_CDK2" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_pRB_in_v_CDK2" essential="false"/><qual:input qual:qualitativeSpecies="v_CDK4" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_pRB_in_v_CDK4" essential="true"/><qual:input qual:qualitativeSpecies="v_CDK6" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_pRB_in_v_CDK6" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_pRB" qual:transitionEffect="assignmentLevel" qual:id="tr_v_pRB_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK6</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_CDK2</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_CDK6</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M1607" metaid="b9e2976c-7a71-4b9a-b0de-0732831becf7" name="Mammalian Cell Cycle"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">BACKGROUND: In breast cancer, overexpression of the transmembrane tyrosine kinase ERBB2 is an adverse prognostic marker, and occurs in almost 30% of the patients. For therapeutic intervention, ERBB2 is targeted by monoclonal antibody trastuzumab in adjuvant settings; however, de novo resistance to this antibody is still a serious issue, requiring the identification of additional targets to overcome resistance. In this study, we have combined computational simulations, experimental testing of simulation results, and finally reverse engineering of a protein interaction network to define potential therapeutic strategies for de novo trastuzumab resistant breast cancer. RESULTS: First, we employed Boolean logic to model regulatory interactions and simulated single and multiple protein loss-of-functions. Then, our simulation results were tested experimentally by producing single and double knockdowns of the network components and measuring their effects on G1/S transition during cell cycle progression. Combinatorial targeting of ERBB2 and EGFR did not affect the response to trastuzumab in de novo resistant cells, which might be due to decoupling of receptor activation and cell cycle progression. Furthermore, examination of c-MYC in resistant as well as in sensitive cell lines, using a specific chemical inhibitor of c-MYC (alone or in combination with trastuzumab), demonstrated that both trastuzumab sensitive and resistant cells responded to c-MYC perturbation. CONCLUSION: In this study, we connected ERBB signaling with G1/S transition of the cell cycle via two major cell signaling pathways and two key transcription factors, to model an interaction network that allows for the identification of novel targets in the treatment of trastuzumab resistant breast cancer. Applying this new strategy, we found that, in contrast to trastuzumab sensitive breast cancer cells, combinatorial targeting of ERBB receptors or of key signaling intermediates does not have potential for treatment of de novo trastuzumab resistant cells. Instead, c-MYC was identified as a novel potential target protein in breast cancer cells.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#b9e2976c-7a71-4b9a-b0de-0732831becf7">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Helikar</vCard:Family>
+	<vCard:Given>Tomas</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>thelika@unmc.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska - Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2011-10-19T10:49:22Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2018-06-07T11:22:45Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_273f7bf4-b917-4c95-a2b7-52493fe58685" qual:constant="false" qual:id="v_Akt1" qual:maxLevel="1" qual:name="v_Akt1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;v-akt murine thymoma viral oncogene homolog 1 [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P31749" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P31749&lt;/a&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;span class="highlight" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/207" ref="ordinalpos=1&amp;amp;ncbi_uid=207&amp;amp;link_uid=207" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;AKT1&lt;/a&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;NCBI ID:&amp;nbsp;&lt;span style="background-color: rgb(255, 255, 255); line-height: 16.19982147216797px;"&gt;207&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_273f7bf4-b917-4c95-a2b7-52493fe58685">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16707444"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15004527"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_454502f0-6ed4-48d2-947f-88765bd47199" qual:constant="false" qual:id="v_CDK2" qual:maxLevel="1" qual:name="v_CDK2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span style="line-height: 19.999780654907227px; font-size: 13.333333969116211px; background-color: rgb(255, 255, 255);"&gt;Cyclin-dependent kinase 2 [&lt;/span&gt;&lt;em style="line-height: 19.999780654907227px; font-size: 13.333333969116211px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 19.999780654907227px; font-size: 13.333333969116211px; background-color: rgb(255, 255, 255);"&gt;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div style="line-height: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P24941" style="font-size: small; text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P24941&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: normal;"&gt;&lt;font face="Georgia"&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/1017" ref="ordinalpos=1&amp;amp;ncbi_uid=1017&amp;amp;link_uid=1017" style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;CDK2&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;NCBI Gene ID: 1017&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_454502f0-6ed4-48d2-947f-88765bd47199">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7739542"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9699870"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10908655"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7eb4d4a0-2f97-4aa4-ad41-6133e4b06ca9" qual:constant="false" qual:id="v_CDK4" qual:maxLevel="1" qual:name="v_CDK4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Cyclin-dependent kinase 4 [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P11802" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P11802&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/1019" ref="ordinalpos=1&amp;amp;ncbi_uid=1019&amp;amp;link_uid=1019" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;CDK4&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI ID: 1019&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7eb4d4a0-2f97-4aa4-ad41-6133e4b06ca9">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10908655"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9442875"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7626805"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_95bde832-84aa-4d09-9ffa-f4454c84f5fb" qual:constant="false" qual:id="v_CDK6" qual:maxLevel="1" qual:name="v_CDK6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;cyclin-dependent kinase 6 [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div style="line-height: normal;"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/Q00534" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;Q00534&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: normal;"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/1021" ref="ordinalpos=1&amp;amp;ncbi_uid=1021&amp;amp;link_uid=1021" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;CDK6&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI Gene ID: 1021&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_95bde832-84aa-4d09-9ffa-f4454c84f5fb">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12814432"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_7ece617c-ebf9-4ccb-bbd5-c4a258696ba8" qual:constant="false" qual:id="v_CycD1" qual:maxLevel="1" qual:name="v_CycD1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span class="highlight" style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;Cyclin&lt;/span&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;D1 [&lt;/span&gt;&lt;em style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;Homo&amp;nbsp;&lt;/span&gt;sapiens&lt;/em&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P24385" style="font-size: small; text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P24385&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/595" ref="ordinalpos=6&amp;amp;ncbi_uid=595&amp;amp;link_uid=595" style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;CCND1&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="font-size: 13.333333969116211px; line-height: 19.999780654907227px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;NCBI Gene ID: 595&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_7ece617c-ebf9-4ccb-bbd5-c4a258696ba8">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9337851"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10927622"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10819505"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11986316"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_8579e9dd-1d04-4840-91a0-7527fab18f62" qual:constant="false" qual:id="v_CycE1" qual:maxLevel="1" qual:name="v_CycE1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Cyclin&amp;nbsp;&lt;/span&gt;&lt;span class="highlight" style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;E1&lt;/span&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;[&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P24864" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P24864&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/898" ref="ordinalpos=1&amp;amp;ncbi_uid=898&amp;amp;link_uid=898" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;CCNE1&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI Gene ID: 898&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_8579e9dd-1d04-4840-91a0-7527fab18f62">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10819505"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_627994d8-d521-4b55-818b-ad29788a4901" qual:constant="false" qual:id="v_EGF" qual:maxLevel="1" qual:name="v_EGF"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font size="2" face="Georgia"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;em&gt;Epidermal growth factor&lt;/em&gt;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;UniProt ID:&amp;nbsp;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P01133&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: EGF&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;Gene ID: 1950&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_627994d8-d521-4b55-818b-ad29788a4901">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_909ddcd1-b53e-4e28-88fd-9e0fc9c7c8a3" qual:constant="false" qual:id="v_ERa" qual:maxLevel="1" qual:name="v_ERa"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Estrogen receptor 1 [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;Homo sapiens&lt;/span&gt;&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/Q9UKM7" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;Q9UKM7&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/2099" ref="ordinalpos=1&amp;amp;ncbi_uid=2099&amp;amp;link_uid=2099" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;ESR1&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI Gene ID: 2099&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_909ddcd1-b53e-4e28-88fd-9e0fc9c7c8a3">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11108261"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9407076"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f9747660-cef5-47a6-8909-3500f5577938" qual:constant="false" qual:id="v_ErbB1" qual:maxLevel="1" qual:name="v_ErbB1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;Epidermal growth factor receptor&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255);"&gt;P00533&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: EGFR&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px; background-color: rgb(255, 255, 255);"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="background-color: rgb(255, 255, 255); line-height: 18.88888931274414px;"&gt;1956&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f9747660-cef5-47a6-8909-3500f5577938">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_54a4ee6c-7230-4164-82d6-eff0f4bd1add" qual:constant="false" qual:id="v_ErbB1_2" qual:maxLevel="1" qual:name="v_ErbB1_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;p&gt;&lt;font face="Georgia" size="2"&gt;Heterodimer composed of ErbB1-and ErbB2-receptor:&lt;/font&gt;&lt;/p&gt;&lt;p style="orphans: 3; widows: 3; line-height: 1.5em; margin: 0.4em 0px 0.5em; background-color: rgb(255, 255, 255);"&gt;&lt;span id="parentSpecies:viewSpeciesDescription"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Epidermal growth factor receptor&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;P00533&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: EGFR&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 18.88888931274414px;"&gt;1956&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Receptor tyrosine-protein kinase erbB-2&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;P04626&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: ERBB2&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 18.88888931274414px;"&gt;2064&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 18.88888931274414px;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_54a4ee6c-7230-4164-82d6-eff0f4bd1add">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11336639"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2b0a7225-73a2-439c-81fa-9f7dc9fa5fcb" qual:constant="false" qual:id="v_ErbB1_3" qual:maxLevel="1" qual:name="v_ErbB1_3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;p&gt;&lt;font face="Georgia" size="2"&gt;Heterodimer composed of ErbB1-and ErbB3-receptor:&amp;nbsp;&lt;/font&gt;&lt;/p&gt;&lt;p style="orphans: 3; widows: 3; line-height: 1.5em; margin: 0.4em 0px 0.5em; background-color: rgb(255, 255, 255);"&gt;&lt;span id="parentSpecies:viewSpeciesDescription"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Epidermal growth factor receptor&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;P00533&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: EGFR&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 18.88888931274414px;"&gt;1956&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Receptor tyrosine-protein kinase erbB-3&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: normal;"&gt;P21860&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: ERBB3&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 16.78819465637207px; white-space: nowrap;"&gt;2065&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16.78819465637207px; white-space: nowrap;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2b0a7225-73a2-439c-81fa-9f7dc9fa5fcb">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11336639"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c9bffbdc-78a0-45db-9581-0ee9783536e6" qual:constant="false" qual:id="v_ErbB2" qual:maxLevel="1" qual:name="v_ErbB2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div style="color: rgb(79, 79, 79); line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="section"&gt;\r\n				&lt;div class="layoutArea"&gt;\r\n					&lt;div class="column"&gt;\r\n						&lt;p&gt;&lt;font face="Georgia" size="2"&gt;v-erb-b2 erythroblastic\r\nleukemia viral oncogene\r\nhomolog 2,\r\nneuro/glioblastoma derived\r\noncogene homolog (avian)&amp;nbsp;&lt;/font&gt;&lt;/p&gt;\r\n					&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;&lt;/div&gt;&lt;div style="color: rgb(79, 79, 79); line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Receptor tyrosine-protein kinase erbB-2&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="color: rgb(79, 79, 79); line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;P04626&lt;/font&gt;&lt;/div&gt;&lt;div style="color: rgb(79, 79, 79); line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: ERBB2&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="color: rgb(79, 79, 79); line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 18.88888931274414px;"&gt;2064&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c9bffbdc-78a0-45db-9581-0ee9783536e6">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_0437caa7-2827-4a84-bff2-d0da8bb953e1" qual:constant="false" qual:id="v_ErbB2_3" qual:maxLevel="1" qual:name="v_ErbB2_3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;p style="orphans: 3; widows: 3; line-height: 1.5em; margin: 0.4em 0px 0.5em; color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 11.818181991577148px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;Heterodimer composed of ErbB1-and ErbB2-receptor:&amp;nbsp;&lt;/font&gt;&lt;/p&gt;&lt;p style="orphans: 3; widows: 3; line-height: 1.5em; margin: 0.4em 0px 0.5em; color: rgb(79, 79, 79); font-family: Arial, sans-serif; font-size: 11.818181991577148px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="font-family: Georgia; font-size: small; line-height: 16px;"&gt;Receptor tyrosine-protein kinase erbB-2&lt;/span&gt;&lt;/p&gt;&lt;div style="font-size: 11.818181991577148px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;P04626&lt;/font&gt;&lt;/div&gt;&lt;div style="font-size: 11.818181991577148px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: ERBB2&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="font-size: 11.818181991577148px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 18.88888931274414px;"&gt;2064&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="font-size: 11.818181991577148px; color: rgb(79, 79, 79); font-family: Arial, sans-serif; line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;div&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Receptor tyrosine-protein kinase erbB-3&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: normal;"&gt;P21860&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: ERBB3&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 16.78819465637207px; white-space: nowrap;"&gt;2065&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16.78819465637207px; white-space: nowrap;"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_0437caa7-2827-4a84-bff2-d0da8bb953e1">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11336639"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4245d947-3172-4b05-981c-dbafec734675" qual:constant="false" qual:id="v_ErbB3" qual:maxLevel="1" qual:name="v_ErbB3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;\r\n		\r\n	\r\n	\r\n		&lt;div class="page" title="Page 2"&gt;\r\n			&lt;div class="section"&gt;\r\n				&lt;div class="layoutArea"&gt;\r\n					&lt;div class="column"&gt;\r\n						&lt;p&gt;&lt;font face="Georgia" size="2"&gt;v-erb-b2 erythroblastic\r\nleukemia viral oncogene\r\nhomolog 3 (avian)&amp;nbsp;&lt;/font&gt;&lt;/p&gt;\r\n					&lt;/div&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Receptor tyrosine-protein kinase erbB-3&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: normal;"&gt;P21860&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;span style="line-height: 16px;"&gt;&lt;font face="Georgia" size="2"&gt;Gene Name: ERBB3&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="line-height: 14.389204025268555px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 16px;"&gt;Gene ID:&amp;nbsp;&lt;/span&gt;&lt;span style="line-height: 16.78819465637207px; white-space: nowrap;"&gt;2065&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4245d947-3172-4b05-981c-dbafec734675">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12853564"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_4ecf51a2-69de-41c9-b7b3-f301ec05564f" qual:constant="false" qual:id="v_IGF1R" qual:maxLevel="1" qual:name="v_IGF1R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Insulin-like growth factor 1 receptor [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&amp;nbsp;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P08069" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P08069&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/3480" ref="ordinalpos=1&amp;amp;ncbi_uid=3480&amp;amp;link_uid=3480" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;&lt;span class="highlight"&gt;IGF1R&lt;/span&gt;&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI Gene ID: 3480&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_4ecf51a2-69de-41c9-b7b3-f301ec05564f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11212254"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12839972"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12554774"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11479214"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c2981d7b-f87f-4f71-b582-09a301fd4f64" qual:constant="false" qual:id="v_MEK1" qual:maxLevel="1" qual:name="v_MEK1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;&lt;span style="font-size: 13px; line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Mitogen-activated protein kinase kinase 1 [&lt;/span&gt;&lt;em style="font-size: 13px; line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="font-size: 13px; line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="font-size: 13px; line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/Q02750" style="text-decoration: none; font-size: small; background-color: rgb(255, 255, 255);"&gt;Q02750&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia"&gt;&lt;span style="font-size: 13px; line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/5604" ref="ordinalpos=12&amp;amp;ncbi_uid=5604&amp;amp;link_uid=5604" style="color: rgb(100, 42, 143); font-size: 13px; line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;MAP2K1&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="font-size: 13px; line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia"&gt;Gene ID:5604&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c2981d7b-f87f-4f71-b582-09a301fd4f64">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16707444"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15004527"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b038a87e-368d-4be2-b219-e52bb23c4d4c" qual:constant="false" qual:id="v_cMYC" qual:maxLevel="1" qual:name="v_cMYC"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>\r\n	\r\n	\r\n		&lt;div class="page" title="Page 1"&gt;\r\n			&lt;div class="layoutArea"&gt;\r\n				&lt;div class="column"&gt;\r\n					&lt;p&gt;&lt;font face="Georgia" size="2"&gt;v-myc myelocytomatosis viral\r\noncogene homolog&lt;/font&gt;&lt;/p&gt;&lt;p&gt;&lt;font face="Georgia" size="2"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P01106" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P01106&lt;/a&gt;&lt;/font&gt;&lt;/p&gt;&lt;p&gt;&lt;font face="Georgia" size="2"&gt;Gene Name:&amp;nbsp;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/4609" ref="ordinalpos=2&amp;amp;ncbi_uid=4609&amp;amp;link_uid=4609" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;MYC&lt;/a&gt;&lt;/font&gt;&lt;/p&gt;&lt;p&gt;&lt;font face="Georgia" size="2"&gt;&lt;font size="2"&gt;Gene ID:&amp;nbsp;&lt;/font&gt;&lt;span style="background-color: rgb(255, 255, 255); line-height: 18.88888931274414px;"&gt;4609&lt;/span&gt;&lt;/font&gt;&lt;/p&gt;\r\n				&lt;/div&gt;\r\n			&lt;/div&gt;\r\n		&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b038a87e-368d-4be2-b219-e52bb23c4d4c">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10037749"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:10819505"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11018017"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_702bb5f3-5a40-48b0-b643-33ea6e22d4ca" qual:constant="false" qual:id="v_p21" qual:maxLevel="1" qual:name="v_p21"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Cyclin-dependent kinase inhibitor 1A (&lt;/span&gt;&lt;span class="highlight" style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;p21&lt;/span&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;, Cip1) [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/Q9H633" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;Q9H633&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/1026" ref="ordinalpos=1&amp;amp;ncbi_uid=1026&amp;amp;link_uid=1026" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;CDKN1A&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI Gene ID: 1026&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_702bb5f3-5a40-48b0-b643-33ea6e22d4ca">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12851486"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15378598"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16319987"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11517191"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1b84a342-e469-4c91-b585-614ce8defbd9" qual:constant="false" qual:id="v_p27" qual:maxLevel="1" qual:name="v_p27"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana" size="2"&gt;cyclin-dependent kinase inhibitor 2B (CDKN2B)&lt;/font&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;UniProt Accession ID: P42772&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana"&gt;cyclin-dependent kinase inhibitor 1A (CDKN1A)&lt;/font&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;UniProt Accession ID: Q6FI05&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana"&gt;cyclin-dependent kinase inhibitor 1B (CDKN1B)&lt;/font&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;UniProt Accession ID: P46527&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;&lt;br/&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Arial, Verdana"&gt;cyclin-dependent kinase inhibitor 1C (CDKN1C)&lt;/font&gt;&lt;div&gt;&lt;font face="Arial, Verdana" size="2"&gt;UniProt Accession ID: P49918&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1b84a342-e469-4c91-b585-614ce8defbd9">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:17303468"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14572667"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9399644"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12851486"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15545627"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16319987"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_19c318d9-0add-4e0d-b686-6cc0caedad39" qual:constant="false" qual:id="v_pRB" qual:maxLevel="1" qual:name="v_pRB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Retinoblastoma 1 [&lt;/span&gt;&lt;em style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Homo sapiens&lt;/em&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;(human)]&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;UniProt ID: &amp;nbsp;&lt;/span&gt;&lt;a href="http://www.uniprot.org/uniprot/P06400" style="text-decoration: none; background-color: rgb(255, 255, 255);"&gt;P06400&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face="Georgia" size="2"&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;Gene Name:&amp;nbsp;&lt;/span&gt;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/5925" ref="ordinalpos=1&amp;amp;ncbi_uid=5925&amp;amp;link_uid=5925" style="line-height: 17.999801635742188px; white-space: nowrap; background-color: rgb(255, 255, 255);"&gt;RB1&lt;/a&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="line-height: 17.999801635742188px; background-color: rgb(255, 255, 255);"&gt;&lt;font face="Georgia" size="2"&gt;NCBI Gene ID: &amp;nbsp;5925&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;</p><p>This component represents the hyperphosphorylated form of pRB.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_19c318d9-0add-4e0d-b686-6cc0caedad39">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-11-15T16:19:29Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8290586"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9139732"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19118495"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11032757"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7958855"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Akt1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml"/>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Akt1_in_v_ErbB1" qual:qualitativeSpecies="v_ErbB1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml"/>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Akt1_in_v_ErbB1_2" qual:qualitativeSpecies="v_ErbB1_2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ErbB1 and ErbB2 dimers activate the PI3K pathway [1,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Akt1_in_v_ErbB1_3" qual:qualitativeSpecies="v_ErbB1_3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>* Add any laboratory findings here. You can use bullet points to separate different findings. &lt;br&gt;* Additional findings.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Akt1_in_v_ErbB2_3" qual:qualitativeSpecies="v_ErbB2_3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ErbB2 and ErbB3 dimers activate the PI3K pathway [1, 4].&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Akt1_in_v_IGF1R" qual:qualitativeSpecies="v_IGF1R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;IGF1R activates the protein IRS-1, which in turn activates the PI3K pathway [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Akt1_out" qual:qualitativeSpecies="v_Akt1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_IGF1R</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1_2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1_3</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;CDK2 is activated by CycE1. CDK2 is inhibited by both p21 and p27 independently. Each inhibitor is sufficient for the repression of CDK2 activity [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CDK2_in_v_CycE1" qual:qualitativeSpecies="v_CycE1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Cyclin E binds and activates CDK2 [1,4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK2_in_v_p21" qual:qualitativeSpecies="v_p21" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Reduction of p21 activates the Cyclin E/CDK2 complex [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK2_in_v_p27" qual:qualitativeSpecies="v_p27" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;p27 inhibits CDK2 [1,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CDK2_out" qual:qualitativeSpecies="v_CDK2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CycE1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_p21</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_p27</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK4"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;CDK4 is activated by CycD1 and inhibited by p21 or p27. Both p21 and p27's negative activity s dominant over CycD1 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CDK4_in_v_CycD1" qual:qualitativeSpecies="v_CycD1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;CycD1 bind and activates CDK4 [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK4_in_v_p21" qual:qualitativeSpecies="v_p21" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;p21 inhibits the activity of CDK4 [1,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CDK4_in_v_p27" qual:qualitativeSpecies="v_p27" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;p27 inhibits the activity of CDK4 [1,4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CDK4_out" qual:qualitativeSpecies="v_CDK4" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_CycD1</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><eq/><ci>v_p21</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_p27</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CDK6"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;CDK6 is activated by CycD1 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CDK6_in_v_CycD1" qual:qualitativeSpecies="v_CycD1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;CycD1 binds to and activates CDK6 [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CDK6_out" qual:qualitativeSpecies="v_CDK6" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_CycD1</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CycD1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;ERa and cMYC are both required for activation of CycD1. In addition, either AKT1 or MEK1 are required to activate CycD1 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CycD1_in_v_Akt1" qual:qualitativeSpecies="v_Akt1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Akt stabilizes CycD1 [1, 3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CycD1_in_v_ERa" qual:qualitativeSpecies="v_ERa" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ER alpha activates CycD1 [1, 4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CycD1_in_v_MEK1" qual:qualitativeSpecies="v_MEK1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Sustained ERK activity activates CycD1 [1, 5].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_CycD1_in_v_cMYC" qual:qualitativeSpecies="v_cMYC" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;CycD1 is activated by cMYC [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CycD1_out" qual:qualitativeSpecies="v_CycD1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_MEK1</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_CycE1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;cMYC activates CycE1 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_CycE1_in_v_cMYC" qual:qualitativeSpecies="v_cMYC" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;MYC activates Cyclin E [1, 2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_CycE1_out" qual:qualitativeSpecies="v_CycE1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_EGF"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_EGF_out" qual:qualitativeSpecies="v_EGF" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_ERa"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;Akt1 or Mek1 can each individually activate ERa [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ERa_in_v_Akt1" qual:qualitativeSpecies="v_Akt1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;Akt1 causes ligand independent activation of ER alpha [1, 2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ERa_in_v_MEK1" qual:qualitativeSpecies="v_MEK1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ER activation is mediated by both cAMP and the APT1 site [1, 3].&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ERa_out" qual:qualitativeSpecies="v_ERa" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_MEK1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;ErbB1 is activated by EGF [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ErbB1_in_v_EGF" qual:qualitativeSpecies="v_EGF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;EGf binds and activates ErbB1 [1, 2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ErbB1_out" qual:qualitativeSpecies="v_ErbB1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_EGF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB1_2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;ErbB1 and ErbB2 are both required to activate ErbB1_2 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ErbB1_2_in_v_ErbB1" qual:qualitativeSpecies="v_ErbB1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;ErbB1 is required to form ErbB1_2 [1, 2, 3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ErbB1_2_in_v_ErbB2" qual:qualitativeSpecies="v_ErbB2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Georgia;"&gt;ErbB2 is required to form ErbB1_2 [1, 2, 3].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ErbB1_2_out" qual:qualitativeSpecies="v_ErbB1_2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB2</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB1_3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;ErbB1 and ErbB3 are both required to activate ErbB1_3 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ErbB1_3_in_v_ErbB1" qual:qualitativeSpecies="v_ErbB1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;ErbB1 is required to form ErbB1_3 dimers [1, 2, 3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ErbB1_3_in_v_ErbB3" qual:qualitativeSpecies="v_ErbB3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Georgia;"&gt;ErbB3 is required to form ErbB1_3 dimers [1, 2, 3].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ErbB1_3_out" qual:qualitativeSpecies="v_ErbB1_3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB3</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB2"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="font-family: Georgia;"&gt;EGF activates ErbB2 [1].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ErbB2_in_v_EGF" qual:qualitativeSpecies="v_EGF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;EGF activates ErbB2 [1, 2].&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ErbB2_out" qual:qualitativeSpecies="v_ErbB2" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_EGF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB2_3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;ErbB2_3 is activated by ErbB2 and ErbB3 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ErbB2_3_in_v_ErbB2" qual:qualitativeSpecies="v_ErbB2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;ErbB2 is required to form dimers with ErbB2_3 [1,2,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_ErbB2_3_in_v_ErbB3" qual:qualitativeSpecies="v_ErbB3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Georgia;"&gt;ErbB3 is required to form dimers with ErbB2_3 [1,2,3].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ErbB2_3_out" qual:qualitativeSpecies="v_ErbB2_3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ErbB2</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB3</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_ErbB3"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;EGF activates ErbB3 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_ErbB3_in_v_EGF" qual:qualitativeSpecies="v_EGF" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;EGF activates ErbB3 [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_ErbB3_out" qual:qualitativeSpecies="v_ErbB3" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_EGF</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_IGF1R"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;IGF1R can be activated by Akt1 or ERa. ErbB2_3 is an inhibitor of IGF1R and is dominant over both activators [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_IGF1R_in_v_Akt1" qual:qualitativeSpecies="v_Akt1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Akt1 increases expression of IGF1R [1,5].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IGF1R_in_v_ERa" qual:qualitativeSpecies="v_ERa" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ER alpha increases the expression of IGF1R by inducing phosphorylation [1,3,4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_IGF1R_in_v_ErbB2_3" qual:qualitativeSpecies="v_ErbB2_3" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ErbB2_3 decreases expression of IGF1R [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_IGF1R_out" qual:qualitativeSpecies="v_IGF1R" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_MEK1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;Mek1 can be activated by ErbB1, ErbB1_2, ErbB1_3, ErbB2_3, or IGF1R [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_MEK1_in_v_ErbB1" qual:qualitativeSpecies="v_ErbB1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ErbB1 dimers are effective in activating the Ras/MAPK pathway [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MEK1_in_v_ErbB1_2" qual:qualitativeSpecies="v_ErbB1_2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Georgia; font-size: small;"&gt;ErbB1 dimers are effective in activating the Ras/MAPK pathway [1,2].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MEK1_in_v_ErbB1_3" qual:qualitativeSpecies="v_ErbB1_3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Georgia; font-size: small;"&gt;ErbB1 dimers are effective in activating the Ras/MAPK pathway [1,2].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MEK1_in_v_ErbB2_3" qual:qualitativeSpecies="v_ErbB2_3" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-family: Georgia; font-size: small;"&gt;ErbB2 dimers are effective in activating the Ras/MAPK pathway [1,2].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_MEK1_in_v_IGF1R" qual:qualitativeSpecies="v_IGF1R" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;IGF1R activates the Ras/MAPK pathway [1,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_MEK1_out" qual:qualitativeSpecies="v_MEK1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_ErbB2_3</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_ErbB1_2</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_IGF1R</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1_3</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ErbB1</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_cMYC"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;AKT1 or ERa or MEK1 can each independently activate cMYC [1].&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_cMYC_in_v_Akt1" qual:qualitativeSpecies="v_Akt1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;AKT stimulates the activation of cMYC [1, 3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_cMYC_in_v_ERa" qual:qualitativeSpecies="v_ERa" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;cMYC is activated by ER alpha [1, 4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_cMYC_in_v_MEK1" qual:qualitativeSpecies="v_MEK1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;The Ras/Raf/MEK/MAPK pathway activates cMYC [1,2,3&lt;/font&gt;&lt;span style="font-family: Georgia; font-size: small;"&gt;].&amp;nbsp;&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_cMYC_out" qual:qualitativeSpecies="v_cMYC" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><eq/><ci>v_MEK1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_p21"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia" size="2"&gt;p21 is activated by ERa. Akt1, CDK4, and cMYC are all inhibitors of p21 and each are sufficient to suppress the activation of ER1 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_p21_in_v_Akt1" qual:qualitativeSpecies="v_Akt1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Akt1 phosphorylates p21 and thereby inhibits it [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p21_in_v_CDK4" qual:qualitativeSpecies="v_CDK4" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;CDK4 sequesters and inhibits p21 [1,5].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p21_in_v_ERa" qual:qualitativeSpecies="v_ERa" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;ER alpha induces the expression of p21 [1,3,4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p21_in_v_cMYC" qual:qualitativeSpecies="v_cMYC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;Activated cMYC inhibits p21 [1,3,4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_p21_out" qual:qualitativeSpecies="v_p21" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_p27"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;ERa activates p27. Akt1, CDK2, CDK4, and cMYC are all inhibitors of p27 and each one is individually sufficient to inhibit ERa's activation of p27 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_p27_in_v_Akt1" qual:qualitativeSpecies="v_Akt1" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;Akt1 phosphorylates p27 and inhibits p27 [1,7].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p27_in_v_CDK2" qual:qualitativeSpecies="v_CDK2" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;CDK2 phosphorylates p27 and targets it for degradation [1,5,6].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p27_in_v_CDK4" qual:qualitativeSpecies="v_CDK4" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;CDK4 sequesters p27 and inhibits it [1,4].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p27_in_v_ERa" qual:qualitativeSpecies="v_ERa" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;ER alpha activates p27 [1,2].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_p27_in_v_cMYC" qual:qualitativeSpecies="v_cMYC" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;cMYC inhibits p27 [1,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_p27_out" qual:qualitativeSpecies="v_p27" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_ERa</ci><cn type="integer">1</cn></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_cMYC</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Akt1</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_CDK2</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_pRB"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Georgia"&gt;The hyperphosphorylated form of pRB (represented as just pRB in this model) can be activated by the joint activity of CDK4 and CDK6 or alternately by the joint activity of CDK4, CDK6 and CDK2 [1].&amp;nbsp;&lt;/font&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="false" qual:id="tr_v_pRB_in_v_CDK2" qual:qualitativeSpecies="v_CDK2" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;CDK2 also contributes to the phosphorylation of pRB [1,2,3].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_pRB_in_v_CDK4" qual:qualitativeSpecies="v_CDK4" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia"&gt;CDK4 phosphorylates pRB at Ser 807/811 [1,4,5].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_pRB_in_v_CDK6" qual:qualitativeSpecies="v_CDK6" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;font face="Georgia" size="2"&gt;CDK6 phosphorylates pRB [1,5].&amp;nbsp;&lt;/font&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_pRB_out" qual:qualitativeSpecies="v_pRB" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><and/><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK6</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_CDK2</ci><cn type="integer">1</cn></apply><apply><and/><apply><eq/><ci>v_CDK6</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_CDK4</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

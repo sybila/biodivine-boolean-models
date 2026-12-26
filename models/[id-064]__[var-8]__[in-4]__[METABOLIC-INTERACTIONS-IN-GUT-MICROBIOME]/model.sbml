@@ -1,1 +1,338 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Akkermansia_" qual:id="v_Akkermansia_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Barnesiella" qual:id="v_Barnesiella"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Blautia" qual:id="v_Blautia"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Clindamycin_" qual:id="v_Clindamycin_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Clostridium_difficile" qual:id="v_Clostridium_difficile"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Coprobacillus" qual:id="v_Coprobacillus"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Enterobacteriaceae" qual:id="v_Enterobacteriaceae"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Enterococcus" qual:id="v_Enterococcus"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Lachnospiraceae" qual:id="v_Lachnospiraceae"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Lachnospiraceae_other_" qual:id="v_Lachnospiraceae_other_"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Mollicutes" qual:id="v_Mollicutes"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Other" qual:id="v_Other"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Akkermansia_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Coprobacillus" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Akkermansia__in_v_Coprobacillus" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Akkermansia_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Akkermansia__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Barnesiella"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clindamycin_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Barnesiella_in_v_Clindamycin_" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Barnesiella_in_v_Lachnospiraceae" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Barnesiella_in_v_Lachnospiraceae_other_" essential="true"/><qual:input qual:qualitativeSpecies="v_Other" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Barnesiella_in_v_Other" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Barnesiella" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Barnesiella_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Blautia"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Blautia" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_Blautia_in_v_Blautia" essential="true"/><qual:input qual:qualitativeSpecies="v_Coprobacillus" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_Blautia_in_v_Coprobacillus" essential="true"/><qual:input qual:qualitativeSpecies="v_Enterococcus" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Blautia_in_v_Enterococcus" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Blautia" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Blautia_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_Enterococcus</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Clindamycin_"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Clindamycin_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Clindamycin__out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Clostridium_difficile"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Barnesiella" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Clostridium_difficile_in_v_Barnesiella" essential="true"/><qual:input qual:qualitativeSpecies="v_Clostridium_difficile" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Clostridium_difficile_in_v_Clostridium_difficile" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Clostridium_difficile" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Clostridium_difficile_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Clostridium_difficile</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Barnesiella</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Coprobacillus"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Coprobacillus" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Coprobacillus_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Enterobacteriaceae"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Enterobacteriaceae" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Enterobacteriaceae_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Enterococcus"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Blautia" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Enterococcus_in_v_Blautia" essential="true"/><qual:input qual:qualitativeSpecies="v_Clostridium_difficile" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Enterococcus_in_v_Clostridium_difficile" essential="true"/><qual:input qual:qualitativeSpecies="v_Coprobacillus" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Enterococcus_in_v_Coprobacillus" essential="true"/><qual:input qual:qualitativeSpecies="v_Enterobacteriaceae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Enterococcus_in_v_Enterobacteriaceae" essential="true"/><qual:input qual:qualitativeSpecies="v_Mollicutes" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Enterococcus_in_v_Mollicutes" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Enterococcus" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Enterococcus_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Enterobacteriaceae</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Mollicutes</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clostridium_difficile</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Enterobacteriaceae</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clostridium_difficile</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Mollicutes</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Lachnospiraceae"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clindamycin_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Lachnospiraceae_in_v_Clindamycin_" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lachnospiraceae_in_v_Lachnospiraceae" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lachnospiraceae_in_v_Lachnospiraceae_other_" essential="true"/><qual:input qual:qualitativeSpecies="v_Other" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lachnospiraceae_in_v_Other" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Lachnospiraceae" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Lachnospiraceae_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Lachnospiraceae_other_"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clindamycin_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Lachnospiraceae_other__in_v_Clindamycin_" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lachnospiraceae_other__in_v_Lachnospiraceae" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lachnospiraceae_other__in_v_Lachnospiraceae_other_" essential="true"/><qual:input qual:qualitativeSpecies="v_Other" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Lachnospiraceae_other__in_v_Other" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Lachnospiraceae_other__out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Mollicutes"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Mollicutes" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Mollicutes_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Other"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Clindamycin_" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Other_in_v_Clindamycin_" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Other_in_v_Lachnospiraceae" essential="true"/><qual:input qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Other_in_v_Lachnospiraceae_other_" essential="true"/><qual:input qual:qualitativeSpecies="v_Other" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Other_in_v_Other" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Other" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Other_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M5731" metaid="_781e98b9-e64e-4953-8e8f-7580ab37e456" name="Metabolic Interactions in the Gut Microbiome"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">We present a novel methodology to construct a Boolean dynamic model from time series metagenomic information and integrate this modeling with genome-scale metabolic network reconstructions to identify metabolic underpinnings for microbial interactions. We apply this in the context of a critical health issue: clindamycin antibiotic treatment and opportunistic Clostridium difficile infection. Our model recapitulates known dynamics of clindamycin antibiotic treatment and C. difficile infection and predicts therapeutic probiotic interventions to suppress C. difficile infection. Genome-scale metabolic network reconstructions reveal metabolic differences between community members and are used to explore the role of metabolism in the observed microbial interactions. In vitro experimental data validate a key result of our computational model, that B. intestinihominis can in fact slow C. difficile growth.</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#_781e98b9-e64e-4953-8e8f-7580ab37e456">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Bird</vCard:Family>
+	<vCard:Given>Shannyn</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>birdgirl@arcticmail.com</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska-Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-23T21:22:20Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-04-10T16:11:19Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:26102287"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><layout:listOfLayouts xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <layout:layout layout:name="New Layout 1">
+        <layout:listOfAdditionalGraphicalObjects>
+          <layout:generalGlyph layout:id="S_6_glyph" layout:reference="v_Other">
+            <layout:boundingBox>
+              <layout:position layout:x="7.642514684926038" layout:y="15.172829269285636" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_8_glyph" layout:reference="v_Akkermansia_">
+            <layout:boundingBox>
+              <layout:position layout:x="9.155199572599138" layout:y="-19.651448642573943" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_4_glyph" layout:reference="v_Barnesiella">
+            <layout:boundingBox>
+              <layout:position layout:x="6.793437273300521" layout:y="4.851788235008064" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_2_glyph" layout:reference="v_Blautia">
+            <layout:boundingBox>
+              <layout:position layout:x="-13.606111307088156" layout:y="-10.047353170235716" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_12_glyph" layout:reference="v_Clindamycin_">
+            <layout:boundingBox>
+              <layout:position layout:x="13.00556613077684" layout:y="-4.228141213049242" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_7_glyph" layout:reference="v_Clostridium_difficile">
+            <layout:boundingBox>
+              <layout:position layout:x="-5.78714211781581" layout:y="2.0429919623613575" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_11_glyph" layout:reference="v_Coprobacillus">
+            <layout:boundingBox>
+              <layout:position layout:x="-4.529674009941262" layout:y="-10.702787889306746" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_9_glyph" layout:reference="v_Enterobacteriaceae">
+            <layout:boundingBox>
+              <layout:position layout:x="-23.091175192400886" layout:y="-11.581044817801834" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_1_glyph" layout:reference="v_Enterococcus">
+            <layout:boundingBox>
+              <layout:position layout:x="-19.25482343378785" layout:y="3.4199883173614483" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_3_glyph" layout:reference="v_Lachnospiraceae">
+            <layout:boundingBox>
+              <layout:position layout:x="21.755282257102657" layout:y="2.3081810489981307" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_5_glyph" layout:reference="v_Lachnospiraceae_other_">
+            <layout:boundingBox>
+              <layout:position layout:x="20.905469269550707" layout:y="15.04151856018899" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+          <layout:generalGlyph layout:id="S_10_glyph" layout:reference="v_Mollicutes">
+            <layout:boundingBox>
+              <layout:position layout:x="-12.565495071964131" layout:y="18.002654951773906" layout:z="0"/>
+            </layout:boundingBox>
+          </layout:generalGlyph>
+        </layout:listOfAdditionalGraphicalObjects>
+      </layout:layout>
+    </layout:listOfLayouts><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="a1004a88-b086-42d0-ae27-58735486d457" qual:constant="false" qual:id="v_Akkermansia_" qual:maxLevel="1" qual:name="v_Akkermansia_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Genus: Akkermansia</p><p>Family: Akkermansiaceae</p><p>Gram-negative bacteria</p><p>Akkermansia is one of the most abundant members of the human gut microbiota.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a1004a88-b086-42d0-ae27-58735486d457">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T19:53:41Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a77a0494-8989-44f6-bc61-f3d8a416a377" qual:constant="false" qual:id="v_Barnesiella" qual:maxLevel="1" qual:name="v_Barnesiella"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Genus : Barnesiella</p><p>Family: Porphyromonadaceae</p><p>Gram-negative bacteria</p><p>Barnesiella is usually only found at relatively ow levels in the gut.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a77a0494-8989-44f6-bc61-f3d8a416a377">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T19:53:41Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="a7bc8696-3349-46c4-8dc0-f2336a673487" qual:constant="false" qual:id="v_Blautia" qual:maxLevel="1" qual:name="v_Blautia"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Genus: Blautia</p><p>Family: Lachnospiraceae</p><p>Blautia are common gut bacteria and aid in the digestion of complex carbohydrates.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#a7bc8696-3349-46c4-8dc0-f2336a673487">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-01-30T09:51:58Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f1f34c7b-4996-4604-aa66-f95e6237179a" qual:constant="false" qual:id="v_Clindamycin_" qual:maxLevel="1" qual:name="v_Clindamycin_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>An antibiotic that is known to be effective against some gram-positive and anaerobic bacteria. The summarized mechanism of action is that it is effective by blocking peptide formation via direct binding to sites on ribosomes, which inhibits cell growth.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f1f34c7b-4996-4604-aa66-f95e6237179a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T20:06:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_2e0c510e-9adc-4c06-ba1e-4d60b6b8eabe" qual:constant="false" qual:id="v_Clostridium_difficile" qual:maxLevel="1" qual:name="v_Clostridium_difficile"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Genus: Clostridium</p><p>Family: Clostridiaceae</p><p>Spore-forming, gram-positive bacillus</p><p>Opportunistic pathogen</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_2e0c510e-9adc-4c06-ba1e-4d60b6b8eabe">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-01-25T11:01:49Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f174f00a-9776-43e9-a3ca-f1380dced396" qual:constant="false" qual:id="v_Coprobacillus" qual:maxLevel="1" qual:name="v_Coprobacillus"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Genus: Coprobacillus</p><p>Family: Erysipelotrichaceae</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f174f00a-9776-43e9-a3ca-f1380dced396">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-02-01T12:07:30Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f410760a-4419-4d65-b141-61d4f349b001" qual:constant="false" qual:id="v_Enterobacteriaceae" qual:maxLevel="1" qual:name="v_Enterobacteriaceae"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Family: Enterobacteriaceae</p><p>Order: Enterobacterales</p><p>Klebsiella species and Escherichia coli (E. coli) are part of the Enterobacteriaceae family and are commonly found in the gut microbiome.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f410760a-4419-4d65-b141-61d4f349b001">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T20:09:24Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="ee8ab528-c1fb-44f2-80c3-027944534543" qual:constant="false" qual:id="v_Enterococcus" qual:maxLevel="1" qual:name="v_Enterococcus"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Genus: Enterococcus</p><p>Family: Enterococcaceae</p><p>Opportunistic Pathogen</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ee8ab528-c1fb-44f2-80c3-027944534543">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2017-01-30T09:46:02Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c9cd8264-5e83-48fa-81d4-98da9551fdbf" qual:constant="false" qual:id="v_Lachnospiraceae" qual:maxLevel="1" qual:name="v_Lachnospiraceae"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Family: Lachnospiraceae</p><p>Order: Clostridiales</p><p>Lachnospiraceae is an common member of the human gut microbiota that degrades complex polysaccharides to short-chain fatty acids.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c9cd8264-5e83-48fa-81d4-98da9551fdbf">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T20:06:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="ef27be08-5b20-46ca-aea7-4ee1f50bf877" qual:constant="false" qual:id="v_Lachnospiraceae_other_" qual:maxLevel="1" qual:name="v_Lachnospiraceae_other_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Family: Lachnospiraceae</p><p>Order: Clostridiales</p><p>Lachnospiraceae is an common member of the human gut microbiota that degrades complex polysaccharides to short-chain fatty acids.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ef27be08-5b20-46ca-aea7-4ee1f50bf877">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T20:06:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b4981e9b-40cf-46e4-a6bf-e1db98151034" qual:constant="false" qual:id="v_Mollicutes" qual:maxLevel="1" qual:name="v_Mollicutes"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Class: Mollicutes</p><p>Phylum: Tenericutes</p><p>Experiment data on mice gut bacteria indicates that Mollicutes is an abundant member of the gut microbiome.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b4981e9b-40cf-46e4-a6bf-e1db98151034">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T20:09:24Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_25264326-26f1-471c-ab8e-a729ddfb2373" qual:constant="false" qual:id="v_Other" qual:maxLevel="1" qual:name="v_Other"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Refers to microorganisms that are not in the ten most abundant genera in the gut microbiome.</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_25264326-26f1-471c-ab8e-a729ddfb2373">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-12-29T20:06:43Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Akkermansia_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Akkermansia is activated by Coprobacillus.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Akkermansia__in_v_Coprobacillus" qual:qualitativeSpecies="v_Coprobacillus" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Coprobacillus is inferred to positively regulate Akkermansia through an unknown mechanism.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Akkermansia__out" qual:qualitativeSpecies="v_Akkermansia_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Barnesiella"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Other, Lachnospiraceae_other, and Lachnospiraceae activate Barnesiella. Clindamycin is a negative regulator of Barnesiella which expresses dominance over Lachnospiraceae, Lachnospiraceae_other, and Other.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Barnesiella_in_v_Clindamycin_" qual:qualitativeSpecies="v_Clindamycin_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>A day after a single dose of Clindamycin resulted in a significant  loss of Barnesiella populations.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Barnesiella_in_v_Lachnospiraceae" qual:qualitativeSpecies="v_Lachnospiraceae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae positively regulates Barnesiella through an unknown mechanism.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Barnesiella_in_v_Lachnospiraceae_other_" qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae_other positively regulates Barnesiella.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Barnesiella_in_v_Other" qual:qualitativeSpecies="v_Other" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Other positively regulates Barnesiella through an unknown mechanism.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Barnesiella_out" qual:qualitativeSpecies="v_Barnesiella" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Blautia"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Blautia activates itself when Coprobacillus is inactive. Coprobacillus activates Blautia when Blautia is inactive. Enterococcus also activates Blautia.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Blautia_in_v_Blautia" qual:qualitativeSpecies="v_Blautia" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Blautia regulates its own activity.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Blautia_in_v_Coprobacillus" qual:qualitativeSpecies="v_Coprobacillus" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Coprobacillus regulates Blautia.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Blautia_in_v_Enterococcus" qual:qualitativeSpecies="v_Enterococcus" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Enterococcus positively regulates Blautia.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Blautia_out" qual:qualitativeSpecies="v_Blautia" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply></apply><apply><eq/><ci>v_Enterococcus</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Clindamycin_"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Clindamycin__out" qual:qualitativeSpecies="v_Clindamycin_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Clostridium_difficile"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Clostridium_difficile activates itself. Barnesiella is a negative regulator of Clostricium_difficile which also expresses dominance over it.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Clostridium_difficile_in_v_Barnesiella" qual:qualitativeSpecies="v_Barnesiella" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Clostridium_difficile grows slower when co-cultured with B. intestinihominis. The mechanism behind this decreased growth when when exposed to B. intestinihominis is unknown, but indicates that Barnesiella negatively regulates Clostridium_difficile proliferation.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Clostridium_difficile_in_v_Clostridium_difficile" qual:qualitativeSpecies="v_Clostridium_difficile" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Clostridium_difficile activates itself.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Clostridium_difficile_out" qual:qualitativeSpecies="v_Clostridium_difficile" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Clostridium_difficile</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Barnesiella</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Coprobacillus"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Coprobacillus_out" qual:qualitativeSpecies="v_Coprobacillus" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Enterobacteriaceae"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Enterobacteriaceae_out" qual:qualitativeSpecies="v_Enterobacteriaceae" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Enterococcus"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Blautia, Clostridium_difficile, Enterobacteriaceae, and Mollicutes are positive regulators of Enterococcus. Coprobacillus is a non-dominant inhibitor of Enterococcus.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Enterococcus_in_v_Blautia" qual:qualitativeSpecies="v_Blautia" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Blautia positively regulates Enterococcus.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Enterococcus_in_v_Clostridium_difficile" qual:qualitativeSpecies="v_Clostridium_difficile" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that  Clostridium_difficile positively regulates Enterococcus.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Enterococcus_in_v_Coprobacillus" qual:qualitativeSpecies="v_Coprobacillus" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Coprobacillus negatively regulates Enterococcus.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Enterococcus_in_v_Enterobacteriaceae" qual:qualitativeSpecies="v_Enterobacteriaceae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Enterobacteriaceae positively regulates Enterococcus.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Enterococcus_in_v_Mollicutes" qual:qualitativeSpecies="v_Mollicutes" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Mollicutes positively regulates Enterococcus.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Enterococcus_out" qual:qualitativeSpecies="v_Enterococcus" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Enterobacteriaceae</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Mollicutes</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Clostridium_difficile</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><or/><apply><or/><apply><or/><apply><or/><apply><eq/><ci>v_Enterobacteriaceae</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Clostridium_difficile</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Coprobacillus</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Blautia</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Mollicutes</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Lachnospiraceae"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Other, Lachnospiraceae_other, and Lachnospiraceae activate Lachnospiraceae. Clindamycin is a negative regulator of Lachnospiraceae which expresses dominance over Other, Lachnospiraceae_other, and Lachnospiraceae.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_in_v_Clindamycin_" qual:qualitativeSpecies="v_Clindamycin_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Lachnosporaceae populations drop drastically after antibiotic treatment, including treatment with Clindamycin.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_in_v_Lachnospiraceae" qual:qualitativeSpecies="v_Lachnospiraceae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae positively regulates itself.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_in_v_Lachnospiraceae_other_" qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae_other positively regulates Lachnospiraceae.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_in_v_Other" qual:qualitativeSpecies="v_Other" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Other positively regulates Lachnospiraceae.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Lachnospiraceae_out" qual:qualitativeSpecies="v_Lachnospiraceae" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Lachnospiraceae_other_"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Other, Lachnospiraceae_other, and Lachnospiraceae are activators of Lachnospiraceae_other. Clindamycin is a negative regulator of Lachnospiraceae_other which expresses dominance over Other, Lachnospiraceae_other, and Lachnospiraceae.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_other__in_v_Clindamycin_" qual:qualitativeSpecies="v_Clindamycin_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Lachnosporaceae populations drop drastically after antibiotic treatment, including treatment with Clindamycin.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_other__in_v_Lachnospiraceae" qual:qualitativeSpecies="v_Lachnospiraceae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae positively regulates Lachnospiraceae_other.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_other__in_v_Lachnospiraceae_other_" qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae_other positively regulates itself.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Lachnospiraceae_other__in_v_Other" qual:qualitativeSpecies="v_Other" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Other positively regulates Lachnospiraceae_other.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Lachnospiraceae_other__out" qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Mollicutes"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Mollicutes_out" qual:qualitativeSpecies="v_Mollicutes" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Other"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Other, Lachnospiraceae_other, and Lachnospiraceae are activators of Other. Clindamycin is a negative regulator of Other which expresses dominance over Other, Lachnospiraceae_other, and Lachnospiraceae.</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Other_in_v_Clindamycin_" qual:qualitativeSpecies="v_Clindamycin_" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Clindamycin negatively regulates Other.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Other_in_v_Lachnospiraceae" qual:qualitativeSpecies="v_Lachnospiraceae" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae positively regulates Other.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Other_in_v_Lachnospiraceae_other_" qual:qualitativeSpecies="v_Lachnospiraceae_other_" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Lachnospiraceae_other positively regulates Other.</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Other_in_v_Other" qual:qualitativeSpecies="v_Other" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Best-fit extension was used to determine that Other activates itself.</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Other_out" qual:qualitativeSpecies="v_Other" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Other</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae_other_</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><eq/><ci>v_Lachnospiraceae</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Clindamycin_</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition></qual:listOfTransitions></model></sbml>

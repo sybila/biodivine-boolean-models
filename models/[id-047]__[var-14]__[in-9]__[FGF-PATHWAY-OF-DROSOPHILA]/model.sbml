@@ -1,1 +1,683 @@
-<?xml version='1.0' encoding='UTF-8' standalone='no'?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" layout:required="false" level="3" qual:required="true" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" version="1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><model><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Aop" qual:id="v_Aop"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Bnl" qual:id="v_Bnl"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Btl" qual:id="v_Btl"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Cnk" qual:id="v_Cnk"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Csw" qual:id="v_Csw"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Drk" qual:id="v_Drk"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Dsor1" qual:id="v_Dsor1"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Gap" qual:id="v_Gap"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Htl" qual:id="v_Htl"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ksr" qual:id="v_Ksr"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Msk" qual:id="v_Msk"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_PLCg" qual:id="v_PLCg"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Pnt" qual:id="v_Pnt"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Pyr" qual:id="v_Pyr"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Raf" qual:id="v_Raf"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ras" qual:id="v_Ras"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Rl" qual:id="v_Rl"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Sos" qual:id="v_Sos"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Src42" qual:id="v_Src42"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Stumps" qual:id="v_Stumps"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Sty" qual:id="v_Sty"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Targets" qual:id="v_Targets"/><qual:qualitativeSpecies qual:maxLevel="1" qual:constant="false" qual:name="v_Ths" qual:id="v_Ths"/></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Aop"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Rl" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Aop_in_v_Rl" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Aop" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Aop_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Rl</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Bnl"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Bnl" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Bnl_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Btl"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Bnl" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Btl_in_v_Bnl" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Btl" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Btl_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Bnl</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cnk"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Cnk" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Cnk_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Csw"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Csw" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Csw_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Drk"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Csw" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Drk_in_v_Csw" essential="true"/><qual:input qual:qualitativeSpecies="v_Stumps" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Drk_in_v_Stumps" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Drk" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Drk_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Stumps</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Csw</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dsor1"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Raf" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Dsor1_in_v_Raf" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Dsor1" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Dsor1_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Raf</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Gap"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_PLCg" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Gap_in_v_PLCg" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Gap" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Gap_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_PLCg</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Htl"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Pyr" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Htl_in_v_Pyr" essential="true"/><qual:input qual:qualitativeSpecies="v_Ths" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Htl_in_v_Ths" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Htl" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Htl_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Pyr</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Ths</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ksr"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ksr" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ksr_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Msk"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Msk" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Msk_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_PLCg"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Drk" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_PLCg_in_v_Drk" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_PLCg" qual:transitionEffect="assignmentLevel" qual:id="tr_v_PLCg_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Drk</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Pnt"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Rl" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Pnt_in_v_Rl" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Pnt" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Pnt_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Rl</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Pyr"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Pyr" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Pyr_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Raf"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Cnk" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Raf_in_v_Cnk" essential="true"/><qual:input qual:qualitativeSpecies="v_Ksr" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Raf_in_v_Ksr" essential="true"/><qual:input qual:qualitativeSpecies="v_Ras" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Raf_in_v_Ras" essential="true"/><qual:input qual:qualitativeSpecies="v_Src42" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Raf_in_v_Src42" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Raf" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Raf_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Ras</ci><cn type="integer">1</cn></apply><apply><and/><apply><and/><apply><eq/><ci>v_Cnk</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Src42</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Ksr</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ras"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Gap" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_Ras_in_v_Gap" essential="false"/><qual:input qual:qualitativeSpecies="v_Sos" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Ras_in_v_Sos" essential="true"/><qual:input qual:qualitativeSpecies="v_Sty" qual:transitionEffect="none" qual:sign="unknown" qual:id="tr_v_Ras_in_v_Sty" essential="false"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ras" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ras_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Sos</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Sos</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Sty</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Gap</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Sty</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_Gap</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Gap</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Sos</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Sty</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Rl"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Dsor1" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Rl_in_v_Dsor1" essential="true"/><qual:input qual:qualitativeSpecies="v_Msk" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Rl_in_v_Msk" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Rl" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Rl_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Dsor1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Msk</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Sos"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Drk" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Sos_in_v_Drk" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Sos" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Sos_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Drk</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Src42"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Src42" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Src42_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Stumps"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Btl" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Stumps_in_v_Btl" essential="true"/><qual:input qual:qualitativeSpecies="v_Htl" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Stumps_in_v_Htl" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Stumps" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Stumps_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Htl</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Btl</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Sty"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Sty" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Sty_out"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Targets"><qual:listOfInputs><qual:input qual:qualitativeSpecies="v_Aop" qual:transitionEffect="none" qual:sign="negative" qual:id="tr_v_Targets_in_v_Aop" essential="true"/><qual:input qual:qualitativeSpecies="v_Pnt" qual:transitionEffect="none" qual:sign="positive" qual:id="tr_v_Targets_in_v_Pnt" essential="true"/></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Targets" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Targets_out"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Pnt</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Aop</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ths"><qual:listOfInputs></qual:listOfInputs><qual:listOfOutputs><qual:output qual:qualitativeSpecies="v_Ths" qual:transitionEffect="assignmentLevel" qual:id="tr_v_Ths_out"/></qual:listOfOutputs></qual:transition></qual:listOfTransitions></model></sbml>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" level="3" version="1" layout:required="false" qual:required="true"><model id="M3510" metaid="edda8a5f-1319-4e3e-afea-2ea4ce24e16a" name="FGF pathway of Drosophila Signalling Pathways"><notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Fig 3B from the following paper\r\nLogical modelling of Drosophila signalling pathways. Mbodj A, Junion G, Brun C, Furlong EE, Thieffry D. Mol Biosyst. 2013 Sep;9(9):2248-58. doi:10.1039/c3mb70187e</body>
+    </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+	<rdf:Description rdf:about="#edda8a5f-1319-4e3e-afea-2ea4ce24e16a">
+	<dc:creator>
+	<rdf:Bag>
+	<rdf:li rdf:parseType="Resource">
+	<vCard:N rdf:parseType="Resource">
+	<vCard:Family>Helikar</vCard:Family>
+	<vCard:Given>Tomas</vCard:Given>
+	</vCard:N>
+	<vCard:EMAIL>thelika@unmc.edu</vCard:EMAIL>
+	<vCard:ORG rdf:parseType="Resource">
+	<vCard:Orgname>University of Nebraska - Lincoln</vCard:Orgname>
+	</vCard:ORG>
+	</rdf:li>
+	</rdf:Bag>
+	</dc:creator>
+	<dcterms:created rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-01-21T16:27:54Z</dcterms:W3CDTF>
+	</dcterms:created>
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2016-01-22T07:08:46Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation><listOfCompartments>
+      <compartment constant="true" id="extracellular" name="extracellular"/>
+      <compartment constant="true" id="cytosol" name="cytosol"/>
+    </listOfCompartments><qual:listOfQualitativeSpecies xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:qualitativeSpecies metaid="_79646650-6edb-4c09-a684-dad10b8436af" qual:constant="false" qual:id="v_Aop" qual:maxLevel="1" qual:name="v_Aop"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;transcriptional Co-repressor Anterior Open&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/B4LTU0" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;B4LTU0&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene Name: aop&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;33392&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_79646650-6edb-4c09-a684-dad10b8436af">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7781063"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f15ce16c-21e9-4288-8a4c-2cd095aa5b93" qual:constant="false" qual:id="v_Bnl" qual:maxLevel="1" qual:name="v_Bnl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>BNL Fibroblast Growth Factor (Branchless)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q86NQ2" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q86NQ2&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: bnl&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;42356&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f15ce16c-21e9-4288-8a4c-2cd095aa5b93">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1e0946f7-204d-4570-a2a8-53cdd7e818f4" qual:constant="false" qual:id="v_Btl" qual:maxLevel="1" qual:name="v_Btl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>(Breathless) BTL&amp;nbsp;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/B3M3I2" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;B3M3I2&lt;/a&gt;&lt;span style="font-size: 10pt;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Gene Name: btl&lt;/div&gt;&lt;div&gt;Gene ID: &lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;39564&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1e0946f7-204d-4570-a2a8-53cdd7e818f4">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8978613"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b0d5555c-260b-40ed-af1a-6351f35e98b2" qual:constant="false" qual:id="v_Cnk" qual:maxLevel="1" qual:name="v_Cnk"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Connector Enhancer of KSR (CNK)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q7KNQ9" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;Q7KNQ9&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: cnk&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;36952&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b0d5555c-260b-40ed-af1a-6351f35e98b2">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c9297f05-3fc9-41d3-9551-02145dee258b" qual:constant="false" qual:id="v_Csw" qual:maxLevel="1" qual:name="v_Csw"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Tyrosine-protein phosphatase corkscrew&amp;nbsp;(CSW)&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P29349" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P29349&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene Name: csw&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;45278&lt;/span&gt;&lt;span style="font-size: 10pt;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c9297f05-3fc9-41d3-9551-02145dee258b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_09543409-c399-46d6-890a-0b10e0b5a067" qual:constant="false" qual:id="v_Drk" qual:maxLevel="1" qual:name="v_Drk"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Downstream of receptor kinase (DRK)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q08012" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q08012&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: drk&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;36497&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_09543409-c399-46d6-890a-0b10e0b5a067">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9809073"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_355cb336-f460-422b-bf4c-b11af8485356" qual:constant="false" qual:id="v_Dsor1" qual:maxLevel="1" qual:name="v_Dsor1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Downstream of RAF1 (DSOR1)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/X2JAZ3" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;X2JAZ3&lt;/a&gt;&lt;br/&gt;Gene Name: Dsor1&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="font-family: arial, helvetica, clean, sans-serif; font-size: 13px; line-height: 17.9998016357422px; background-color: rgb(255, 255, 255);"&gt;31872&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_355cb336-f460-422b-bf4c-b11af8485356">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16600911"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="c0c2b9ab-9b50-48a4-a179-5895ba63f3be" qual:constant="false" qual:id="v_Gap" qual:maxLevel="1" qual:name="v_Gap"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>GTPase-activating protein 1 (GAP1) [fruit fly]&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P48423" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P48423&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: gap1&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;2540440&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#c0c2b9ab-9b50-48a4-a179-5895ba63f3be">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="b543ed25-976f-453a-b62f-23678f16b81a" qual:constant="false" qual:id="v_Htl" qual:maxLevel="1" qual:name="v_Htl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Heartless, Drosophila FGF receptor)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q07407" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;Q07407&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: htl&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;42160&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#b543ed25-976f-453a-b62f-23678f16b81a">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_6090bff0-f323-4001-bddd-f62f3fe7cd9c" qual:constant="false" qual:id="v_Ksr" qual:maxLevel="1" qual:name="v_Ksr"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Protein Kinase\r\nSuppressor of RAS&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q24171" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;Q24171&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: ksr&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(255, 255, 255);"&gt;40660&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_6090bff0-f323-4001-bddd-f62f3fe7cd9c">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_88572191-e237-4811-9006-16820deaed5b" qual:constant="false" qual:id="v_Msk" qual:maxLevel="1" qual:name="v_Msk"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana"&gt;&lt;span style="font-size: 10pt;"&gt;RPS6KA4 = ribosomal protein S6 kinase, 90kDa, polypeptide 4&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/A0PJF8" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;A0PJF8&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene Name:&amp;nbsp;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/56613" ref="ordinalpos=1&amp;amp;ncbi_uid=56613&amp;amp;link_uid=56613" style="color: rgb(100, 42, 143); font-family: arial, helvetica, clean, sans-serif; font-size: 13px; line-height: 17.9998016357422px; white-space: nowrap; background-color: rgb(213, 222, 227);"&gt;&lt;span class="highlight"&gt;Rps6ka4&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;56613&lt;/span&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;RPS6KA5 = ribosomal protein S6 kinase, 90kDa, polypeptide 5&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/O75582" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;O75582&lt;/a&gt;&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene Name:&amp;nbsp;&lt;a href="http://www.ncbi.nlm.nih.gov/gene/9252" ref="ordinalpos=1&amp;amp;ncbi_uid=9252&amp;amp;link_uid=9252" style="color: rgb(100, 42, 143); font-family: arial, helvetica, clean, sans-serif; font-size: 13px; line-height: 17.9998016357422px; white-space: nowrap; background-color: rgb(213, 222, 227);"&gt;&lt;span class="highlight"&gt;RPS6KA5&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;9252&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Represented the Moleskin gene&amp;nbsp;encodes Drosophila Importin-7 (DIM-7&lt;span style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;)&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_88572191-e237-4811-9006-16820deaed5b">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_3366e415-b6b8-4402-bf8b-63311d2d8a81" qual:constant="false" qual:id="v_PLCg" qual:maxLevel="1" qual:name="v_PLCg"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana"&gt;&lt;span style="font-size: 10pt;"&gt;PLCG1 = phospholipase C, gamma 1&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P19174" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P19174&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene Name: PLCG1&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;5335&lt;/span&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;br/&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;PLCG2 = phospholipase C, gamma 2 (phosphatidylinositol-specific)&amp;nbsp;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P16885" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P16885&lt;/a&gt;&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene Name: PLCG2&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;5336&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 13.3333330154419px; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Enzyme&amp;nbsp;&lt;span style="font-family: arial, helvetica, clean, sans-serif; font-size: 13px; line-height: 17.9998016357422px; background-color: rgb(213, 222, 227);"&gt;phospholipase C gamm&lt;/span&gt;&amp;nbsp;(PLCG) (fruit fly)&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_3366e415-b6b8-4402-bf8b-63311d2d8a81">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9be10dde-d56d-4b79-ade1-b669daa4a728" qual:constant="false" qual:id="v_Pnt" qual:maxLevel="1" qual:name="v_Pnt"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Pointed (PNT)&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/B4HFD9" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(222, 239, 245);"&gt;B4HFD9&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;span style="font-size: 10pt;"&gt;Gene Name: pnt&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;42757&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9be10dde-d56d-4b79-ade1-b669daa4a728">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16600911"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="f292eac5-359c-42d2-ac2a-fd7993fc0423" qual:constant="false" qual:id="v_Pyr" qual:maxLevel="1" qual:name="v_Pyr"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PYR (Pyramus) a signaling molecule&lt;div&gt;Gene Name: pyr&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;36255&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#f292eac5-359c-42d2-ac2a-fd7993fc0423">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="fa47d1a7-20a0-417f-953d-50ae277330a6" qual:constant="false" qual:id="v_Raf" qual:maxLevel="1" qual:name="v_Raf"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana" style="font-style: normal; font-variant: normal; font-weight: normal;"&gt;&lt;span style="font-size: 10pt;"&gt;RAF1 = v-raf-1 murine leukemia viral oncogene homolog 1&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div style="font-style: normal; font-variant: normal; font-weight: normal; font-family: Arial, Verdana; font-size: 10pt; line-height: normal;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P04049" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P04049&lt;/a&gt;&lt;/div&gt;&lt;div style="font-style: normal; font-variant: normal; font-weight: normal; font-family: Arial, Verdana; font-size: 10pt; line-height: normal;"&gt;Gene Name: RAF1&lt;/div&gt;&lt;div style="font-style: normal; font-variant: normal; font-weight: normal; font-family: Arial, Verdana; font-size: 10pt; line-height: normal;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;5894&lt;/span&gt;&lt;br/&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;BRAF = v-raf murine sarcoma viral oncogene homolog B1&lt;/div&gt;&lt;div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P15056" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P15056&lt;/a&gt;&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene Name: BRAF&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;673&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;ARAF = v-raf murine sarcoma 3611 viral oncogene homolog&lt;/div&gt;&lt;/div&gt;&lt;div style="font-style: normal; font-variant: normal; font-weight: normal; font-family: Arial, Verdana; font-size: 10pt; line-height: normal;"&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P10398" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P10398&lt;/a&gt;&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene Name: ARAF&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;369&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style="font-style: normal; font-variant: normal; font-weight: normal; font-family: Arial, Verdana; font-size: 13.3333330154419px; line-height: normal;"&gt;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;&lt;br/&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Pole hole Raf [fruit fly]&lt;/div&gt;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P11346" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P11346&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: phl&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;31221&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#fa47d1a7-20a0-417f-953d-50ae277330a6">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16326394"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11141565"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9809073"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8033205"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8047146"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:2996778"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9182757"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8521512"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7559490"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15660123"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9814705"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16600911"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:8682295"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="fa401b30-0b39-4a6f-9c21-feab948397a0" qual:constant="false" qual:id="v_Ras" qual:maxLevel="1" qual:name="v_Ras"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="font: 10pt/normal Arial, Verdana;"&gt;Raspberry&lt;/span&gt;&amp;nbsp;Ras-like protein 2&lt;font face="Arial, Verdana"&gt;&lt;span style="font-size: 10pt;"&gt;&amp;nbsp;(RAS)&lt;/span&gt;&lt;/font&gt;&lt;div style="font: 10pt/normal Arial, Verdana;"&gt;UniProt ID:&amp;nbsp;&lt;a style="color: rgb(64, 148, 180); line-height: 20.08px; font-family: Verdana, Arial, sans-serif; font-size: 13.05px; text-decoration: none; border-bottom-width: 0px; cursor: pointer; background-color: rgb(255, 255, 255);" href="http://www.uniprot.org/uniprot/P04388"&gt;P04388&lt;/a&gt;&lt;/div&gt;&lt;div style="font: 10pt/normal Arial, Verdana;"&gt;Gene Name: ras&lt;/div&gt;&lt;div style="font: 10pt/normal Arial, Verdana;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); line-height: 16.19px; font-family: arial, helvetica, clean, sans-serif; font-size: 11.69px; background-color: rgb(213, 222, 227);"&gt;43873&lt;/span&gt;&lt;/div&gt;&lt;div style="font: 10pt/normal Arial, Verdana;"&gt;&lt;span style="color: rgb(87, 87, 87); line-height: 16.19px; font-family: arial, helvetica, clean, sans-serif; font-size: 11.69px; background-color: rgb(213, 222, 227);"&gt;&lt;/span&gt;&amp;nbsp;&lt;/div&gt;&lt;div style="font: 10pt/normal Arial, Verdana;"&gt;&lt;span style="color: rgb(87, 87, 87); line-height: 16.19px; font-family: arial, helvetica, clean, sans-serif; font-size: 11.69px; background-color: rgb(213, 222, 227);"&gt;&lt;/span&gt;&amp;nbsp;&lt;/div&gt;&lt;div style="font: 10pt/normal Arial, Verdana;"&gt;&lt;span style="color: rgb(87, 87, 87); line-height: 16.19px; font-family: arial, helvetica, clean, sans-serif; font-size: 11.69px; background-color: rgb(213, 222, 227);"&gt;&lt;table style="width: 723pt; border-collapse: collapse;" border="0" cellSpacing="0" cellPadding="0" width="964"&gt;\r\n &lt;colgroup&gt;&lt;col style="width: 723pt; mso-width-source: userset; mso-width-alt: 30848;" width="964"&gt;\r\n &lt;tbody&gt;&lt;tr style="height: 15pt;" height="20"&gt;\r\n\r\n  &lt;td style="border: 0px black; width: 723pt; height: 15pt; background-color: transparent;" class="xl65" height="20" width="964"&gt;&lt;p&gt;&lt;font color="#000000" size="3" face="Calibri"&gt;&lt;font color="#575757" face="Arial"&gt;In [1]:&lt;/font&gt;&lt;/font&gt;&lt;/p&gt;&lt;p&gt;&lt;font color="#000000" size="3" face="Calibri"&gt;rat\r\n  sarcoma viral oncogene homolog&lt;/font&gt;&lt;/p&gt;&lt;p&gt;&lt;font color="#000000" size="3" face="Calibri"&gt;Protein family&lt;/font&gt;&lt;font color="#000000" size="3" face="Calibri"&gt;&amp;nbsp;&lt;/font&gt;&lt;/p&gt;&lt;/td&gt;\r\n\r\n &lt;/tr&gt;\r\n&lt;/tbody&gt;&lt;/table&gt;&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#fa401b30-0b39-4a6f-9c21-feab948397a0">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:1898771"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19366732"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14515177"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:15173823"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_1f4d80f4-6512-430a-9035-3005d3403630" qual:constant="false" qual:id="v_Rl" qual:maxLevel="1" qual:name="v_Rl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;font face="Arial, Verdana"&gt;&lt;span style="font-size: 10pt;"&gt;RL (Rolled/MAPK) m&lt;/span&gt;&lt;/font&gt;itogen-activated protein kinase ERK-A&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/P40417" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;P40417&lt;/a&gt;&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene Name: rl&lt;/div&gt;&lt;div style="font-family: Arial, Verdana; font-size: 10pt; font-style: normal; font-variant: normal; font-weight: normal; line-height: normal;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;3354888&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_1f4d80f4-6512-430a-9035-3005d3403630">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:11262240"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16600911"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_00a90e2b-110b-4e07-a139-8a6a14669f0f" qual:constant="false" qual:id="v_Sos" qual:maxLevel="1" qual:name="v_Sos"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>SOS1 = son of sevenless homolog 1 (Drosophila)&amp;nbsp;&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q07889" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q07889&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: SOS1&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;6654&lt;/span&gt;&lt;br/&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;&lt;div&gt;SOS2 = son of sevenless homolog 2 (Drosophila)&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q07890" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q07890&lt;/a&gt;&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene Name: SOS2&lt;/div&gt;&lt;div style="font-size: 13.3333330154419px;"&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;6655&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_00a90e2b-110b-4e07-a139-8a6a14669f0f">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19366732"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:14515177"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="ec312a48-3297-44e4-8a7a-bc370072cc92" qual:constant="false" qual:id="v_Src42" qual:maxLevel="1" qual:name="v_Src42"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Src oncogene&lt;div&gt;Gene Name: Src42A&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;35524&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#ec312a48-3297-44e4-8a7a-bc370072cc92">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="d7465efd-be12-4535-b6e2-f85a9439a13d" qual:constant="false" qual:id="v_Stumps" qual:maxLevel="1" qual:name="v_Stumps"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;div&gt;The intracellular protein Stumps (also called Heartbroken or\r\nStumps)&lt;/div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q1WWH6" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q1WWH6&lt;/a&gt;&lt;div&gt;Gene Name: stumps&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;41770&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#d7465efd-be12-4535-b6e2-f85a9439a13d">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="e3fa0c64-ecb9-4b32-a7ac-043b40d658a2" qual:constant="false" qual:id="v_Sty" qual:maxLevel="1" qual:name="v_Sty"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Sprouty Protein&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/O44783" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;O44783&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: sty&lt;/div&gt;&lt;div&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;38424&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#e3fa0c64-ecb9-4b32-a7ac-043b40d658a2">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_838dd74b-edac-4255-afb6-da355d53933e" qual:constant="false" qual:id="v_Targets" qual:maxLevel="1" qual:name="v_Targets"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Target nodes from the paper [1]</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_838dd74b-edac-4255-afb6-da355d53933e">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:9154002"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16600911"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:16123311"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:12648473"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:19884307"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:7781063"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:18369317"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies><qual:qualitativeSpecies metaid="_9c75d8cf-03bf-4e4e-98e5-7efe8c1caa93" qual:constant="false" qual:id="v_Ths" qual:maxLevel="1" qual:name="v_Ths"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Thisbe signaling molecule&lt;div&gt;UniProt ID:&amp;nbsp;&lt;a href="http://www.uniprot.org/uniprot/Q6Q7I9" style="text-decoration: none; color: rgb(64, 148, 180); border-bottom-width: 0px; cursor: pointer; font-family: Verdana, Arial, sans-serif; font-size: 13.0571994781494px; line-height: 20.081974029541px; background-color: rgb(255, 255, 255);"&gt;Q6Q7I9&lt;/a&gt;&lt;/div&gt;&lt;div&gt;Gene Name: ths&lt;br/&gt;Gene ID:&amp;nbsp;&lt;span style="color: rgb(87, 87, 87); font-family: arial, helvetica, clean, sans-serif; font-size: 11.6999998092651px; line-height: 16.199821472168px; background-color: rgb(213, 222, 227);"&gt;36258&lt;/span&gt;&lt;/div&gt;</p></body>
+        </notes><annotation>
+	<rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<rdf:Description rdf:about="#_9c75d8cf-03bf-4e4e-98e5-7efe8c1caa93">
+	<dcterms:modified rdf:parseType="Resource">
+	<dcterms:W3CDTF>2015-12-19T22:59:18Z</dcterms:W3CDTF>
+	</dcterms:modified>
+	<bqbiol:isDescribedBy>
+	<rdf:Bag>
+	<rdf:li rdf:resource="urn:miriam:pubmed:23868318"/>
+	</rdf:Bag>
+	</bqbiol:isDescribedBy>
+	</rdf:Description>
+	</rdf:RDF>
+	</annotation></qual:qualitativeSpecies></qual:listOfQualitativeSpecies><qual:listOfTransitions xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1"><qual:transition qual:id="tr_v_Aop"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Rl inhibits Aop [1, 2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Aop_in_v_Rl" qual:qualitativeSpecies="v_Rl" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Rl inhibits Aop [1, 2].&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Aop_out" qual:qualitativeSpecies="v_Aop" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><not/><apply><eq/><ci>v_Rl</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Bnl"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Bnl_out" qual:qualitativeSpecies="v_Bnl" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Btl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Bnl activates Btl [1, 2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Btl_in_v_Bnl" qual:qualitativeSpecies="v_Bnl" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>BNL binding activates drosophila BTL (Breathless) FGF\r\nreceptor and thereby controls the movement (branching) of\r\nthe trachea [1, 2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Btl_out" qual:qualitativeSpecies="v_Btl" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Bnl</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Cnk"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Cnk_out" qual:qualitativeSpecies="v_Cnk" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Csw"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Csw_out" qual:qualitativeSpecies="v_Csw" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Drk"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Csw positively regulates Drk [1]. Stumps&lt;/span&gt;&lt;span style="font-size: 13.3333330154419px;"&gt;&amp;nbsp;positively regulates Drk [1, 2]&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Drk_in_v_Csw" qual:qualitativeSpecies="v_Csw" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Csw positively regulates Drk [1]</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Drk_in_v_Stumps" qual:qualitativeSpecies="v_Stumps" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Stumps could bind SH2 domains of proteins such as DRK [1, 2]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Drk_out" qual:qualitativeSpecies="v_Drk" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Stumps</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Csw</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Dsor1"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Raf activates Dsor1 [1, 2].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Dsor1_in_v_Raf" qual:qualitativeSpecies="v_Raf" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Downstream of RAF1 (DSOR1) is the kinase which\r\nphosphorylates RL , which can then enters in the nucleus. [1, 2]&amp;nbsp;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Dsor1_out" qual:qualitativeSpecies="v_Dsor1" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Raf</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Gap"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>PLCg activates gap [1]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Gap_in_v_PLCg" qual:qualitativeSpecies="v_PLCg" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: 13.3333330154419px;"&gt;PLCg activates gap [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Gap_out" qual:qualitativeSpecies="v_Gap" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_PLCg</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Htl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ths positively regulates Htl [1]. Pyr&lt;span style="font-size: 13.3333330154419px;"&gt;&amp;nbsp;positively regulates Htl [1].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Htl_in_v_Pyr" qual:qualitativeSpecies="v_Pyr" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Pyr&lt;/span&gt;&lt;span style="font-size: 13.3333330154419px;"&gt;&amp;nbsp;positively regulates Htl [1].&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Htl_in_v_Ths" qual:qualitativeSpecies="v_Ths" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Ths positively regulates Htl [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Htl_out" qual:qualitativeSpecies="v_Htl" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Pyr</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Ths</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ksr"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Ksr_out" qual:qualitativeSpecies="v_Ksr" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Msk"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Msk_out" qual:qualitativeSpecies="v_Msk" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_PLCg"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Drk activates PLCG [1]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_PLCg_in_v_Drk" qual:qualitativeSpecies="v_Drk" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Drk activates PLCG [1]&lt;/span&gt;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_PLCg_out" qual:qualitativeSpecies="v_PLCg" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Drk</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Pnt"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Rl activates Pnt [1, 2]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Pnt_in_v_Rl" qual:qualitativeSpecies="v_Rl" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>After phosphorylation by DSOR1 and translocation in the\r\nnucleus, RL phosphorylates PNT. [1, 2].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Pnt_out" qual:qualitativeSpecies="v_Pnt" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Rl</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Pyr"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Pyr_out" qual:qualitativeSpecies="v_Pyr" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Raf"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Ras activates raf in conjunction with Cnk, Ksr, and Src42 [1, 2, 3,4 ,5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Raf_in_v_Cnk" qual:qualitativeSpecies="v_Cnk" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"CNK (Connector Enhancer of KSR) is required upstream of\r\nRAF" [1, 11]&amp;nbsp;&lt;div&gt;"CNK directly associates with the kinase domain of RAF via a\r\nshort amino-acid sequence, called the RAF-interacting motif" [12, 13]&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Raf_in_v_Ksr" qual:qualitativeSpecies="v_Ksr" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"This initiates a kinase cascade in which RAF phosphorylates\r\nDSOR1 in the presence of KSR" [1, 2]&lt;div&gt;"KSR (Kinase suppressor of RAS) facilitates the\r\nphosphorylation of DSOR1 and RL by RAF" [3, 4, 5, 6, 7, 8, 9, 10]&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Raf_in_v_Ras" qual:qualitativeSpecies="v_Ras" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"GTP-RAS activates the kinase RAF." [1, 2]&amp;nbsp;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Raf_in_v_Src42" qual:qualitativeSpecies="v_Src42" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>"SRC oncogene at 42A (SRC42) interacts with CNK and\r\ncontributes to RAF activation" [1, 14, 15, 16]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Raf_out" qual:qualitativeSpecies="v_Raf" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Ras</ci><cn type="integer">1</cn></apply><apply><and/><apply><and/><apply><eq/><ci>v_Cnk</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Src42</ci><cn type="integer">1</cn></apply></apply><apply><eq/><ci>v_Ksr</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ras"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Sos positively regulates ras [1, 2, 3]. Gap can positively and negatively regulates ras [1, 5]. Sos&lt;span style="font-size: 13.3333330154419px;"&gt;&amp;nbsp;can positively and negatively regulates ras [1, 4].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="false" qual:id="tr_v_Ras_in_v_Gap" qual:qualitativeSpecies="v_Gap" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>GTPase-activating protein 1 (GAP) protein stimulates the\r\nhydrolysis of GTP bound to RAS, thereby converting RAS\r\ninto the GDP-bound, inactive state [1, 5]&amp;nbsp;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Ras_in_v_Sos" qual:qualitativeSpecies="v_Sos" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>SOS (Son of sevenless) is a guanine nucleotide-releasing\r\nfactor that activates RAS [1, 2, 3]</p></body>
+            </notes></qual:input><qual:input essential="false" qual:id="tr_v_Ras_in_v_Sty" qual:qualitativeSpecies="v_Sty" qual:sign="unknown" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>STY (Sprouty) inhibits receptor tyrosine kinase (RTK)\r\nsignalling by intercepting essential elements of the RAS/RAF\r\ncascade through diverse mechanisms [1, 4]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Ras_out" qual:qualitativeSpecies="v_Ras" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><or/><apply><and/><apply><eq/><ci>v_Sos</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Sos</ci><cn type="integer">1</cn></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Sty</ci><cn type="integer">1</cn></apply><apply><and/><apply><not/><apply><eq/><ci>v_Gap</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Sty</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><not/><apply><eq/><ci>v_Gap</ci><cn type="integer">1</cn></apply></apply></apply></apply><apply><and/><apply><and/><apply><eq/><ci>v_Gap</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Sos</ci><cn type="integer">1</cn></apply></apply><apply><not/><apply><eq/><ci>v_Sty</ci><cn type="integer">1</cn></apply></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Rl"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Dsor1 and MSK positively regulates Rl [1, 2, 3].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Rl_in_v_Dsor1" qual:qualitativeSpecies="v_Dsor1" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-weight: normal;"&gt;Activated RAS then promotes the activation of RAF (Pole hole), DSOR1, and eventually that of\r\nRL (Rolled)&lt;/span&gt;&lt;strong&gt;&amp;nbsp;[1]&lt;/strong&gt;&lt;div&gt;After phosphorylation by DSOR1 and translocation in the\r\nnucleus, RL phosphorylates PNT. [1, 3]&lt;/div&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Rl_in_v_Msk" qual:qualitativeSpecies="v_Msk" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>MSK is tyrosine phosphorylated in response to growth factor\r\nstimulation of FGF signalling and physically binds\r\nDrosophila RL.\r\nMSK is a General RL Nuclear Import Factor. [1, 2]&amp;nbsp;</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Rl_out" qual:qualitativeSpecies="v_Rl" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Dsor1</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Msk</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Sos"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Drk activates SOS [1]</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Sos_in_v_Drk" qual:qualitativeSpecies="v_Drk" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>DRK\r\nrecruits the guanine nucleotide exchange factor SOS [1, 2, 3]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Sos_out" qual:qualitativeSpecies="v_Sos" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><eq/><ci>v_Drk</ci><cn type="integer">1</cn></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Src42"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Src42_out" qual:qualitativeSpecies="v_Src42" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Stumps"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Htl activates Stumps [1]. B&lt;/span&gt;&lt;span style="font-size: 13.3333330154419px;"&gt;tl activates Stumps [1].&lt;/span&gt;</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Stumps_in_v_Btl" qual:qualitativeSpecies="v_Btl" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>&lt;span style="font-size: 13.3333330154419px;"&gt;Btl activates Stumps [1].&lt;/span&gt;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Stumps_in_v_Htl" qual:qualitativeSpecies="v_Htl" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Htl activates Stumps [1].</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Stumps_out" qual:qualitativeSpecies="v_Stumps" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><or/><apply><eq/><ci>v_Htl</ci><cn type="integer">1</cn></apply><apply><eq/><ci>v_Btl</ci><cn type="integer">1</cn></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Sty"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Sty_out" qual:qualitativeSpecies="v_Sty" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition><qual:transition qual:id="tr_v_Targets"><notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Pnt activates FGF targets [1, 2, 3, 4, 5, 6, 7]. Aop inhibits Targets [1, 8].</p></body>
+        </notes><qual:listOfInputs><qual:input essential="true" qual:id="tr_v_Targets_in_v_Aop" qual:qualitativeSpecies="v_Aop" qual:sign="negative" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>AOP (Anterior open) inhibits RTK targets genes. [1, 8]&amp;nbsp;</p></body>
+            </notes></qual:input><qual:input essential="true" qual:id="tr_v_Targets_in_v_Pnt" qual:qualitativeSpecies="v_Pnt" qual:sign="positive" qual:transitionEffect="none"><notes>
+              <body xmlns="http://www.w3.org/1999/xhtml">
+                <p>Drosophila FGF target genes are activated by phosphorylated\r\nPNTP2 [1, 2, 3, 4, 5, 6, 7]</p></body>
+            </notes></qual:input></qual:listOfInputs><qual:listOfOutputs><qual:output qual:id="tr_v_Targets_out" qual:qualitativeSpecies="v_Targets" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs><qual:listOfFunctionTerms><qual:defaultTerm qual:resultLevel="0"/><qual:functionTerm qual:resultLevel="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><and/><apply><eq/><ci>v_Pnt</ci><cn type="integer">1</cn></apply><apply><not/><apply><eq/><ci>v_Aop</ci><cn type="integer">1</cn></apply></apply></apply></math></qual:functionTerm></qual:listOfFunctionTerms></qual:transition><qual:transition qual:id="tr_v_Ths"><qual:listOfInputs/><qual:listOfOutputs><qual:output qual:id="tr_v_Ths_out" qual:qualitativeSpecies="v_Ths" qual:transitionEffect="assignmentLevel"/></qual:listOfOutputs></qual:transition></qual:listOfTransitions></model></sbml>
