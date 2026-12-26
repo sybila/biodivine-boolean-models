@@ -1,4 +1,4 @@
-# \[311\] ANGIOEDEMA-SP1-SUBNETWORK
+# \[317\] ANGIOEDEMA-SP1-SUBNETWORK
 
  - Variables: 6
  - Inputs: 0
@@ -24,7 +24,7 @@ The source rules define synchronous (parallel) updating. The paper's intricate a
 ### Model citation
 
 ```
-@article{bbm-311,
+@article{bbm-317,
   title={Boolean Networks with Classic and New Updating Modes Applied to Genetic Regulation in Some Familial Diseases},
   author={Demongeot, Jacques and Diallo, Abdoul Khadir and Hazgui, Hana and Jelassi, Mariem and Kelloufi, Fatine and ben Khalfallah, Houssem and Espinoza, Alonso and Montalva-Medel, Marco},
   journal={International Journal of Molecular Sciences},
