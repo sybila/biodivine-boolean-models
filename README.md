@@ -58,10 +58,12 @@ When working with the dataset, you may want to consider the following limitation
 - [ ] Extra metadata available in `.sbml` models is erased by the static analysis workflow ([Issue 60](https://github.com/sybila/biodivine-boolean-models/issues/60)).
 - [ ] In the future, we may incorporate more structural metadata; SCCs of the regulatory graph, feedback vertex set, positive/negative edges, etc. ([Issue 59](https://github.com/sybila/biodivine-boolean-models/issues/59)).
 
-### Auditing Boolean GINsim models
+### Auditing GINsim models
 
-Run `python3 check_ginsim.py MODEL.zginml` after installing the repository requirements. The checker reads the original `.ginml` or `.zginml` file and reports declared regulators that cannot change their target's update rule. It uses binary decision diagrams to analyze parameter tables and logical expressions. Add `--witnesses` to see an assignment that demonstrates each effective regulation.
+Run `python3 check_ginsim.py MODEL.zginml` after installing the repository requirements. The checker reads the original `.ginml` or `.zginml` file and reports declared regulators that cannot change their target's update rule. For Boolean GINML it uses binary decision diagrams to analyze parameter tables and logical expressions. Add `--witnesses` to see an assignment that demonstrates each effective regulation.
 
-Use `--sbml EXPORT.sbml` to compare the update rules with a Boolean SBML-qual file that uses the same node IDs. The command exits with status 1 if the rules differ and 2 if it cannot analyze the inputs. Multivalued GINML currently returns status 2. The checker reports findings without modifying model files.
+Use `--sbml EXPORT.sbml` to compare the update rules with a Boolean SBML-qual file that uses the same node IDs. The command exits with status 1 if the rules differ and 2 if it cannot analyze the inputs. For multivalued GINML, the checker exhaustively evaluates the original parameter and expression rules over regulator levels and counterfactual interaction masks, including exact interaction ranges and level-specific `effects` interactions. It does not infer inactivity from Booleanized update-function support. Overlapping output levels are reported as conflicts rather than resolved by taking a maximum. Edges without a nonconflicting witness in a conflict-bearing target are reported as undetermined instead of inactive. The checker reports findings without modifying model files.
+
+Run `python3 -m unittest discover -s tests -p 'test_check_ginsim.py'` for the repository-wide regression audit. It checks every GINML source using the native Boolean rules or the exact multivalued rules, and verifies that each inactive interaction is listed in that model's `notes.md`.
 
 > Copyright of all models belongs to their respective authors and/or publishers. All other information is provided as is for free reproduction.

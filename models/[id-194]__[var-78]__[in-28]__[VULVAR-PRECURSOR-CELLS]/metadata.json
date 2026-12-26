@@ -124,6 +124,6 @@
         "v_MIG1"
     ],
     "regulations": 236,
-    "notes": "### Modifications\n\nConstant update functions removed from variables that are effectively inputs: `AAPX1`, `ADSL1`, `ALAG2`, `ALIN3_b1`. Variable `GAP1` was removed because it is not connected to the rest of the network.",
+    "notes": "### Modifications\n\nConstant update functions removed from variables that are effectively inputs: `AAPX1`, `ADSL1`, `ALAG2`, `ALIN3_b1`. Variable `GAP1` was removed because it is not connected to the rest of the network.\n\n### Declared and effective regulators\n\nThe exact audit of the original GINML update rules found 1 inactive declared interaction: `GAP1 -> LET60` (`GAP1:LET60`). Each listed interaction was checked by toggling it with the other regulator levels and interaction states held fixed.\n\nThe self-regulations `AAPX1 -> AAPX1`, `ADSL1 -> ADSL1`, and `ALAG2 -> ALAG2` are effective identity updates in the original GINML model. They become inputs only during later `source.sbml` normalization and are not classified as inactive original edges.",
     "bib": "@article{bbm-194,\n  title={A network model for the specification of vulval precursor cells and cell fusion control in Caenorhabditis elegans},\n  author={Weinstein, Nathan and Mendoza, Luis},\n  journal={Frontiers in Genetics},\n  volume={4},\n  pages={112},\n  year={2013},\n  publisher={Frontiers Media SA}\n}\n"
 }
