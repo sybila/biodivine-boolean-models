@@ -126,6 +126,20 @@ def load_model(path):
     return context, aliases, declared, rules
 
 
+class RuleConflict(Exception):
+    """An assignment with overlapping, different GINML output levels."""
+
+    def __init__(self, target, levels, mask, outputs):
+        self.target = target
+        self.levels = levels
+        self.mask = mask
+        self.outputs = tuple(sorted(set(outputs)))
+        super().__init__(self.__str__())
+
+    def __str__(self):
+        return f"{self.target}: outputs {self.outputs} at {self.levels}, interaction mask {self.mask}"
+
+
 def _parse_ginsim_expression(text):
     """Parse the Boolean expression syntax used by GINML value elements."""
     tokens = re.findall(r"[^\s!&|()]+|[!&|()]", text)
@@ -173,10 +187,10 @@ def _parse_ginsim_expression(text):
             raise ValueError(f"unexpected token {token}")
         if ":" in token:
             name, level = token.rsplit(":", 1)
-            return ("eq", name, int(level))
+            return ("interaction", name, int(level))
         if "#" in token:
             name, level = token.rsplit("#", 1)
-            return ("eq", name, int(level))
+            return ("interaction", name, int(level))
         # A bare multivalued operand means that at least one interaction from
         # that regulator to this target is active.  The target-specific ranges
         # are supplied when the expression is evaluated.
@@ -188,24 +202,39 @@ def _parse_ginsim_expression(text):
     return result
 
 
-def _eval_ginsim_expression(node, levels, bare_ranges):
+def _eval_ginsim_expression(
+    node, active_mask, source_masks, interaction_masks, level_specific_masks, levels
+):
     op = node[0]
     if op == "const":
         return node[1]
     if op == "or":
-        return _eval_ginsim_expression(node[1], levels, bare_ranges) or _eval_ginsim_expression(
-            node[2], levels, bare_ranges
+        return _eval_ginsim_expression(
+            node[1], active_mask, source_masks, interaction_masks, level_specific_masks, levels
+        ) or _eval_ginsim_expression(
+            node[2], active_mask, source_masks, interaction_masks, level_specific_masks, levels
         )
     if op == "and":
-        return _eval_ginsim_expression(node[1], levels, bare_ranges) and _eval_ginsim_expression(
-            node[2], levels, bare_ranges
+        return _eval_ginsim_expression(
+            node[1], active_mask, source_masks, interaction_masks, level_specific_masks, levels
+        ) and _eval_ginsim_expression(
+            node[2], active_mask, source_masks, interaction_masks, level_specific_masks, levels
         )
     if op == "not":
-        return not _eval_ginsim_expression(node[1], levels, bare_ranges)
-    if op == "eq":
-        return levels[node[1]] == node[2]
+        return not _eval_ginsim_expression(
+            node[1], active_mask, source_masks, interaction_masks, level_specific_masks, levels
+        )
+    if op == "interaction":
+        name, level = node[1], node[2]
+        key = (name, level)
+        # Level-specific interactions can be toggled counterfactually.  For
+        # other interactions, the operand also requires the corresponding
+        # regulator level, which preserves the raw GINML expression semantics.
+        if active_mask & level_specific_masks.get(key, 0):
+            return True
+        return levels[name] == level and bool(active_mask & interaction_masks.get(key, 0))
     if op == "bare":
-        return any(minimum <= levels[node[1]] <= maximum for minimum, maximum in bare_ranges[node[1]])
+        return bool(active_mask & source_masks.get(node[1], 0))
     raise ValueError(f"unknown expression operator {op}")
 
 
@@ -258,8 +287,10 @@ class _MultivaluedTargetRule:
                 self.edge_aliases.setdefault(original_id, []).append(i)
 
         self.edge_data = []
-        self.bare_ranges = {}
-        for edge in self.edges:
+        self.source_masks = {}
+        self.interaction_masks = {}
+        self.level_specific_masks = {}
+        for i, edge in enumerate(self.edges):
             source = edge.get("from")
             maximum_text = edge.get("maxvalue")
             minimum = int(edge.get("minvalue", "1"))
@@ -269,7 +300,13 @@ class _MultivaluedTargetRule:
                 else int(maximum_text)
             )
             self.edge_data.append((self.source_index[source], minimum, maximum))
-            self.bare_ranges.setdefault(source, []).append((minimum, maximum))
+            self.source_masks[source] = self.source_masks.get(source, 0) | (1 << i)
+            level_specific = bool(edge.get("original_id")) or bool(re.search(r":\d+$", edge.get("id", "")))
+            for level in range(minimum, maximum + 1):
+                key = (source, level)
+                self.interaction_masks[key] = self.interaction_masks.get(key, 0) | (1 << i)
+                if level_specific:
+                    self.level_specific_masks[key] = self.level_specific_masks.get(key, 0) | (1 << i)
 
         self.parameter_outputs = {}
         for parameter in node.findall("parameter"):
@@ -283,8 +320,7 @@ class _MultivaluedTargetRule:
                 else:
                     raise ValueError(f"{self.target}: unknown parameter edge {edge_id}")
             value = int(parameter.attrib["val"])
-            # Overlapping rules are resolved in favour of the highest level.
-            self.parameter_outputs[mask] = max(value, self.parameter_outputs.get(mask, 0))
+            self.parameter_outputs.setdefault(mask, set()).add(value)
         self.basevalue = int(node.get("basevalue", "0"))
         self.expressions = [
             (int(value.attrib["val"]), _parse_ginsim_expression(expression.attrib["str"]))
@@ -292,61 +328,80 @@ class _MultivaluedTargetRule:
             for expression in value.findall("exp")
         ]
 
-    def evaluate(self, values):
+    def evaluate(self, values, active_mask=None):
         levels = dict(zip(self.variables, values))
-        mask = 0
-        for i, (source_index, minimum, maximum) in enumerate(self.edge_data):
-            level = values[source_index]
-            if minimum <= level <= maximum:
-                mask |= 1 << i
+        if active_mask is None:
+            active_mask = 0
+            for i, (source_index, minimum, maximum) in enumerate(self.edge_data):
+                if minimum <= values[source_index] <= maximum:
+                    active_mask |= 1 << i
         if self.identity:
-            return levels[self.target], mask
+            return levels[self.target], active_mask
 
         outputs = []
-        if mask == 0 and self.basevalue != 0:
+        if active_mask == 0 and self.basevalue != 0:
             outputs.append(self.basevalue)
-        if mask in self.parameter_outputs:
-            outputs.append(self.parameter_outputs[mask])
+        outputs.extend(self.parameter_outputs.get(active_mask, set()))
         for value, expression in self.expressions:
-            if _eval_ginsim_expression(expression, levels, self.bare_ranges):
+            if _eval_ginsim_expression(
+                expression,
+                active_mask,
+                self.source_masks,
+                self.interaction_masks,
+                self.level_specific_masks,
+                levels,
+            ):
                 outputs.append(value)
-        return max(outputs, default=0), mask
+        if len(set(outputs)) > 1:
+            raise RuleConflict(self.target, levels, active_mask, outputs)
+        return (outputs[0] if outputs else 0), active_mask
 
-    def records(self):
+    def assignments(self):
         ranges = [range(self.levels[name] + 1) for name in self.variables]
-        for values in itertools.product(*ranges):
-            output, mask = self.evaluate(values)
-            yield values, mask, output
+        yield from itertools.product(*ranges)
 
     def inactive_edge_ids(self):
-        """Find edges with no output-changing toggle in the raw truth table."""
-        records = list(self.records())
+        """Evaluate counterfactual interaction masks and report actual conflicts."""
+        valid_records = []
+        conflicts = []
+        for values in self.assignments():
+            try:
+                output, mask = self.evaluate(values)
+            except RuleConflict as error:
+                # Only conflicts in physically reachable assignments are model
+                # errors.  Counterfactual conflicts are handled below without
+                # being misreported as reachable GINML errors.
+                conflicts.append(error)
+                continue
+            valid_records.append((values, mask, output))
+
         inactive = set()
         for i, edge in enumerate(self.edges):
-            source_index = self.edge_data[i][0]
-            seen = {}
             effective = False
-            for values, mask, output in records:
-                other_values = values[:source_index] + values[source_index + 1:]
-                other_mask = mask & ~(1 << i)
-                active = (mask >> i) & 1
-                key = (other_values, other_mask, active)
-                opposite = (other_values, other_mask, 1 - active)
-                if opposite in seen and any(previous != output for previous in seen[opposite]):
+            for values, mask, output in valid_records:
+                counter_mask = mask ^ (1 << i)
+                try:
+                    counter_output, _ = self.evaluate(values, counter_mask)
+                except RuleConflict:
+                    # An unreachable counterfactual mask can be inconsistent;
+                    # it cannot provide an effectiveness witness.
+                    continue
+                if counter_output != output:
                     effective = True
                     break
-                seen.setdefault(key, set()).add(output)
             if not effective:
                 inactive.add(edge.get("id"))
-        return inactive
+        return inactive, conflicts
 
 
 def audit_multivalued(path):
-    """Audit declared interactions using the original multivalued GINML rules.
+    """Audit original multivalued rules and return inactive edges and conflicts.
 
-    Every target is evaluated exhaustively over its regulator levels.  An edge
-    is effective only when toggling it, with other regulator levels and other
-    interaction states held fixed, can change the target's output level.
+    Every target is evaluated over its regulator levels.  For each reachable
+    assignment, every interaction is toggled in a counterfactual mask while
+    other regulator levels and interaction states are held fixed.  Conflicting
+    outputs in reachable assignments are returned separately and are not used
+    as effectiveness witnesses; no maximum-level conflict resolution is done.
     """
     graph = read_graph(path)
     nodes = graph.findall("node")
@@ -356,13 +411,18 @@ def audit_multivalued(path):
         incoming[edge.get("to")].append(edge)
 
     inactive = set()
+    conflicts = {}
     for node in nodes:
         target = node.get("id")
         rule = _MultivaluedTargetRule(node, incoming[target], levels)
-        for edge_id in rule.inactive_edge_ids():
+        inactive_ids, target_conflicts = rule.inactive_edge_ids()
+        for conflict in target_conflicts:
+            key = (conflict.target, tuple(sorted(conflict.levels.items())), conflict.mask, conflict.outputs)
+            conflicts[key] = conflict
+        for edge_id in inactive_ids:
             edge = next(edge for edge in incoming[target] if edge.get("id") == edge_id)
             inactive.add((edge.get("from"), target, edge_id))
-    return inactive
+    return inactive, list(conflicts.values())
 
 
 def audit(context, aliases, declared, rules, witnesses=False):
@@ -425,12 +485,17 @@ def main():
         if any(node.get("maxvalue", "1") != "1" for node in graph.findall("node")):
             if args.witnesses or args.sbml:
                 raise ValueError("witnesses and explicit SBML comparison are only available for Boolean GINML")
-            inactive = audit_multivalued(args.model)
+            inactive, conflicts = audit_multivalued(args.model)
             for source, target, edge_id in sorted(inactive):
                 print(f"{source} -> {target} ({edge_id}): inactive")
+            for conflict in conflicts:
+                print(f"CONFLICT: {conflict}", file=sys.stderr)
             total = len(graph.findall("edge"))
-            print(f"{len(graph.findall('node'))} nodes, {total} declared edges, {len(inactive)} inactive interactions (original GINML)")
-            return 0
+            print(
+                f"{len(graph.findall('node'))} nodes, {total} declared edges, "
+                f"{len(inactive)} inactive interactions, {len(conflicts)} rule conflicts (original GINML)"
+            )
+            return 2 if conflicts else 0
 
         context, aliases, declared, rules = load_model(args.model)
         inactive = audit(context, aliases, declared, rules, args.witnesses)

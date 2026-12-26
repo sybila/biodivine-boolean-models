@@ -12,6 +12,19 @@ from check_ginsim import audit, audit_multivalued, compare_sbml, load_model, rea
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def conflict_signature(conflicts):
+    return {
+        (
+            conflict.target,
+            ", ".join(f"{name}={value}" for name, value in conflict.levels.items()),
+            conflict.mask,
+            ", ".join(str(value) for value in conflict.outputs),
+        )
+        for conflict in conflicts
+    }
+
+
 # Expected results for every Boolean GINML file with inactive declared edges.
 # Files not listed here are expected to have no inactive edges.  Keeping the
 # complete list makes the repository-wide audit a regression test, rather than
@@ -187,9 +200,6 @@ EXPECTED_MULTIVALUED_INACTIVE = {
         ("SOCS", "STAT3", "SOCS:STAT3"),
         ("STAT6", "NFKB1_RelA", "STAT6:NFKB1_RelA"),
     },
-    "sources/165_EGGSHELL-PATTERNING-PHENOMOENOLOGICAL/source.ginsim.zginml": {
-        ("EGF", "Roof", "EGF:Roof:2"),
-    },
     "sources/168_DROSOPHILA-NOTCH-PATHWAY/source.ginsim.zginml": {
         ("Bx42", "E_Spl", "Bx42:E_Spl"),
         ("Su_H", "E_Spl", "Su_H:E_Spl"),
@@ -199,19 +209,16 @@ EXPECTED_MULTIVALUED_INACTIVE = {
         ("Gt", "Kni", "Gt:Kni"),
         ("Hb", "Gt", "Hb:Gt"),
         ("Hb", "Kni", "Hb:Kni"),
-        ("Hb", "Kr", "Hb:Kr:2"),
         ("Kr", "Hb", "Kr:Hb"),
     },
     "sources/170_DROSOPHILA-GAP-B/source.ginsim.zginml": {
         ("Gt", "Kni", "Gt:Kni"),
         ("Hb", "Gt", "Hb:Gt"),
         ("Hb", "Kni", "Hb:Kni"),
-        ("Hb", "Kr", "Hb:Kr:2"),
         ("Kr", "Hb", "Kr:Hb"),
     },
     "sources/171_DROSOPHILA-GAP-C/source.ginsim.zginml": {
         ("Hb", "Gt", "Hb:Gt"),
-        ("Hb", "Kr", "Hb:Kr:2"),
         ("Kr", "Hb", "Kr:Hb"),
     },
     "sources/172_DROSOPHILA-GAP-D/source.ginsim.zginml": {
@@ -225,6 +232,9 @@ EXPECTED_MULTIVALUED_INACTIVE = {
         ("PI3KAkt_H", "GSK3B_H", "PI3KAkt_H:GSK3B_H:1"),
         ("PI3KAkt_H", "NfkB_H", "PI3KAkt_H:NfkB_H:1"),
         ("PI3KAkt_MK", "TGFb_MK", "PI3KAkt_MK:TGFb_MK:1"),
+    },
+    "sources/179_MICROENVIRONMENT-CONTROL/source.ginsim.zginml": {
+        ("ITG_AB", "FA", "ITG_AB:FA"),
     },
     "sources/182_BOOLEAN-CELL-CYCLE/source.ginsim.zginml": {
         ("p27_1", "E2F", "p27_1:E2F"),
@@ -284,10 +294,7 @@ EXPECTED_MULTIVALUED_INACTIVE = {
         ("pY394LCK", "pY394LCK", "pY394LCK:pY394LCK"),
     },
     "sources/196_T-LYMPHOCYTE-SPECIFICATION/source.ginsim.zginml": {
-        ("Pu1", "HEB_gene", "Pu1:HEB_gene:2"),
         ("Pu1", "Id3", "Pu1:Id3:2"),
-        ("Pu1", "Ikaros", "Pu1:Ikaros:2"),
-        ("Pu1", "Myb", "Pu1:Myb:2"),
     },
     "sources/197_ANTERIOR-POSTERIOR-BOUNDARY/source.ginsim.zginml": {
         ("CiA_4", "En_4", "CiA_4_En_4_0"),
@@ -297,6 +304,41 @@ EXPECTED_MULTIVALUED_INACTIVE = {
         ("Ftz", "Ftz", "Ftz:Ftz"),
         ("Ftz", "Odd", "Ftz:Odd"),
         ("Ftz", "Prd", "Ftz:Prd"),
+    },
+}
+
+# Conflicts in physically reachable assignments.  Counterfactual conflicts are
+# deliberately excluded: they are not errors in the original model.
+EXPECTED_CONFLICTS = {
+    "sources/146_BUDDING-YEAST-FAURE-2009/source.ginsim.zginml": {
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=0, Cdc6=1, Clb2=0", 9, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=0, Cdc6=1, Clb2=1", 9, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=0, Cdc6=1, Clb2=2", 25, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=0, Cdc6=1, Clb2=3", 25, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=0, Clb2=0", 5, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=0, Clb2=1", 5, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=0, Clb2=2", 21, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=0, Clb2=3", 21, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=1, Clb2=0", 13, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=1, Clb2=1", 13, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=1, Clb2=2", 29, "1, 2"),
+        ("Swe1", "MBF_SBF=1, Hsl1=0, Sic1=1, Cdc6=1, Clb2=3", 29, "1, 2"),
+    },
+    "sources/179_MICROENVIRONMENT-CONTROL/source.ginsim.zginml": {
+        ("FA", "FAK_SRC=1, ITG_AB=0, PAK=1", 5, "1, 2"),
+        ("FA", "FAK_SRC=1, ITG_AB=1, PAK=1", 7, "1, 2, 3"),
+        ("FA", "FAK_SRC=2, ITG_AB=0, PAK=1", 5, "1, 2"),
+        ("FA", "FAK_SRC=2, ITG_AB=1, PAK=1", 7, "1, 2, 3"),
+    },
+    "sources/187_MAMMAL-SEX-DETERMINATION-1-CELL/source.ginsim.zginml": {
+        ("Sox9", "Sf1=1, b_cat=0, Sox9=2, Foxl2=0, Sry=0", 9, "1, 2"),
+        ("Sox9", "Sf1=2, b_cat=0, Sox9=2, Foxl2=0, Sry=0", 9, "1, 2"),
+    },
+    "sources/188_MAMMAL-SEX-DETERMINATION-2-CELL/source.ginsim.zginml": {
+        ("Sox9_p", "Foxl2_p=0, Sf1_p=1, b-cat_p=0, Sry_p=0, Sox9_p=2", 34, "1, 2"),
+        ("Sox9_p", "Foxl2_p=0, Sf1_p=2, b-cat_p=0, Sry_p=0, Sox9_p=2", 34, "1, 2"),
+        ("Sox9_c", "Foxl2_c=0, Sox9_c=2, b-cat_c=0, Sry_c=0, Sf1_c=1", 34, "1, 2"),
+        ("Sox9_c", "Foxl2_c=0, Sox9_c=2, b-cat_c=0, Sry_c=0, Sf1_c=2", 34, "1, 2"),
     },
 }
 
@@ -328,26 +370,30 @@ class GinsimAuditTests(unittest.TestCase):
             multivalued = any(node.get("maxvalue", "1") != "1" for node in graph.findall("node"))
             if multivalued:
                 multivalued_files += 1
-                inactive = audit_multivalued(path)
+                inactive, conflicts = audit_multivalued(path)
                 expected = EXPECTED_MULTIVALUED_INACTIVE.get(relative, set())
             else:
                 boolean_files += 1
                 inactive = audit(*load_model(path))
                 expected = EXPECTED_INACTIVE.get(relative, set())
+                conflicts = []
             seen.add(relative)
             with self.subTest(model=relative):
                 self.assertEqual(inactive, expected)
                 notes = (path.parent / "notes.md").read_text()
                 if multivalued:
+                    self.assertEqual(conflict_signature(conflicts), EXPECTED_CONFLICTS.get(relative, set()))
                     for source, target, edge_id in inactive:
                         self.assertIn(f"`{source} -> {target}`", notes)
                         self.assertIn(edge_id, notes)
+                    for conflict in conflicts:
+                        self.assertIn(str(conflict), notes)
                 else:
                     for source, target in inactive:
                         self.assertIn(f"`{source} -> {target}`", notes)
         self.assertEqual(boolean_files, 42)
         self.assertEqual(multivalued_files, 52)
-        expected_paths = set(EXPECTED_INACTIVE) | set(EXPECTED_MULTIVALUED_INACTIVE)
+        expected_paths = set(EXPECTED_INACTIVE) | set(EXPECTED_MULTIVALUED_INACTIVE) | set(EXPECTED_CONFLICTS)
         self.assertEqual(expected_paths - seen, set())
 
     def test_confirmed_multivalued_examples(self):
@@ -372,12 +418,43 @@ class GinsimAuditTests(unittest.TestCase):
             with self.subTest(model=model_id):
                 source = next((ROOT / "sources").glob(f"{model_id}_*"))
                 path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
-                self.assertEqual(audit_multivalued(path), expected)
+                inactive, _ = audit_multivalued(path)
+                self.assertEqual(inactive, expected)
+
+    def test_counterfactual_interaction_masks(self):
+        for model_id in ["169", "170", "171"]:
+            with self.subTest(model=model_id):
+                source = next((ROOT / "sources").glob(f"{model_id}_*"))
+                path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
+                inactive, _ = audit_multivalued(path)
+                self.assertNotIn(("Hb", "Kr", "Hb:Kr:2"), inactive)
+
+        source = ROOT / "sources" / "196_T-LYMPHOCYTE-SPECIFICATION"
+        inactive, _ = audit_multivalued(source / "source.ginsim.zginml")
+        self.assertIn(("Pu1", "Id3", "Pu1:Id3:2"), inactive)
+        for target in ["HEB_gene", "Ikaros", "Myb"]:
+            self.assertNotIn(("Pu1", target, f"Pu1:{target}:2"), inactive)
+
+    def test_conflicts_are_reported(self):
+        cases = [("146", "Swe1"), ("179", "FA"), ("187", "Sox9"), ("188", "Sox9_p"), ("188", "Sox9_c")]
+        for model_id, target in cases:
+            with self.subTest(model=model_id, target=target):
+                source = next((ROOT / "sources").glob(f"{model_id}_*"))
+                path = next(iter([*source.glob("*.ginml"), *source.glob("*.zginml")]))
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "check_ginsim.py"), str(path)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(f"CONFLICT: {target}", result.stderr)
 
     def test_identity_self_regulations_and_sbml_inputs(self):
         source = ROOT / "sources" / "194_VULVAR-PRECURSOR-CELLS"
         path = source / "source.ginsim.ginml"
-        self.assertEqual(audit_multivalued(path), {("GAP1", "LET60", "GAP1:LET60")})
+        inactive, _ = audit_multivalued(path)
+        self.assertEqual(inactive, {("GAP1", "LET60", "GAP1:LET60")})
         notes = (source / "notes.md").read_text()
         self.assertIn("effective identity updates", notes)
         self.assertIn("not classified as inactive original edges", notes)
