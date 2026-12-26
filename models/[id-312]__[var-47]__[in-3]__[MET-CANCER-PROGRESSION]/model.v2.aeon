@@ -1,0 +1,166 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_ECAD -> v_AdhJunc
+v_SRC -| v_AdhJunc
+v_TGFBR -> v_PI3K_AKT
+v_RTKs -> v_PI3K_AKT
+v_FRA1 -> v_AP1
+v_JUN -> v_AP1
+v_AdhJunc -| v_BCAT_TCF
+v_GSK3 -| v_BCAT_TCF
+v_miR200 -| v_BCAT_TCF
+v_SNAI1 -| v_ECAD
+v_SNAI2 -| v_ECAD
+v_ZEB1 -| v_ECAD
+v_ZEB2 -| v_ECAD
+v_ZEB2 -> v_avB3
+v_miR200 -| v_avB3
+v_TGFBR -> v_ERK
+v_RTKs -> v_ERK
+v_SRC -> v_ERK
+v_PYK2 -> v_ERK
+v_FAK_SRC -> v_ERK
+v_P63 -> v_GRHL2
+v_ZEB1 -| v_GRHL2
+v_PI3K_AKT -| v_GSK3
+v_ERK -| v_GSK3
+v_SMAD2_3 -| v_ID
+v_SMAD5 -> v_ID
+v_ERK -> v_JNK
+v_TGFBR -> v_JNK
+v_TWIST -> v_MMP2
+v_ZEB1 -> v_MMP2
+v_PI3K_AKT -> v_NFKB
+v_TGFBR -> v_NFKB
+v_TGFBR -> v_SMAD2_3
+v_BMPR -> v_SMAD5
+v_ERK -> v_SNAI1
+v_GSK3 -| v_SNAI1
+v_SMAD2_3 -> v_SNAI1
+v_miR15 -| v_SNAI1
+v_GSK3 -| v_SNAI2
+v_NFKB -> v_SNAI2
+v_SMAD2_3 -> v_SNAI2
+v_TWIST -> v_SNAI2
+v_miR200 -| v_SNAI2
+v_TGFB -> v_TGFBR
+v_aTGFB -> v_TGFBR
+v_SMAD7 -| v_TGFBR
+v_Claudin1 -> v_TightJunc
+v_GRHL2 -> v_P63
+v_SMAD2_3 -| v_P63
+v_SNAI1 -| v_P63
+v_ID -| v_TWIST
+v_NFKB -> v_TWIST
+v_SNAI1 -| v_TWIST
+v_STAT3 -> v_TWIST
+v_OVOL2 -| v_TWIST
+v_BCAT_TCF -> v_VIM
+v_ZEB2 -> v_VIM
+v_AP1 -> v_ZEB1
+v_BCAT_TCF -> v_ZEB1
+v_ERK -> v_ZEB1
+v_GRHL2 -| v_ZEB1
+v_SNAI1 -> v_ZEB1
+v_miR200 -| v_ZEB1
+v_OVOL1 -| v_ZEB1
+v_miR205 -| v_ZEB1
+v_OVOL2 -| v_ZEB1
+v_AP1 -> v_ZEB2
+v_NFKB -> v_ZEB2
+v_miR200 -| v_ZEB2
+v_miR205 -| v_ZEB2
+v_OVOL2 -| v_ZEB2
+v_GRHL2 -> v_miR200
+v_SNAI1 -| v_miR200
+v_SNAI2 -| v_miR200
+v_TWIST -| v_miR200
+v_ZEB1 -| v_miR200
+v_ZEB2 -| v_miR200
+v_AP1 -> v_TGFB_T
+v_SNAI1 -| v_PRRX1
+v_TGFBR -> v_PRRX1
+v_RTKs -> v_STAT3
+v_SRC -> v_STAT3
+v_PYK2 -> v_STAT3
+v_SMAD5 -> v_OVOL1
+v_P63 -> v_miR205
+v_TWIST -| v_miR205
+v_BMP -> v_BMPR
+v_aBMP -> v_BMPR
+v_ZEB1 -> v_NCAD
+v_ZEB2 -> v_NCAD
+v_TWIST -> v_RTKs
+v_GF -> v_RTKs
+v_BCAT_TCF -> v_MT1_MMP
+v_avB3 -> v_aTGFB
+v_MMP2 -> v_aTGFB
+v_TGFB_T -> v_aTGFB
+v_MT1_MMP -> v_aTGFB
+v_TGFBR -> v_SRC
+v_RTKs -> v_SRC
+v_SMAD2_3 -> v_PYK2
+v_TGFBR -> v_PYK2
+v_STAT3 -> v_PYK2
+v_RTKs -> v_PYK2
+v_SRC -> v_PYK2
+v_SRC -> v_FAK_SRC
+v_SMAD2_3 -> v_miR182
+v_SMAD2_3 -> v_SMAD7
+v_OVOL1 -> v_SMAD7
+v_miR182 -| v_SMAD7
+v_mBMP -> v_aBMP
+v_ERK -> v_FRA1
+v_JNK -> v_JUN
+v_P63 -> v_mBMP
+v_GRHL2 -> v_OVOL2
+v_ZEB1 -| v_OVOL2
+v_PRRX1 -> v_miR15
+v_SNAI1 -| v_Claudin1
+v_SNAI2 -| v_Claudin1
+$v_AP1: v_FRA1 & v_JUN
+$v_AdhJunc: v_ECAD & !v_SRC
+$v_BCAT_TCF: !v_AdhJunc & !v_GSK3 & !v_miR200
+$v_BMPR: (!v_BMP & v_aBMP) | v_BMP
+$v_Claudin1: !v_SNAI1 & !v_SNAI2
+$v_ECAD: !v_SNAI1 & !v_SNAI2 & !v_ZEB1 & !v_ZEB2
+$v_ERK: (!v_TGFBR & v_RTKs & v_SRC & v_PYK2) | (v_TGFBR & !v_RTKs & v_FAK_SRC) | (v_TGFBR & v_RTKs & !v_SRC & v_FAK_SRC) | (v_TGFBR & v_RTKs & v_SRC & !v_PYK2 & v_FAK_SRC) | (v_TGFBR & v_RTKs & v_SRC & v_PYK2)
+$v_FAK_SRC: v_SRC
+$v_FRA1: v_ERK
+$v_GRHL2: v_P63 & !v_ZEB1
+$v_GSK3: !v_PI3K_AKT & !v_ERK
+$v_ID: !v_SMAD2_3 & v_SMAD5
+$v_JNK: (!v_ERK & v_TGFBR) | v_ERK
+$v_JUN: v_JNK
+$v_MMP2: (!v_TWIST & v_ZEB1) | v_TWIST
+$v_MT1_MMP: v_BCAT_TCF
+$v_NCAD: (!v_ZEB1 & v_ZEB2) | v_ZEB1
+$v_NFKB: (!v_PI3K_AKT & v_TGFBR) | v_PI3K_AKT
+$v_OVOL1: v_SMAD5
+$v_OVOL2: v_GRHL2 & !v_ZEB1
+$v_P63: v_GRHL2 & !v_SMAD2_3 & !v_SNAI1
+$v_PI3K_AKT: (!v_TGFBR & v_RTKs) | v_TGFBR
+$v_PRRX1: !v_SNAI1 & v_TGFBR
+$v_PYK2: (!v_SMAD2_3 & v_STAT3 & v_RTKs) | (v_SMAD2_3 & !v_TGFBR & v_STAT3 & v_RTKs) | (v_SMAD2_3 & v_TGFBR & !v_STAT3 & v_SRC) | (v_SMAD2_3 & v_TGFBR & v_STAT3 & !v_RTKs & v_SRC) | (v_SMAD2_3 & v_TGFBR & v_STAT3 & v_RTKs)
+$v_RTKs: (!v_TWIST & v_GF) | v_TWIST
+$v_SMAD2_3: v_TGFBR
+$v_SMAD5: v_BMPR
+$v_SMAD7: (!v_SMAD2_3 & v_OVOL1) | (v_SMAD2_3 & !v_OVOL1 & !v_miR182) | (v_SMAD2_3 & v_OVOL1)
+$v_SNAI1: v_ERK & !v_GSK3 & v_SMAD2_3 & !v_miR15
+$v_SNAI2: (!v_GSK3 & !v_NFKB & !v_SMAD2_3 & v_TWIST & !v_miR200) | (!v_GSK3 & !v_NFKB & v_SMAD2_3 & !v_miR200) | (!v_GSK3 & v_NFKB & !v_miR200)
+$v_SRC: (!v_TGFBR & v_RTKs) | v_TGFBR
+$v_STAT3: (!v_RTKs & v_PYK2) | (v_RTKs & !v_SRC & v_PYK2) | (v_RTKs & v_SRC)
+$v_TGFBR: (!v_TGFB & v_aTGFB & !v_SMAD7) | (v_TGFB & !v_SMAD7)
+$v_TGFB_T: v_AP1
+$v_TWIST: (!v_ID & !v_NFKB & !v_SNAI1 & v_STAT3 & !v_OVOL2) | (!v_ID & v_NFKB & !v_SNAI1 & !v_OVOL2)
+$v_TightJunc: v_Claudin1
+$v_VIM: (!v_BCAT_TCF & v_ZEB2) | v_BCAT_TCF
+$v_ZEB1: (!v_AP1 & !v_BCAT_TCF & !v_ERK & !v_GRHL2 & v_SNAI1 & !v_miR200 & !v_OVOL1 & !v_miR205 & !v_OVOL2) | (!v_AP1 & !v_BCAT_TCF & v_ERK & !v_GRHL2 & !v_miR200 & !v_OVOL1 & !v_miR205 & !v_OVOL2) | (!v_AP1 & v_BCAT_TCF & !v_GRHL2 & !v_miR200 & !v_OVOL1 & !v_miR205 & !v_OVOL2) | (v_AP1 & !v_GRHL2 & !v_miR200 & !v_OVOL1 & !v_miR205 & !v_OVOL2)
+$v_ZEB2: (!v_AP1 & v_NFKB & !v_miR200 & !v_miR205 & !v_OVOL2) | (v_AP1 & !v_miR200 & !v_miR205 & !v_OVOL2)
+$v_aBMP: v_mBMP
+$v_aTGFB: (!v_avB3 & v_TGFB_T & v_MT1_MMP) | (v_avB3 & !v_MMP2 & v_TGFB_T & v_MT1_MMP) | (v_avB3 & v_MMP2 & v_TGFB_T)
+$v_avB3: v_ZEB2 & !v_miR200
+$v_mBMP: v_P63
+$v_miR15: v_PRRX1
+$v_miR182: v_SMAD2_3
+$v_miR200: v_GRHL2 & !v_SNAI1 & !v_SNAI2 & !v_TWIST & !v_ZEB1 & !v_ZEB2
+$v_miR205: v_P63 & !v_TWIST

@@ -1,0 +1,48 @@
+targets,factors
+v_AP1, (v_FRA1 & v_JUN)
+v_AdhJunc, (v_ECAD & !v_SRC)
+v_BCAT_TCF, ((!v_AdhJunc & !v_GSK3) & !v_miR200)
+v_BMPR, ((!v_BMP & v_aBMP) | v_BMP)
+v_Claudin1, (!v_SNAI1 & !v_SNAI2)
+v_ECAD, (((!v_SNAI1 & !v_SNAI2) & !v_ZEB1) & !v_ZEB2)
+v_ERK, (((((((!v_TGFBR & v_RTKs) & v_SRC) & v_PYK2) | ((v_TGFBR & !v_RTKs) & v_FAK_SRC)) | (((v_TGFBR & v_RTKs) & !v_SRC) & v_FAK_SRC)) | ((((v_TGFBR & v_RTKs) & v_SRC) & !v_PYK2) & v_FAK_SRC)) | (((v_TGFBR & v_RTKs) & v_SRC) & v_PYK2))
+v_FAK_SRC, v_SRC
+v_FRA1, v_ERK
+v_GRHL2, (v_P63 & !v_ZEB1)
+v_GSK3, (!v_PI3K_AKT & !v_ERK)
+v_ID, (!v_SMAD2_3 & v_SMAD5)
+v_JNK, ((!v_ERK & v_TGFBR) | v_ERK)
+v_JUN, v_JNK
+v_MMP2, ((!v_TWIST & v_ZEB1) | v_TWIST)
+v_MT1_MMP, v_BCAT_TCF
+v_NCAD, ((!v_ZEB1 & v_ZEB2) | v_ZEB1)
+v_NFKB, ((!v_PI3K_AKT & v_TGFBR) | v_PI3K_AKT)
+v_OVOL1, v_SMAD5
+v_OVOL2, (v_GRHL2 & !v_ZEB1)
+v_P63, ((v_GRHL2 & !v_SMAD2_3) & !v_SNAI1)
+v_PI3K_AKT, ((!v_TGFBR & v_RTKs) | v_TGFBR)
+v_PRRX1, (!v_SNAI1 & v_TGFBR)
+v_PYK2, ((((((!v_SMAD2_3 & v_STAT3) & v_RTKs) | (((v_SMAD2_3 & !v_TGFBR) & v_STAT3) & v_RTKs)) | (((v_SMAD2_3 & v_TGFBR) & !v_STAT3) & v_SRC)) | ((((v_SMAD2_3 & v_TGFBR) & v_STAT3) & !v_RTKs) & v_SRC)) | (((v_SMAD2_3 & v_TGFBR) & v_STAT3) & v_RTKs))
+v_RTKs, ((!v_TWIST & v_GF) | v_TWIST)
+v_SMAD2_3, v_TGFBR
+v_SMAD5, v_BMPR
+v_SMAD7, (((!v_SMAD2_3 & v_OVOL1) | ((v_SMAD2_3 & !v_OVOL1) & !v_miR182)) | (v_SMAD2_3 & v_OVOL1))
+v_SNAI1, (((v_ERK & !v_GSK3) & v_SMAD2_3) & !v_miR15)
+v_SNAI2, ((((((!v_GSK3 & !v_NFKB) & !v_SMAD2_3) & v_TWIST) & !v_miR200) | (((!v_GSK3 & !v_NFKB) & v_SMAD2_3) & !v_miR200)) | ((!v_GSK3 & v_NFKB) & !v_miR200))
+v_SRC, ((!v_TGFBR & v_RTKs) | v_TGFBR)
+v_STAT3, (((!v_RTKs & v_PYK2) | ((v_RTKs & !v_SRC) & v_PYK2)) | (v_RTKs & v_SRC))
+v_TGFBR, (((!v_TGFB & v_aTGFB) & !v_SMAD7) | (v_TGFB & !v_SMAD7))
+v_TGFB_T, v_AP1
+v_TWIST, (((((!v_ID & !v_NFKB) & !v_SNAI1) & v_STAT3) & !v_OVOL2) | (((!v_ID & v_NFKB) & !v_SNAI1) & !v_OVOL2))
+v_TightJunc, v_Claudin1
+v_VIM, ((!v_BCAT_TCF & v_ZEB2) | v_BCAT_TCF)
+v_ZEB1, (((((((((((!v_AP1 & !v_BCAT_TCF) & !v_ERK) & !v_GRHL2) & v_SNAI1) & !v_miR200) & !v_OVOL1) & !v_miR205) & !v_OVOL2) | (((((((!v_AP1 & !v_BCAT_TCF) & v_ERK) & !v_GRHL2) & !v_miR200) & !v_OVOL1) & !v_miR205) & !v_OVOL2)) | ((((((!v_AP1 & v_BCAT_TCF) & !v_GRHL2) & !v_miR200) & !v_OVOL1) & !v_miR205) & !v_OVOL2)) | (((((v_AP1 & !v_GRHL2) & !v_miR200) & !v_OVOL1) & !v_miR205) & !v_OVOL2))
+v_ZEB2, (((((!v_AP1 & v_NFKB) & !v_miR200) & !v_miR205) & !v_OVOL2) | (((v_AP1 & !v_miR200) & !v_miR205) & !v_OVOL2))
+v_aBMP, v_mBMP
+v_aTGFB, ((((!v_avB3 & v_TGFB_T) & v_MT1_MMP) | (((v_avB3 & !v_MMP2) & v_TGFB_T) & v_MT1_MMP)) | ((v_avB3 & v_MMP2) & v_TGFB_T))
+v_avB3, (v_ZEB2 & !v_miR200)
+v_mBMP, v_P63
+v_miR15, v_PRRX1
+v_miR182, v_SMAD2_3
+v_miR200, (((((v_GRHL2 & !v_SNAI1) & !v_SNAI2) & !v_TWIST) & !v_ZEB1) & !v_ZEB2)
+v_miR205, (v_P63 & !v_TWIST)
