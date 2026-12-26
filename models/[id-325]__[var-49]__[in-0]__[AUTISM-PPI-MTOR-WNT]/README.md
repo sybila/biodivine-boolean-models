@@ -1,3 +1,13 @@
+# \[325\] AUTISM-PPI-MTOR-WNT
+
+ - Variables: 49
+ - Inputs: 0
+ - Regulations: 92
+ - Publication: https://doi.org/10.3390/biology13080606
+ - Source: https://www.mdpi.com/2079-7737/13/8/606#biology-13-00606-t0A1
+ - Keywords: curated, repaired
+
+
 ### Source
 
 The model is the 30-node protein–protein interaction network in Table A1 of Nezamuldeen and Jafri, *Biology* 13 (2024), 606, DOI `10.3390/biology13080606`. The paper concerns autism-associated variants and their convergence on Wnt and mTOR signaling. `source.raw.pdf` is an unmodified copy of the article, and `source.raw.TableA1.spiddor.txt` transcribes its published update rules (only whitespace is normalized).
@@ -22,4 +32,22 @@ The BNET encodes update functions and the required history state only. SPIDDOR's
 
 ### Verification
 
-The source is parsed and statically analyzed with `python3 sync.py 312`; the generated model exports and metadata are checked after export. The history windows are checked directly against SPIDDOR's synchronous `lastn.f`/`lastns.f` indexing, including the case `[X1,X2,X3]=[1,1,0]`, and complete synchronous trajectories are compared with an explicit reference history implementation.
+The source is parsed and statically analyzed with `python3 sync.py 325`; the generated model exports and metadata are checked after export. The history windows are checked directly against SPIDDOR's synchronous `lastn.f`/`lastns.f` indexing, including the case `[X1,X2,X3]=[1,1,0]`, and complete synchronous trajectories are compared with an explicit reference history implementation.
+
+
+### Model citation
+
+```
+@article{bbm-325,
+  title={Boolean Modeling of Biological Network Applied to Protein--Protein Interaction Network of Autism Patients},
+  author={Nezamuldeen, Leena and Jafri, Mohsin Saleet},
+  journal={Biology},
+  year={2024},
+  volume={13},
+  number={8},
+  pages={606},
+  doi={10.3390/biology13080606}
+}
+
+```
+
