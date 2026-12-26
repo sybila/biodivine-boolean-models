@@ -1,0 +1,48 @@
+{
+    "id": 324,
+    "name": "DENITRIFICATION-PSEUDOMONAS-AERUGINOSA",
+    "url-publication": "https://doi.org/10.1371/journal.pone.0118235",
+    "url-model": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118235",
+    "keywords": [
+        "curated",
+        "multi-valued"
+    ],
+    "variables": 25,
+    "variable-names": [
+        "v_Anr",
+        "v_Dnr_b1",
+        "v_Dnr_b2",
+        "v_N2O_b1",
+        "v_N2O_b2",
+        "v_N2_b1",
+        "v_N2_b2",
+        "v_NO2_b1",
+        "v_NO2_b2",
+        "v_NO_b1",
+        "v_NO_b2",
+        "v_NarXL",
+        "v_NirQ_b1",
+        "v_NirQ_b2",
+        "v_PhoPQ",
+        "v_PhoRB",
+        "v_PmrA",
+        "v_nar_b1",
+        "v_nar_b2",
+        "v_nir_b1",
+        "v_nir_b2",
+        "v_nor_b1",
+        "v_nor_b2",
+        "v_nos_b1",
+        "v_nos_b2"
+    ],
+    "inputs": 3,
+    "input-names": [
+        "v_NO3",
+        "v_O2",
+        "v_PO4"
+    ],
+    "output-names": [],
+    "regulations": 100,
+    "notes": "### Source and reconstruction\n\nThe paper specifies the denitrification network in Table 3, gives polynomial update functions in S1 Text, and gives modified transition tables for Dnr, NirQ, nar and NO2 in S2\u2013S5 Tables. `source.multivalued.sbml` is a direct transition-table encoding of those published functions. The original XLS and text supplements are retained as `source.raw.*` files.\n\nThe model contains all 15 components listed in Table 3 plus the three free external inputs O2, PO4 and NO3. The paper's prose mentions 14 variables, but Table 3 contains 15 rows; all Table 3 rows are retained. Ternary components use levels 0 (low), 1 (medium) and 2 (high).\n\n### Booleanization\n\n`source.sbml` and `source.booleanized.sbml` use the Van Ham encoding from BioLQM: a ternary component with levels 0, 1, 2 is encoded as 00, 10, 11 in its two Boolean components (`_b1`, `_b2`). BioLQM's Booleanization prevents transitions into non-admissible encodings and makes non-admissible states gardens of Eden. The original multi-valued representation is retained in `source.multivalued.sbml`.\n\n### Modifications\n\nNo biological update rules were changed. As in the paper, the current state of each ternary component is included in its transition table to prevent direct jumps between low (0) and high (2); these current-state dependencies are not intended as biological autoregulation. External inputs have no update rules.\n",
+    "bib": "@article{bbm-324,\n  title={A network biology approach to denitrification in Pseudomonas aeruginosa},\n  author={Arat, Seda and Bullerjahn, George S. and Laubenbacher, Reinhard},\n  journal={PLoS One},\n  volume={10},\n  number={2},\n  pages={e0118235},\n  year={2015},\n  publisher={Public Library of Science},\n  doi={10.1371/journal.pone.0118235}\n}\n"
+}
