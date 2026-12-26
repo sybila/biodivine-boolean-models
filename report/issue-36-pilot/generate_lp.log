@@ -1,0 +1,44 @@
+logger is set
+Outputs in '/scratch/issue36/pilot/lp/runningexample'
+List of nodes : <StringArray>
+['sbmlspecies_ES', 'sbmlspecies_P', 'sbmlspecies_S', 'sbmlspecies_E']
+Length: 4, dtype: str
+Influences have been retrieved
+Influences are now stored in another data structure
+Stats about the PKN
+            agent  ...                                            details
+0  sbmlspecies_ES  ...  {(sbmlspecies_ES, -1), (sbmlspecies_E, 1), (sb...
+1   sbmlspecies_P  ...                              {(sbmlspecies_ES, 1)}
+2   sbmlspecies_S  ...  {(sbmlspecies_E, -1), (sbmlspecies_ES, 1), (sb...
+3   sbmlspecies_E  ...  {(sbmlspecies_E, -1), (sbmlspecies_ES, 1), (sb...
+
+[4 rows x 5 columns]
+These columns have constant observatons: Index([], dtype='str')
+ts stretched
+              sbmlspecies_ES  sbmlspecies_P  sbmlspecies_S  sbmlspecies_E
+time                                                                     
+0.000000e+00            -100           -100             99            100
+1.000000e-09             -99           -100             99            100
+2.000000e-09             -99           -100             99            100
+1.000200e-05             -99            -99             99             99
+2.000200e-05             -99            -99             99             99
+ts binarized to values -1 and 1
+----------
+Processing knowledge for sbmlspecies_ES
+/scratch/issue36/cna/files/code/generate_lp.py:435: Pandas4Warning: The inplace keyword in Series.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  timecourse_subset.rename("x", inplace=True)
+/scratch/issue36/cna/files/code/generate_lp.py:450: Pandas4Warning: The inplace keyword in Series.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  timecourse_binarized_subset.rename("x", inplace=True)
+The resulting lp file describing the intergation graph of sbmlspecies_ES is in /scratch/issue36/pilot/lp/runningexample/knowledge_sbmlspecies_ES.lp
+----------
+Processing knowledge for sbmlspecies_P
+The resulting lp file describing the intergation graph of sbmlspecies_P is in /scratch/issue36/pilot/lp/runningexample/knowledge_sbmlspecies_P.lp
+----------
+Processing knowledge for sbmlspecies_S
+The resulting lp file describing the intergation graph of sbmlspecies_S is in /scratch/issue36/pilot/lp/runningexample/knowledge_sbmlspecies_S.lp
+----------
+Processing knowledge for sbmlspecies_E
+The resulting lp file describing the intergation graph of sbmlspecies_E is in /scratch/issue36/pilot/lp/runningexample/knowledge_sbmlspecies_E.lp
+End sbml2lp
