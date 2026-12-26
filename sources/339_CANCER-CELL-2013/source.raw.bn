@@ -1,0 +1,8 @@
+miR = Myc | E2F
+Myc = E2F
+p27 = p27 & !Cdk2
+Cdk4 = 0
+Cdc25 = (Myc | Cdk2 | E2F )
+Cdk2 = (Myc | Cdc25 | Cdk2 | E2F ) & !p27
+pRb = pRb & !Cdk4 & !Cdk2
+E2F = (Myc | E2F ) & !miR & !pRb

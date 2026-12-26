@@ -1,0 +1,11 @@
+v_CIb12* = (v_CIb56 or v_Mcm1 or v_CIb12) and not v_Cdc20 and not v_Cdh1 and not v_Sic1
+v_CIb56* = (v_CIb56 or v_MBF) and not v_Cdc20 and not v_Sic1
+v_CIn12* = v_SBF
+v_CIn3* = v_CIn3
+v_Cdc20* = v_Mcm1 or v_CIb12
+v_Cdh1* = (v_Cdh1 or v_Cdc20) and not v_CIb12 and not v_CIn12 and not v_CIb56
+v_MBF* = (v_CIn3 or v_MBF) and not v_CIb12
+v_Mcm1* = v_CIb56 or v_CIb12
+v_SBF* = (v_CIn3 or v_SBF) and not v_CIb12
+v_Sic1* = (v_Swi5 or v_Cdc20 or v_Sic1) and not v_CIb12 and not v_CIn12 and not v_CIb56
+v_Swi5* = (v_Mcm1 or v_Cdc20) and not v_CIb12

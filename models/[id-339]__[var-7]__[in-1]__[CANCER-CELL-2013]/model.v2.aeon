@@ -1,0 +1,28 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_Cdk2 -? v_Cdc25
+v_E2F -? v_Cdc25
+v_Myc -? v_Cdc25
+v_Cdc25 -? v_Cdk2
+v_Cdk2 -? v_Cdk2
+v_E2F -? v_Cdk2
+v_Myc -? v_Cdk2
+v_p27 -? v_Cdk2
+v_E2F -? v_E2F
+v_Myc -? v_E2F
+v_miR -? v_E2F
+v_pRb -? v_E2F
+v_E2F -? v_Myc
+v_E2F -? v_miR
+v_Myc -? v_miR
+v_Cdk2 -? v_p27
+v_p27 -? v_p27
+v_Cdk2 -? v_pRb
+v_Cdk4 -? v_pRb
+v_pRb -? v_pRb
+$v_Cdc25: v_Myc | v_Cdk2 | v_E2F
+$v_Cdk2: (v_Myc | v_Cdc25 | v_Cdk2 | v_E2F) & !v_p27
+$v_E2F: (v_Myc | v_E2F) & !v_miR & !v_pRb
+$v_Myc: v_E2F
+$v_miR: v_Myc | v_E2F
+$v_p27: v_p27 & !v_Cdk2
+$v_pRb: v_pRb & !v_Cdk4 & !v_Cdk2

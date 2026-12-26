@@ -1,0 +1,45 @@
+v_CIb12 -? v_CIb12
+v_CIb56 -? v_CIb12
+v_Cdc20 -? v_CIb12
+v_Cdh1 -? v_CIb12
+v_Mcm1 -? v_CIb12
+v_Sic1 -? v_CIb12
+v_CIb56 -? v_CIb56
+v_Cdc20 -? v_CIb56
+v_MBF -? v_CIb56
+v_Sic1 -? v_CIb56
+v_SBF -? v_CIn12
+v_CIb12 -? v_Cdc20
+v_Mcm1 -? v_Cdc20
+v_CIb12 -? v_Cdh1
+v_CIb56 -? v_Cdh1
+v_CIn12 -? v_Cdh1
+v_Cdc20 -? v_Cdh1
+v_Cdh1 -? v_Cdh1
+v_CIb12 -? v_MBF
+v_CIn3 -? v_MBF
+v_MBF -? v_MBF
+v_CIb12 -? v_Mcm1
+v_CIb56 -? v_Mcm1
+v_CIb12 -? v_SBF
+v_CIn3 -? v_SBF
+v_SBF -? v_SBF
+v_CIb12 -? v_Sic1
+v_CIb56 -? v_Sic1
+v_CIn12 -? v_Sic1
+v_Cdc20 -? v_Sic1
+v_Sic1 -? v_Sic1
+v_Swi5 -? v_Sic1
+v_CIb12 -? v_Swi5
+v_Cdc20 -? v_Swi5
+v_Mcm1 -? v_Swi5
+$v_CIb12: (v_CIb56 | v_Mcm1 | v_CIb12) & !v_Cdc20 & !v_Cdh1 & !v_Sic1
+$v_CIb56: (v_CIb56 | v_MBF) & !v_Cdc20 & !v_Sic1
+$v_CIn12: v_SBF
+$v_Cdc20: v_Mcm1 | v_CIb12
+$v_Cdh1: (v_Cdh1 | v_Cdc20) & !v_CIb12 & !v_CIn12 & !v_CIb56
+$v_MBF: (v_CIn3 | v_MBF) & !v_CIb12
+$v_Mcm1: v_CIb56 | v_CIb12
+$v_SBF: (v_CIn3 | v_SBF) & !v_CIb12
+$v_Sic1: (v_Swi5 | v_Cdc20 | v_Sic1) & !v_CIb12 & !v_CIn12 & !v_CIb56
+$v_Swi5: (v_Mcm1 | v_Cdc20) & !v_CIb12
