@@ -47,3 +47,7 @@ The following regulations were changed from `dual` to `unknown` because their up
  - `PMV_pos_ -> PMV_neg`
  - `phot1_complex -> AnionCh`
  - `phot1_complex -> PP1cc_2`
+
+### Alternative corrected CellCollective source
+
+`source.corrected.bnet` is from the [corrected collection](https://github.com/kyuhyongpark/cubewalkers-analysis/tree/ffe6358563578f009ca38303bd38ac7cc89e3011/models/corrected_models), not the active default. It encodes the `CO2_high`/`CO2` constraint in four update functions; four update functions differ.

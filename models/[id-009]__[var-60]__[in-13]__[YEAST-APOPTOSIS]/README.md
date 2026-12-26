@@ -31,6 +31,10 @@ The following regulations were changed from `dual` to `unknown` because their up
  - `Stress -> SLT2`
  - `YCA1 -> Apoptosis`
 
+### Alternative corrected CellCollective source
+
+`source.corrected.bnet` is from the [corrected collection](https://github.com/kyuhyongpark/cubewalkers-analysis/tree/ffe6358563578f009ca38303bd38ac7cc89e3011/models/corrected_models), not the active default. It fixes `HK=1`, removes `HK`, and changes 16 update functions (73 to 72 nodes).
+
 
 ### Model citation
 
