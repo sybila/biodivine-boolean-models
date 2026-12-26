@@ -142,7 +142,10 @@ def rule(name, s):
         zfp5 = s["ZFP5"]
         if ac == 2 or (ac != 0 and (aux == 2 or (aux != 0 and (wrky75 == 0 or zfp5 == 2)))):
             return 2
-        if (ac == 0 and aux == 2) or (ac == 1 and aux == 1 and zfp5 < 2 and wrky75 < 2):
+        # Supplementary row D includes WRKY75=2 when ZFP5 is 0 or 1.
+        # The C driver's additional `wrky75 < 2` restriction is intentionally
+        # not used here; the level-2 cases above remain unchanged.
+        if (ac == 0 and aux == 2) or (ac == 1 and aux == 1 and zfp5 < 2):
             return 1
         return 0
     if name == "TRY":

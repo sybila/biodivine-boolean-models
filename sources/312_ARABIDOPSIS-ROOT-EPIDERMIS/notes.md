@@ -14,6 +14,7 @@ This is the single-cell GRN, not a Boolean encoding of the full spatial reaction
 
 The supplementary truth tables are followed where they differ from the C driver:
 
+- `CPC`: supplementary row D gives `CPC=1` for `AC=1`, `AUX=1`, `WRKY75∈{1,2}`, and `ZFP5∈{0,1}`. The C driver additionally requires `WRKY75<2` and therefore returns 0 for `WRKY75=2`; this entry follows the published table. The level-2 cases (`WRKY75=0` or `ZFP5=2`) remain unchanged.
 - `TRY`: the table gives `TRY=2` for `AC=1`, `AUX=2` regardless of `WRKY75`; the C driver instead returns 0 for `WRKY75=1,2` in that case.
 - `IC`: supplementary row G gives `IC=1` for `CPC=2`, `TRY=0` for either `ETC1` value; the C driver returns 2 when `ETC1=1`.
 - `SCM`: the executable rule is used (`JKD=1`, `IC>0`, and `AC<2`). The preprint table has overlapping/ambiguous rows for `AC=2` and nonzero `IC`.
@@ -23,5 +24,5 @@ For combinations left unspecified by the tables, the C driver supplies the behav
 ### Verification
 
 - `convert.py` regenerated both source files byte-for-byte across different Python hash seeds; both included raw source files match their downloaded originals.
-- All 398 valid-level table entries were checked against an independent Python transcription of the supplementary rules and the documented C fallbacks. All 1,856 encoded BNET evaluations (including invalid threshold pairs) matched the table semantics, and every generated three-level output pair was valid.
-- AEON parsed the source and all seven exported model formats. `python3 sync.py 312` completed successfully and reported 19 regulated variables, ten inputs, and 76 regulations.
+- All 398 valid-level table entries were checked against an independent Python transcription of the supplementary rules and the documented C fallbacks. All 1,856 encoded BNET evaluations (including invalid threshold pairs) matched the table semantics, and every generated three-level output pair was valid. The included `verify.py` additionally checks both CPC row-D counterexamples (`WRKY75=2`, `ZFP5=0` and `ZFP5=1`) in JSON and BNET, plus the level-2 preservation cases.
+- AEON parsed the source and all seven exported model formats. `python3 sync.py 312` completed successfully and reported 19 regulated variables, ten inputs, and 72 regulations.
