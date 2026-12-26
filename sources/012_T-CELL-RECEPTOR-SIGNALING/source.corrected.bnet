@@ -1,0 +1,105 @@
+# Alternative corrected CellCollective source for BBM issue #97; not used by sync.py.
+# Source: https://github.com/kyuhyongpark/cubewalkers-analysis/blob/ffe6358563578f009ca38303bd38ac7cc89e3011/models/corrected_models/T%20Cell%20Receptor%20Signaling.txt
+# Original SHA-256: 9adc3783ba3e1e9970dd240961af2701fa8b08ac24e7f692624e1fe31c42bd3b
+# Boolean operators normalized from &&/|| to &/|; identity and constant rules retained.
+# constant nodes from the original paper: lckr_input=1, unknown_input=1, unknown_input2=0, unknown_input3=1
+# fix: rule for bcl10 and gap are switched
+# removed merged source nodes unknown_input, unknown_input2, unknown_input3 and made their regulators constants.
+creb,	rsk
+ikkg,	card11a & pkcth
+card11a,	card11 & bcl10 & malt1
+vav1,	!(!sh3bp2 & !xx | !zap70 & !xx)
+plcga,	vav1 & itk & !ccblp2 & zap70 & slp76 & plcgb
+lat,	zap70
+card11,	1
+tcrlig,	tcrlig_input
+lckp1,	!shp1 & !csk & lckr & cd45 & cd4
+fyn,	lckp1 & cd45 | tcrb & lckr
+fos,	erk
+sre,	!(!rac1p2 & !cdc42)
+hpk1,	lat
+bcl10,	1
+mek,	raf
+rlk,	lckp1
+cam,	ca
+sh3bp2,	lat & zap70
+gadd45,	1
+jnk,	!(!mekk1 & !mkk4)
+bcat,	!gsk3
+ip3,	plcga
+ccblp1,	ccblr & zap70
+camk4,	cam
+shp1,	lckp1 & !erk
+sos,	grb2
+ccblr,	1
+rasgrp,	dag
+pip3,	!ship1 & pi3k & !pten
+itk,	pip3 & zap70 & slp76
+vav3,	sh3bp2
+bad,	!pkb
+ccblp2,	fyn & ccblr
+bclxl,	!bad
+akap79,	0
+tcrb,	tcrlig & !ccblp1
+malt1,	1
+zap70,	!ccblp1 & abl & tcrp
+nfat,	calcin
+pkb,	pdk1
+gads,	lat
+nfkb,	!ikb
+lckp2,	tcrb & lckr
+rac1r,	1
+gsk3,	!pkb
+mekk1,	!(!hpk1 & !rac1p2 & !cdc42)
+cyc1,	!gsk3
+gap,	0
+csk,	pag
+cre,	creb
+camk2,	cam
+calpr1,	0
+p38,	!gadd45 & zap70
+rac1p1,	vav1 & rac1r
+pag,	fyn & !tcrb
+ikb,	!ikkab
+Dummy,	vav1 & itk & !ccblp2 & zap70 & slp76 & plcgb
+erk,	mek
+ship1,	0
+pi3k,	lckp2 & !cblb | !cblb & xx
+p70s,	pdk1
+rsk,	erk
+dag,	plcga & !dgk
+dgk,	tcrb
+grb2,	lat
+abl,	!(!lckp1 & !fyn)
+calcin,	cam & !akap79 & !calpr1 & !cabin1
+raf,	ras
+p27k,	!pkb
+cabin1,	!camk4
+cblb,	!cd28
+tcrp,	lckp1 & tcrb | fyn & tcrb
+lckr,	lckr_input
+xx,	cd28
+mlk3,	!(!hpk1 & !rac1p1)
+slp76,	zap70 & gads & !gab2
+pkcth,	vav1 & dag & pdk1
+rac1p2,	vav3 & rac1r
+plcgb,	lat
+cdc42,	0
+ikkab,	ikkg & camk2
+ca,	ip3
+cd28,	cd28_input
+ap1,	fos & jun
+jun,	jnk
+cd45,	1
+p21c,	!pkb
+pdk1,	pip3
+gab2,	lat & zap70 & gads | lat & zap70 & grb2
+ras,	sos & rasgrp & !gap
+fkhr,	!pkb
+pten,	0
+mkk4,	!(!mekk1 & !mlk3)
+shp2,	gab2
+cd4,	cd4
+lckr_input,	1
+cd28_input,	cd28_input
+tcrlig_input,	tcrlig_input
