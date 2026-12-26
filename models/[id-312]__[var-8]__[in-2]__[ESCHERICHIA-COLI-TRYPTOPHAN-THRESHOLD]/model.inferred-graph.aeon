@@ -1,0 +1,30 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_Em -| v_E
+v_omega_im -| v_E
+v_L -> v_Em
+v_omega_im -| v_Em
+v_M -> v_L
+v_omega_im -| v_L
+v_W -| v_M
+v_Wm -> v_M
+v_omega_i -| v_M
+v_M -| v_R
+v_R -| v_R
+v_Wm -| v_R
+v_omega_im -> v_R
+v_Em -> v_T
+v_M -| v_T
+v_W -| v_T
+v_E -> v_W
+v_L -| v_W
+v_R -| v_W
+v_Em -> v_Wm
+v_omega_i -| v_Wm
+$v_E: !v_Em & !v_omega_im
+$v_Em: v_L | !v_omega_im
+$v_L: v_M | !v_omega_im
+$v_M: (v_Wm & !v_W) | (v_Wm & !v_omega_i) | (!v_W & !v_omega_i)
+$v_R: (v_omega_im & !v_M & !v_R) | (v_omega_im & !v_M & !v_Wm) | (v_omega_im & !v_R & !v_Wm) | (!v_M & !v_R & !v_Wm)
+$v_T: (v_Em & !v_M) | (v_Em & !v_W) | (!v_M & !v_W)
+$v_W: v_E & !v_L & !v_R
+$v_Wm: v_Em & !v_omega_i
