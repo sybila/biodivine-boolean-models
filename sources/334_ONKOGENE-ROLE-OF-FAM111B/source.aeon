@@ -1,0 +1,95 @@
+DNA_Damage -> ATM
+$ATM: DNA_Damage
+
+ATM -> p53
+Sirt_1 -| p53
+Sigma14_3_3 -> p53
+Mdm2 -| p53
+BAG3 -| p53
+$p53: (ATM | !Sirt_1 | Sigma14_3_3) & !Mdm2 & !BAG3
+
+Wip1 -| Mdm2
+p53 -> Mdm2
+ATM -| Mdm2
+$Mdm2: (!Wip1 | p53) & !ATM
+
+Sirt_1 -| p53_Low
+p53 -> p53_Low
+p53_High -| p53_Low
+p53_INP1 -| p53_Low
+$p53_Low: !Sirt_1 & !p53_High & (p53 | !p53_INP1)
+
+Sirt_1 -| p53_High
+p53_Low -| p53_High
+p53 -> p53_High
+Wip1 -| p53_High
+$p53_High: !p53_Low & (!Sirt_1 | !Wip1) & p53
+
+p53 -| FAM111B
+$FAM111B: !p53
+
+FAM111B -> BAG3
+$BAG3: FAM111B
+
+E2F1 -> Sirt_1
+$Sirt_1: E2F1
+
+p53_Low -> p53_INP1
+p53_High -> p53_INP1
+$p53_INP1: p53_Low | p53_High
+
+p53_Low -> Wip1
+$Wip1: p53_Low
+
+p53_Low -> CDKN1A
+Caspase -| CDKN1A
+$CDKN1A: p53_Low & !Caspase
+
+p53_Low -> Sigma14_3_3
+$Sigma14_3_3: p53_Low
+
+ATM -| Cdc25c
+Sigma14_3_3 -| Cdc25c
+$Cdc25c: !ATM & !Sigma14_3_3
+
+Cdc25c -> CDK1_CycB
+Sigma14_3_3 -| CDK1_CycB
+CDKN1A -| CDK1_CycB
+$CDK1_CycB: Cdc25c & !Sigma14_3_3 & !CDKN1A
+
+CDK1_CycB -| RB
+$RB: !CDK1_CycB
+
+p53_High -> PUMA
+$PUMA: p53_High
+
+PUMA -| BCL2
+E2F1 -> BCL2
+BAG3 -> BCL2
+$BCL2: (E2F1 | BAG3) & !PUMA
+
+BCL2 -| BAX
+Wip1 -| BAX
+PUMA -> BAX
+$BAX: !BCL2 & !Wip1 & PUMA
+
+RB -| E2F1
+Cdc25c -> E2F1
+ATM -> E2F1
+Sirt_1 -| E2F1
+E2F1 -> E2F1
+$E2F1: !RB & ((Cdc25c & ATM) | !Sirt_1 | E2F1)
+
+BCL2 -| Caspase
+CDKN1A -| Caspase
+BAX -> Caspase
+$Caspase: !(BCL2 & CDKN1A) & BAX
+
+CDK1_CycB -> Proliferation
+$Proliferation: CDK1_CycB
+
+CDKN1A -> Cell_cycle_Arrest
+$Cell_cycle_Arrest: CDKN1A
+
+Caspase -> Apoptosis
+$Apoptosis: Caspase
