@@ -1,0 +1,368 @@
+Node HTRA2 {
+  rate_up = 0;
+  rate_down = $u_HTRA2;
+}
+
+Node AKT1_phosphorylated {
+  rate_up = 0;
+  rate_down = $u_AKT1_phosphorylated;
+}
+
+Node PINK1 {
+  rate_up = 0;
+  rate_down = $u_PINK1;
+}
+
+Node SNCA {
+  rate_up = 0;
+  rate_down = $u_SNCA;
+}
+
+Node AMPK_complex_neuron {
+  rate_up = 0;
+  rate_down = $u_AMPK_complex_neuron;
+}
+
+Node CLPP {
+  rate_up = 0;
+  rate_down = $u_CLPP;
+}
+
+Node MAPK9_mitochondrial_matrix {
+  logic = (mt_UPR_phenotype);
+  rate_up = @logic ? $u_MAPK9_mitochondrial_matrix : 0;
+  rate_down = @logic ? 0 : $d_MAPK9_mitochondrial_matrix;
+}
+
+Node HSPD1 {
+  rate_up = 0;
+  rate_down = $u_HSPD1;
+}
+
+Node HSPE1 {
+  rate_up = 0;
+  rate_down = $u_HSPE1;
+}
+
+Node ROS_simple_molecule_mitochondrial_matrix {
+  rate_up = 0;
+  rate_down = $u_ROS_simple_molecule_mitochondrial_matrix;
+}
+
+Node mt_UPR_phenotype {
+  logic = (!CLPP & generic_protein_mitochondrial_matrix) | (CLPP);
+  rate_up = @logic ? $u_mt_UPR_phenotype : 0;
+  rate_down = @logic ? 0 : $d_mt_UPR_phenotype;
+}
+
+Node generic_protein_mitochondrial_matrix {
+  logic = (!HTRA2) | (HTRA2 & !HSPD1 & !HSPE1 & generic_protein_mitochondrial_matrix) | (HTRA2 & !HSPD1 & HSPE1) | (HTRA2 & HSPD1);
+  rate_up = @logic ? $u_generic_protein_mitochondrial_matrix : 0;
+  rate_down = @logic ? 0 : $d_generic_protein_mitochondrial_matrix;
+}
+
+Node MAPK8 {
+  rate_up = 0;
+  rate_down = $u_MAPK8;
+}
+
+Node neuron {
+  logic = (!MAPK8 & neuron) | (MAPK8);
+  rate_up = @logic ? $u_neuron : 0;
+  rate_down = @logic ? 0 : $d_neuron;
+}
+
+Node ROS_simple_molecule_neuron {
+  rate_up = 0;
+  rate_down = $u_ROS_simple_molecule_neuron;
+}
+
+Node MAP3K5 {
+  logic = (ROS_simple_molecule_neuron);
+  rate_up = @logic ? $u_MAP3K5 : 0;
+  rate_down = @logic ? 0 : $d_MAP3K5;
+}
+
+Node SIRT3 {
+  logic = (!ROS_simple_molecule_mitochondrial_matrix & !generic_protein_mitochondrial_matrix & SIRT3) | (!ROS_simple_molecule_mitochondrial_matrix & generic_protein_mitochondrial_matrix) | (ROS_simple_molecule_mitochondrial_matrix);
+  rate_up = @logic ? $u_SIRT3 : 0;
+  rate_down = @logic ? 0 : $d_SIRT3;
+}
+
+Node FOXO3_mitochondrial_matrix {
+  logic = (SIRT3);
+  rate_up = @logic ? $u_FOXO3_mitochondrial_matrix : 0;
+  rate_down = @logic ? 0 : $d_FOXO3_mitochondrial_matrix;
+}
+
+Node DDIT3 {
+  rate_up = 0;
+  rate_down = $u_DDIT3;
+}
+
+Node FOXO3_nucleus {
+  logic = (!SIRT3 & FOXO3_mitochondrial_matrix) | (SIRT3);
+  rate_up = @logic ? $u_FOXO3_nucleus : 0;
+  rate_down = @logic ? 0 : $d_FOXO3_nucleus;
+}
+
+Node TF_CHOP_FOXO_complex {
+  logic = (!DDIT3 & FOXO3_nucleus) | (DDIT3);
+  rate_up = @logic ? $u_TF_CHOP_FOXO_complex : 0;
+  rate_down = @logic ? 0 : $d_TF_CHOP_FOXO_complex;
+}
+
+Node PPARGC1A_phosphorylated {
+  rate_up = 0;
+  rate_down = $u_PPARGC1A_phosphorylated;
+}
+
+Node CAT_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_CAT_rna : 0;
+  rate_down = @logic ? 0 : $d_CAT_rna;
+}
+
+Node EIF4EBP1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_EIF4EBP1_rna : 0;
+  rate_down = @logic ? 0 : $d_EIF4EBP1_rna;
+}
+
+Node DNM1L_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_DNM1L_rna : 0;
+  rate_down = @logic ? 0 : $d_DNM1L_rna;
+}
+
+Node BECN1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_BECN1_rna : 0;
+  rate_down = @logic ? 0 : $d_BECN1_rna;
+}
+
+Node FIS1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_FIS1_rna : 0;
+  rate_down = @logic ? 0 : $d_FIS1_rna;
+}
+
+Node TFAM_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_TFAM_rna : 0;
+  rate_down = @logic ? 0 : $d_TFAM_rna;
+}
+
+Node MAP1LC3A_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_MAP1LC3A_rna : 0;
+  rate_down = @logic ? 0 : $d_MAP1LC3A_rna;
+}
+
+Node MUL1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_MUL1_rna : 0;
+  rate_down = @logic ? 0 : $d_MUL1_rna;
+}
+
+Node GABARAPL1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_GABARAPL1_rna : 0;
+  rate_down = @logic ? 0 : $d_GABARAPL1_rna;
+}
+
+Node ATG12_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_ATG12_rna : 0;
+  rate_down = @logic ? 0 : $d_ATG12_rna;
+}
+
+Node MFN2_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_MFN2_rna : 0;
+  rate_down = @logic ? 0 : $d_MFN2_rna;
+}
+
+Node SOD2_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_SOD2_rna : 0;
+  rate_down = @logic ? 0 : $d_SOD2_rna;
+}
+
+Node BNIP3_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_BNIP3_rna : 0;
+  rate_down = @logic ? 0 : $d_BNIP3_rna;
+}
+
+Node GPX1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_GPX1_rna : 0;
+  rate_down = @logic ? 0 : $d_GPX1_rna;
+}
+
+Node BNIP3L_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_BNIP3L_rna : 0;
+  rate_down = @logic ? 0 : $d_BNIP3L_rna;
+}
+
+Node MAPK9_nucleus {
+  logic = (MAPK9_mitochondrial_matrix);
+  rate_up = @logic ? $u_MAPK9_nucleus : 0;
+  rate_down = @logic ? 0 : $d_MAPK9_nucleus;
+}
+
+Node JUN {
+  rate_up = 0;
+  rate_down = $u_JUN;
+}
+
+Node TF_AP_1_complex {
+  logic = (!MAPK9_nucleus & JUN) | (MAPK9_nucleus);
+  rate_up = @logic ? $u_TF_AP_1_complex : 0;
+  rate_down = @logic ? 0 : $d_TF_AP_1_complex;
+}
+
+Node FOXO3_neuron {
+  logic = (AMPK_complex_neuron);
+  rate_up = @logic ? $u_FOXO3_neuron : 0;
+  rate_down = @logic ? 0 : $d_FOXO3_neuron;
+}
+
+Node SIRT1 {
+  logic = (PINK1);
+  rate_up = @logic ? $u_SIRT1 : 0;
+  rate_down = @logic ? 0 : $d_SIRT1;
+}
+
+Node SIRT2 {
+  rate_up = 0;
+  rate_down = $u_SIRT2;
+}
+
+Node MAPK9_phosphorylated {
+  logic = (MAP3K5);
+  rate_up = @logic ? $u_MAPK9_phosphorylated : 0;
+  rate_down = @logic ? 0 : $d_MAPK9_phosphorylated;
+}
+
+Node AMPK_complex_nucleus {
+  rate_up = 0;
+  rate_down = $u_AMPK_complex_nucleus;
+}
+
+Node FOXO3_acetylated_phosphorylated {
+  logic = (!AKT1_phosphorylated & !neuron & !FOXO3_acetylated_phosphorylated & TF_FOXO3_complex_nucleus) | (!AKT1_phosphorylated & !neuron & FOXO3_acetylated_phosphorylated) | (!AKT1_phosphorylated & neuron) | (AKT1_phosphorylated);
+  rate_up = @logic ? $u_FOXO3_acetylated_phosphorylated : 0;
+  rate_down = @logic ? 0 : $d_FOXO3_acetylated_phosphorylated;
+}
+
+Node PPARGC1A_rna {
+  logic = (!SNCA) | (SNCA & TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_PPARGC1A_rna : 0;
+  rate_down = @logic ? 0 : $d_PPARGC1A_rna;
+}
+
+Node TXNIP_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_TXNIP_rna : 0;
+  rate_down = @logic ? 0 : $d_TXNIP_rna;
+}
+
+Node FASLG_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_FASLG_rna : 0;
+  rate_down = @logic ? 0 : $d_FASLG_rna;
+}
+
+Node BCL2L11_rna {
+  logic = (!TF_CHOP_FOXO_complex & TF_FOXO3_complex_nucleus) | (TF_CHOP_FOXO_complex);
+  rate_up = @logic ? $u_BCL2L11_rna : 0;
+  rate_down = @logic ? 0 : $d_BCL2L11_rna;
+}
+
+Node BBC3_rna {
+  logic = (!TF_CHOP_FOXO_complex & TF_FOXO3_complex_nucleus) | (TF_CHOP_FOXO_complex);
+  rate_up = @logic ? $u_BBC3_rna : 0;
+  rate_down = @logic ? 0 : $d_BBC3_rna;
+}
+
+Node TF_FOXO3_complex_nucleus {
+  logic = (!PPARGC1A_phosphorylated & !FOXO3_neuron & !SIRT1 & !SIRT2 & !MAPK9_phosphorylated & !AMPK_complex_nucleus & !FOXO3_acetylated_phosphorylated & TF_FOXO3_complex_nucleus) | (!PPARGC1A_phosphorylated & !FOXO3_neuron & !SIRT1 & !SIRT2 & !MAPK9_phosphorylated & !AMPK_complex_nucleus & FOXO3_acetylated_phosphorylated) | (!PPARGC1A_phosphorylated & !FOXO3_neuron & !SIRT1 & !SIRT2 & !MAPK9_phosphorylated & AMPK_complex_nucleus) | (!PPARGC1A_phosphorylated & !FOXO3_neuron & !SIRT1 & !SIRT2 & MAPK9_phosphorylated) | (!PPARGC1A_phosphorylated & !FOXO3_neuron & !SIRT1 & SIRT2) | (!PPARGC1A_phosphorylated & !FOXO3_neuron & SIRT1) | (!PPARGC1A_phosphorylated & FOXO3_neuron) | (PPARGC1A_phosphorylated);
+  rate_up = @logic ? $u_TF_FOXO3_complex_nucleus : 0;
+  rate_down = @logic ? 0 : $d_TF_FOXO3_complex_nucleus;
+}
+
+Node MAPK14_phosphorylated {
+  logic = (MAP3K5);
+  rate_up = @logic ? $u_MAPK14_phosphorylated : 0;
+  rate_down = @logic ? 0 : $d_MAPK14_phosphorylated;
+}
+
+Node response_to_oxidative_stress_phenotype {
+  logic = (!CAT_rna & !SOD2_rna & GPX1_rna) | (!CAT_rna & SOD2_rna) | (CAT_rna);
+  rate_up = @logic ? $u_response_to_oxidative_stress_phenotype : 0;
+  rate_down = @logic ? 0 : $d_response_to_oxidative_stress_phenotype;
+}
+
+Node translation_phenotype {
+  logic = (!EIF4EBP1_rna);
+  rate_up = @logic ? $u_translation_phenotype : 0;
+  rate_down = @logic ? 0 : $d_translation_phenotype;
+}
+
+Node Fission_Fusion_phenotype {
+  logic = (!DNM1L_rna & !FIS1_rna & MFN2_rna) | (!DNM1L_rna & FIS1_rna) | (DNM1L_rna);
+  rate_up = @logic ? $u_Fission_Fusion_phenotype : 0;
+  rate_down = @logic ? 0 : $d_Fission_Fusion_phenotype;
+}
+
+Node autophagy_phenotype {
+  logic = (!BECN1_rna & !MAP1LC3A_rna & !MUL1_rna & !GABARAPL1_rna & !ATG12_rna & !BNIP3_rna & BNIP3L_rna) | (!BECN1_rna & !MAP1LC3A_rna & !MUL1_rna & !GABARAPL1_rna & !ATG12_rna & BNIP3_rna) | (!BECN1_rna & !MAP1LC3A_rna & !MUL1_rna & !GABARAPL1_rna & ATG12_rna) | (!BECN1_rna & !MAP1LC3A_rna & !MUL1_rna & GABARAPL1_rna) | (!BECN1_rna & !MAP1LC3A_rna & MUL1_rna) | (!BECN1_rna & MAP1LC3A_rna) | (BECN1_rna);
+  rate_up = @logic ? $u_autophagy_phenotype : 0;
+  rate_down = @logic ? 0 : $d_autophagy_phenotype;
+}
+
+Node mitochondrial_biogenesis_phenotype {
+  logic = (!TFAM_rna & PPARGC1A_rna) | (TFAM_rna);
+  rate_up = @logic ? $u_mitochondrial_biogenesis_phenotype : 0;
+  rate_down = @logic ? 0 : $d_mitochondrial_biogenesis_phenotype;
+}
+
+Node DDIT3_rna {
+  logic = (TF_AP_1_complex);
+  rate_up = @logic ? $u_DDIT3_rna : 0;
+  rate_down = @logic ? 0 : $d_DDIT3_rna;
+}
+
+Node CEBPB_rna {
+  logic = (TF_AP_1_complex);
+  rate_up = @logic ? $u_CEBPB_rna : 0;
+  rate_down = @logic ? 0 : $d_CEBPB_rna;
+}
+
+Node apoptosis_phenotype {
+  logic = (!TXNIP_rna & !FASLG_rna & !BCL2L11_rna & BBC3_rna) | (!TXNIP_rna & !FASLG_rna & BCL2L11_rna) | (!TXNIP_rna & FASLG_rna) | (TXNIP_rna);
+  rate_up = @logic ? $u_apoptosis_phenotype : 0;
+  rate_down = @logic ? 0 : $d_apoptosis_phenotype;
+}
+
+Node PINK1_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_PINK1_rna : 0;
+  rate_down = @logic ? 0 : $d_PINK1_rna;
+}
+
+Node SESN3_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_SESN3_rna : 0;
+  rate_down = @logic ? 0 : $d_SESN3_rna;
+}
+
+Node RICTOR_rna {
+  logic = (TF_FOXO3_complex_nucleus);
+  rate_up = @logic ? $u_RICTOR_rna : 0;
+  rate_down = @logic ? 0 : $d_RICTOR_rna;
+}
+
