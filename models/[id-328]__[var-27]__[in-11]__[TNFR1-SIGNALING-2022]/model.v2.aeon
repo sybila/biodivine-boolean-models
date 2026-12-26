@@ -1,0 +1,81 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_CAD -? v_APOPTOSIS
+v_PARP_STAR -? v_APOPTOSIS
+v_P14_3_3 -? v_BAD_14_3_3
+v_PKB -? v_BAD_14_3_3
+v_BAD_14_3_3 -? v_BAX
+v_BCL_XL -? v_BAX
+v_C3_P17 -? v_BCL_XL
+v_NFKB -? v_BCL_XL
+v_C3_P20 -? v_C3_P17
+v_C8_STAR -? v_C3_P17
+v_XIAP -? v_C3_P17
+v_C3_P17 -? v_C3_P20
+v_C8_STAR -? v_C3_P20
+v_SMAC -? v_C3_P20
+v_XIAP -? v_C3_P20
+v_C8 -? v_C8_COMP2
+v_COMP2 -? v_C8_COMP2
+v_C8 -? v_C8_DISC
+v_DISC -? v_C8_DISC
+v_C8_COMP2 -? v_C8_STAR
+v_C8_DISC -? v_C8_STAR
+v_FLIP -? v_C8_STAR
+v_PARP_STAR -? v_CAD
+v_CIAP1_2 -? v_CIAP1_2_STAR
+v_NFKB -? v_CIAP1_2_STAR
+v_SMAC -? v_CIAP1_2_STAR
+v_CIAP1_2_STAR -? v_COMP1
+v_RIP -? v_COMP1
+v_TNFR1 -? v_COMP1
+v_TRADD -? v_COMP1
+v_TRAF2 -? v_COMP1
+v_COMP1 -? v_COMP1_IKK_STAR
+v_IKK_STAR -? v_COMP1_IKK_STAR
+v_COMP1 -? v_COMP2
+v_FADD -? v_COMP2
+v_FADD -? v_DISC
+v_FAS -? v_DISC
+v_FASL -? v_FAS
+v_NFKB -? v_FLIP
+v_COMP1_IKK_STAR -? v_IKBA_STAR
+v_IKK_STAR -? v_IKBA_STAR
+v_IKK -? v_IKK_STAR
+v_PI3K -? v_IKK_STAR
+v_RAF1 -? v_IKK_STAR
+v_IKBA_STAR -? v_NFKB
+v_C3_P17 -? v_PARP_STAR
+v_PARP -? v_PARP_STAR
+v_NFKB -? v_PI3K
+v_PI3K -? v_PKB
+v_PI3K -? v_RAF1
+v_BAX -? v_SMAC
+v_TNFA -? v_TNFR1
+v_NFKB -? v_XIAP
+$v_APOPTOSIS: v_CAD & !v_PARP_STAR
+$v_BAD_14_3_3: v_P14_3_3 & v_PKB
+$v_BAX: !v_BCL_XL & !v_BAD_14_3_3
+$v_BCL_XL: v_NFKB & !v_C3_P17
+$v_C3_P17: (v_C3_P20 & !v_XIAP) | (v_C8_STAR & !v_XIAP)
+$v_C3_P20: (v_SMAC & v_C3_P17 & !v_XIAP) | (v_C8_STAR & !v_XIAP)
+$v_C8_COMP2: v_C8 & v_COMP2
+$v_C8_DISC: v_C8 & v_DISC
+$v_C8_STAR: v_C8_COMP2 | (v_C8_DISC & !v_FLIP)
+$v_CAD: !v_PARP_STAR
+$v_CIAP1_2_STAR: v_CIAP1_2 | v_NFKB | !v_SMAC
+$v_COMP1: v_TRADD & v_TRAF2 & v_RIP & v_TNFR1 & v_CIAP1_2_STAR
+$v_COMP1_IKK_STAR: v_COMP1 & v_IKK_STAR
+$v_COMP2: v_COMP1 & v_FADD
+$v_DISC: v_FAS & v_FADD
+$v_FAS: v_FASL
+$v_FLIP: v_NFKB
+$v_IKBA_STAR: !v_IKK_STAR & !v_COMP1_IKK_STAR
+$v_IKK_STAR: v_IKK & v_PI3K & v_RAF1
+$v_NFKB: !v_IKBA_STAR
+$v_PARP_STAR: v_PARP & !v_C3_P17
+$v_PI3K: v_NFKB
+$v_PKB: v_PI3K
+$v_RAF1: v_PI3K
+$v_SMAC: v_BAX
+$v_TNFR1: v_TNFA
+$v_XIAP: v_NFKB
