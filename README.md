@@ -64,4 +64,6 @@ Run `python3 check_ginsim.py MODEL.zginml` after installing the repository requi
 
 Use `--sbml EXPORT.sbml` to compare the update rules with a Boolean SBML-qual file that uses the same node IDs. The command exits with status 1 if the rules differ and 2 if it cannot analyze the inputs. Multivalued GINML currently returns status 2. The checker reports findings without modifying model files.
 
+Run `python3 -m unittest discover -s tests -p 'test_check_ginsim.py'` for the repository-wide regression audit. It checks every Boolean GINML source and verifies that each inactive edge is listed in that model's `notes.md`; multivalued files remain outside the checker's scope.
+
 > Copyright of all models belongs to their respective authors and/or publishers. All other information is provided as is for free reproduction.

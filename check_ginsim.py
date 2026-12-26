@@ -28,9 +28,17 @@ def read_graph(path):
 
 def rule_bdd(node, edges, context, aliases):
     target = node.attrib["id"]
-    if node.get("input", "").lower() in {"true", "1"}:
-        if edges or node.findall("parameter") or node.findall("value"):
-            raise ValueError(f"{target}: an input node has regulators or rules")
+    # An input without an explicit update rule remains a free input.  GINML
+    # can nevertheless declare incoming edges for it; those edges do not affect
+    # its update function and must be audited like any other declared edge.
+    # Conversely, an explicit rule on an input (for example ``Nemo`` in model
+    # 027) still has to be parsed rather than discarded.
+    if (
+        node.get("input", "").lower() in {"true", "1"}
+        and node.get("basevalue") is None
+        and not node.findall("parameter")
+        and not node.findall("value")
+    ):
         return context.mk_literal(aliases[target], True)
 
     # A parameter names the exact set of active interactions. Every other
@@ -141,12 +149,16 @@ def compare_sbml(path, context, aliases, declared, rules):
     different = []
     for name, rule in sorted(rules.items()):
         update = export.get_update_function(aliases[name])
-        if update is None and not declared[name]:
-            # An SBML input may lack an explicit update rule.
-            exported_rule = context.mk_literal(aliases[name], True)
-        elif update is None:
-            different.append(name)
-            continue
+        if update is None:
+            identity = context.mk_literal(aliases[name], True)
+            # An SBML input may lack an explicit update rule.  This also applies
+            # when GINML declares incoming edges to a rule-less input: those
+            # edges are inactive, so they do not make the export different.
+            if not declared[name] or rule.l_xor(identity).is_false():
+                exported_rule = identity
+            else:
+                different.append(name)
+                continue
         else:
             expression = update.as_expression()
             if expression is None:

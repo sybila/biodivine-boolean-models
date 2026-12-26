@@ -12,3 +12,7 @@ Additionally, the following regulations were modified to ensure consistency of u
 The following regulations were changed from `dual` to `unknown` because their update functions do not satisfy the dual (non-monotonic) constraint:
 
  - `Cdh1 -> UbcH10`
+
+### Declared and effective regulators
+
+The symbolic audit of `source.ginsim.zginml` found 4 inactive declared edges: `CycA -> CycE`; `CycE -> CycE`; `cdh1 -> Cdc20`; `p27 -> CycE`. Such edges cannot change the target's update function and may be omitted by Boolean export or minimization.
