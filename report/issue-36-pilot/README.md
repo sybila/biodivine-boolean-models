@@ -18,7 +18,7 @@ Two compatibility fixes were needed in the scratch copy of the source:
 1. `sbmlparser.py`: use `getNumChildren()`/`getChild()` when the newer libSBML returns an unwrapped SWIG object from `getListOfNodes()`.
 2. `generate_lp.py`: materialize the powerset with `save_mem=False`; the original generator is consumed by the first pass and would otherwise produce an empty second pass.
 
-No conversion algorithm was intentionally changed. These adjustments are needed to reproduce this run with the current dependency versions and should be reviewed before using the pipeline for new models.
+No conversion algorithm was intentionally changed. These adjustments are needed to reproduce this run with the current dependency versions and should be reviewed before using the pipeline for new models. The included patch also records later robustness changes used for the wider run; see `tools/sbml2bn/README.md` for the complete list.
 
 ## Commands
 

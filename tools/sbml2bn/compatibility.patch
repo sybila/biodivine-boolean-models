@@ -1,0 +1,90 @@
+--- a/code/sbmlparser.py	2026-12-26 21:02:28.453423421 +0000
++++ b/code/sbmlparser.py	2026-12-26 20:59:58.132232081 +0000
+@@ -282,12 +282,21 @@
+         logger.debug(reaction.getKineticLaw().getFormula())
+-        mathNodes = reaction.getKineticLaw().getMath().getListOfNodes()
+-        for i in range(0, mathNodes.getSize()):
+-            logger.debug(mathNodes.get(i))
+-            logger.debug(mathNodes.get(i).getId())
+-            logger.debug("operator : ", mathNodes.get(i).isOperator())
+-            logger.debug(mathNodes.get(i).getName())
+-            logger.debug("in list : ", mathNodes.get(
++        mathRoot = reaction.getKineticLaw().getMath()
++        try:
++            mathNodes = mathRoot.getListOfNodes()
++            mathNodeCount = mathNodes.getSize()
++            getMathNode = mathNodes.get
++        except AttributeError:
++            # libSBML 5.22 exposes child nodes through getChild/getNumChildren.
++            mathNodes = mathRoot
++            mathNodeCount = mathRoot.getNumChildren()
++            getMathNode = mathRoot.getChild
++        for i in range(0, mathNodeCount):
++            logger.debug(getMathNode(i))
++            logger.debug(getMathNode(i).getId())
++            logger.debug("operator : ", getMathNode(i).isOperator())
++            logger.debug(getMathNode(i).getName())
++            logger.debug("in list : ", getMathNode(
+                 i).getName() in listOfParamsTaken)
+ 
+-            if not mathNodes.get(i).isOperator() and mathNodes.get(i).getName() in listOfParamsTaken:
++            if not getMathNode(i).isOperator() and getMathNode(i).getName() in listOfParamsTaken:
+                 # since we can not (easily) found the relation sign, we add both;
+@@ -297,6 +306,6 @@
+                 for child in itertools.chain.from_iterable([products.keys(), reactants.keys()]):
+-                    logger.info(f"{mathNodes.get(i).getName()} ->  {child}")
++                    logger.info(f"{getMathNode(i).getName()} ->  {child}")
+                     if sanitize:
+                         influences.append((
+-                            get_safeNodeID(mathNodes.get(i).getName(),
++                            get_safeNodeID(getMathNode(i).getName(),
+                                            "SBMLparamsnotconstant"),
+@@ -306,3 +315,3 @@
+                         influences.append((
+-                            get_safeNodeID(mathNodes.get(i).getName(),
++                            get_safeNodeID(getMathNode(i).getName(),
+                                            "SBMLparamsnotconstant"),
+@@ -313,5 +322,5 @@
+                         influences.append(
+-                            (mathNodes.get(i).getName(), 1, child))
++                            (getMathNode(i).getName(), 1, child))
+                         influences.append(
+-                            (mathNodes.get(i).getName(), -1, child))
++                            (getMathNode(i).getName(), -1, child))
+ 
+--- a/code/generate_lp.py	2026-12-26 21:02:28.965427482 +0000
++++ b/code/generate_lp.py	2026-12-26 22:05:23.784418300 +0000
+@@ -351,3 +351,5 @@
+ 
+-            ps = get_powerset(atoms_posneg_unzip, save_mem=True)
++            # Materialize the powerset: the original generator is consumed by
++            # the first pass and would otherwise produce an empty second pass.
++            ps = get_powerset(atoms_posneg_unzip, save_mem=False)
+ 
+@@ -483,3 +485,3 @@
+                 timecourse_binarized_subset = timecourse_binarized_subset.set_axis(
+-                    [*timecourse_binarized_subset.columns[:-1], 'x'], axis=1, inplace=False)
++                    [*timecourse_binarized_subset.columns[:-1], 'x'], axis=1)
+                 timecourse_binarized_subset.head()
+--- a/code/clingoidentification.py	2026-12-26 21:54:38.990742387 +0000
++++ b/code/clingoidentification.py	2026-12-26 21:54:29.926040534 +0000
+@@ -226,2 +226,5 @@
+             use_clingo_module=True,
++            # Bound enumeration to the requested result count; the upstream
++            # default of zero can otherwise enumerate every optimal model.
++            nb_model=args.nbmaxgeneratedBNs,
+             # raise an ASPWarning when encountering a clingo warning:
+--- a/code/clyngoranswerparser.py	2026-12-26 22:16:51.730423182 +0000
++++ b/code/clyngoranswerparser.py	2026-12-26 22:10:53.576109184 +0000
+@@ -430,4 +430,3 @@
+         # if constant not in answer OR if constant/1 has a different value that 1 or -1
+-        import pdb
+-        pdb.set_trace()
++        raise RuntimeError(f"Cannot determine constant value from answer: {answer}")
+         print("problem : cannot determine the value of the constant, exit")
+@@ -448,4 +447,3 @@
+         # if constant not in answer OR if constant/1 has a different value that 1 or -1
+-        import pdb
+-        pdb.set_trace()
++        raise RuntimeError(f"Cannot determine constant value from answer: {answer}")
+         print("problem : cannot determine the value of the constant, exit")

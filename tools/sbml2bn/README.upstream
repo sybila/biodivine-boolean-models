@@ -1,0 +1,50 @@
+All the necessary to rerun our experiments for the submission CNA2021.
+
+Tested on linux (Ubuntu 18.04).
+But thanks to conda, it should work anywhere.
+
+
+
+How to use:
+
+1. download everything on your computer.
+
+with GitLab or:
+```bash
+git clone https://gitlab.inria.fr/avaginay/CNA21.git
+```
+
+uncompress the curated sbml models from Biomodels in the folder `data/BioModels/BioModels_Database-r31_pub-sbml_files`:  
+http://ftp.ebi.ac.uk/pub/databases/biomodels/releases/2017-06-26/BioModels_Database-r31_pub-sbml_files.tar.bz2
+
+2. install all the necessary
+
+- get conda from: https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html
+
+- recreate the environement and activate it:
+
+```bash
+conda env create -f environment_env-CNA2021.yml
+conda activate env-CNA2021
+```
+
+3. run everything (will take a while ~200h)
+!: it assumes 56 cores and ~700Go of RAM
+
+```bash
+./CNA21-recipe-push.sh
+```
+
+All the files are outputed in the folder "experiments/CNA2021_rerunall_lessthan10incomingedges"
+
+
+The results and figures included in the paper are from:
+
+- general numerical results about runtime, coverage, number of BN generated:
+    => experiments/CNA2021_rerunall_lessthan10incomingedges/results/number_generatedBNs_table.csv
+- aggregation coverage image : 
+    => experiments/CNA2021_rerunall_lessthan10incomingedges/results/aggregation_results_jitterx0.3jittery0.png
+
+
+
+
