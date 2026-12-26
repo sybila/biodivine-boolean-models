@@ -1,0 +1,43 @@
+targets,factors
+v_AKT, (!v_PTEN | v_mTOR2)
+v_AMPK, (v_ATM & !v_Wip1)
+v_APOPTOSIS, (v_Caspase3 & !v_ULK1)
+v_ATM, (v_DNA_Damage & (!v_Wip1 | (v_E2F1 | (!v_BMI1 & !v_Cdc25))))
+v_AUTOPHAGY, v_ULK1
+v_BAX, (!v_BCL2 & v_p53_K)
+v_BCL2, ((v_E2F1 & !v_p53_K) | !v_PTEN)
+v_BMI1, !v_PTEN
+v_CDH1, !v_ZEB1
+v_CYCLE_ARREST, v_p21
+v_Caspase3, (!(v_BCL2 & v_p21) & v_BAX)
+v_Cdc25, ((!v_ATM | !v_AMPK) & (!v_Wee1 & !v_PTEN))
+v_Cdk1_CycB, (v_Cdc25 & (!v_Wee1 & (!v_PTEN & !v_p21)))
+v_Cdk2_CycA2, (v_Cdc25 & (!v_p21 & (!v_Wee1 & !v_PTENP1)))
+v_DRUG_RESISTANCE, (v_E2F1 | v_BCL2)
+v_E2F1, ((!v_RB & ((v_Cdc25 & v_ATM) | (!v_Sirt1 | !v_PTEN))) | v_Myc)
+v_EMT, (!v_CDH1 & v_VIM1)
+v_EZH2, v_YY1
+v_Mdm2, ((!v_Wip1 | v_p53) & (!v_ATM & (!v_PTEN & v_AKT)))
+v_Myc, ((v_E2F1 | (v_AMPK | v_AKT)) & (!v_RB & !v_p21))
+v_NFKB, (!v_PTEN & !v_RKIP)
+v_PTEN, ((v_ATM | v_p53_K) & (!v_miR_21 & (!v_SNAIL & !v_YY1)))
+v_PTENP1, v_PTEN
+v_RB, !(v_Cdk1_CycB & (v_Cdc25 & v_Cdk2_CycA2))
+v_RKIP, (v_p53_A & !v_SNAIL)
+v_SENESCENCE, (v_p21 & v_mTOR2)
+v_SNAIL, (v_AKT & (v_EZH2 & v_NFKB))
+v_Sirt1, v_E2F1
+v_ULK1, (!v_mTOR2 & (!v_mTOR1 & v_AMPK))
+v_VIM1, (v_SNAIL & v_ZEB1)
+v_Wee1, !v_AKT
+v_Wip1, v_p53_A
+v_YY1, (!v_PTENP1 & v_NFKB)
+v_ZEB1, v_SNAIL
+v_mTOR1, (v_AKT & !(v_ULK1 & v_AMPK))
+v_mTOR2, (v_AKT | (!v_PTEN & (!v_mTOR1 | (!v_Sirt1 | !v_AMPK))))
+v_miR_21, ((v_E2F1 & v_AKT) | !v_PTENP1)
+v_p21, (v_p53_A | (!(v_Myc | ((v_AKT & v_Caspase3) | v_BMI1)) & (!v_E2F1 & v_AMPK)))
+v_p53, (v_ATM | (v_AMPK & (!v_Mdm2 & !v_YY1)))
+v_p53INP1, (v_p53_A | v_p53_K)
+v_p53_A, (!v_Sirt1 & (!v_p53_K & (v_p53 | !v_p53INP1)))
+v_p53_K, (!v_p53_A & ((!v_Sirt1 | !v_Wip1) & v_p53))
