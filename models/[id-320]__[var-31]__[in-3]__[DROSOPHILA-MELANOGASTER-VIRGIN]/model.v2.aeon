@@ -1,0 +1,100 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_SIFa -? v_BTBD9
+v_sra -? v_BTBD9
+v_Nrg -? v_CG10433
+v_tim -? v_CG10433
+v_retn -? v_Clk
+v_cry -? v_Esp
+v_per -? v_Esp
+v_tim -? v_Esp
+v_CG10433 -? v_Gadd45
+v_Tdc2 -? v_Gadd45
+v_frma -? v_Gadd45
+v_hdly -? v_Gadd45
+v_retn -? v_Gadd45
+v_sra -? v_IBIN
+v_Clk -? v_Ide
+v_spin -? v_Ide
+v_Nrg -? v_JhI_26
+v_per -? v_JhI_26
+v_Clk -? v_Nrg
+v_Sk2 -? v_Nrg
+v_Tdc2 -? v_Nrg
+v_Ide -? v_Pdfr
+v_SPR -? v_Pdfr
+v_per -? v_Rh7
+v_tim -? v_SIFa
+v_Clk -? v_SPR
+v_mbl -? v_SPR
+v_Nrg -? v_Sk2
+v_dati -? v_Sk2
+v_mbl -? v_Sk2
+v_pain -? v_Sk2
+v_retn -? v_Sk2
+v_Gadd45 -? v_Tdc2
+v_frma -? v_Tdc2
+v_lectin_46Cb -? v_Tmc
+v_retn -? v_Tmc
+v_Clk -? v_ash1
+v_Nrg -? v_ash1
+v_dati -? v_ash1
+v_mbl -? v_ash1
+v_Clk -? v_cry
+v_retn -? v_cyc
+v_Clk -? v_dati
+v_mbl -? v_dati
+v_Ide -? v_egh
+v_JhI_26 -? v_egh
+v_Tdc2 -? v_egh
+v_Tmc -? v_egh
+v_lectin_46Cb -? v_egh
+v_Rh7 -? v_hdly
+v_spin -? v_hdly
+v_loj -? v_lectin_46Cb
+v_SIFa -? v_loj
+v_slo -? v_loj
+v_retn -? v_mbl
+v_Clk -? v_na
+v_SPR -? v_na
+v_Sk2 -? v_na
+v_mbl -? v_na
+v_Rh7 -? v_pain
+v_Tmc -? v_pain
+v_tim -? v_per
+v_Clk -? v_slo
+v_ash1 -? v_slo
+v_dati -? v_slo
+v_mbl -? v_slo
+v_JhI_26 -? v_spin
+v_CG10433 -? v_tim
+$v_BTBD9: v_SIFa | v_sra
+$v_CG10433: !v_tim & v_Nrg
+$v_Clk: v_retn
+$v_Esp: v_tim | (!v_per & v_cry)
+$v_Gadd45: v_frma | v_retn | (!v_CG10433 & v_hdly & v_Tdc2)
+$v_IBIN: v_sra
+$v_Ide: v_Clk & v_spin
+$v_JhI_26: !v_per & v_Nrg
+$v_Nrg: (v_Tdc2 & !v_Sk2) | v_Clk
+$v_Pdfr: !v_Ide & v_SPR
+$v_Rh7: v_per
+$v_SIFa: !v_tim
+$v_SPR: v_mbl | v_Clk
+$v_Sk2: (!v_pain & !v_mbl) | (!v_retn & v_mbl) | (!v_dati & v_Nrg)
+$v_Tdc2: v_Gadd45 | v_frma
+$v_Tmc: v_retn & v_lectin_46Cb
+$v_ash1: (v_dati & v_Nrg & !v_mbl) | (!v_Clk & v_mbl)
+$v_cry: v_Clk
+$v_cyc: !v_retn
+$v_dati: v_mbl | v_Clk
+$v_egh: (v_JhI_26 & v_Tdc2) | (!v_Ide & v_Tmc) | !v_lectin_46Cb
+$v_hdly: !v_Rh7 | v_spin
+$v_lectin_46Cb: !v_loj
+$v_loj: !v_slo | !v_SIFa
+$v_mbl: v_retn
+$v_na: (!v_SPR & v_Sk2) | v_mbl | v_Clk
+$v_pain: !v_Rh7 | v_Tmc
+$v_per: v_tim
+$v_slo: v_mbl | (!v_ash1 & v_dati) | v_Clk
+$v_spin: !v_JhI_26
+$v_tim: !v_CG10433
