@@ -1,0 +1,29 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_sbmlspecies_B -> v_sbmlspecies_A
+v_sbmlspecies_I -> v_sbmlspecies_A
+v_sbmlspecies_BL -> v_sbmlspecies_AL
+v_sbmlspecies_AL -> v_sbmlspecies_ALL
+v_sbmlspecies_A -> v_sbmlspecies_B
+v_sbmlspecies_BL -> v_sbmlspecies_B
+v_sbmlspecies_B -> v_sbmlspecies_BL
+v_sbmlspecies_BL -> v_sbmlspecies_BLL
+v_sbmlspecies_I -> v_sbmlspecies_D
+v_sbmlspecies_IL -> v_sbmlspecies_DL
+v_sbmlspecies_ILL -> v_sbmlspecies_DLL
+v_sbmlspecies_A -> v_sbmlspecies_I
+v_sbmlspecies_IL -> v_sbmlspecies_I
+v_sbmlspecies_DL -> v_sbmlspecies_IL
+v_sbmlspecies_ALL -> v_sbmlspecies_ILL
+v_sbmlspecies_DLL -> v_sbmlspecies_ILL
+$v_sbmlspecies_A: v_sbmlspecies_B | v_sbmlspecies_I
+$v_sbmlspecies_AL: v_sbmlspecies_BL
+$v_sbmlspecies_ALL: v_sbmlspecies_AL
+$v_sbmlspecies_B: v_sbmlspecies_A & v_sbmlspecies_BL
+$v_sbmlspecies_BL: v_sbmlspecies_B
+$v_sbmlspecies_BLL: v_sbmlspecies_BL
+$v_sbmlspecies_D: v_sbmlspecies_I
+$v_sbmlspecies_DL: v_sbmlspecies_IL
+$v_sbmlspecies_DLL: v_sbmlspecies_ILL
+$v_sbmlspecies_I: v_sbmlspecies_A & v_sbmlspecies_IL
+$v_sbmlspecies_IL: v_sbmlspecies_DL
+$v_sbmlspecies_ILL: v_sbmlspecies_ALL & v_sbmlspecies_DLL
