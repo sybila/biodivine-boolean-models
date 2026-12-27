@@ -2,7 +2,7 @@
 
 The quantitative input is BioModels `BIOMD0000000171` (Leloup and Goldbeter, 1998), whose SBML notes dedicate it to the public domain under CC0. It was converted with the archived CNA2021 SBML2BN pipeline at revision `8492c9204a0b3d825fc30f665121bbb8a6dca627`, using the compatibility adjustments in `tools/sbml2bn/`.
 
-The simulation used 105 time units from the upstream curation table. For tractability, 200 evenly spaced points were retained from the 2,320-point COPASI trajectory. Binarization was component-wise midrange; synthesis used the MAE objective and produced one candidate network. Coverage on the sampled trajectory was approximately 0.704.
+The simulation used 105 time units from the upstream curation table. For tractability, 200 evenly spaced points were retained from the 2,320-point COPASI trajectory. Binarization was component-wise midrange; synthesis used the MAE objective and produced one candidate network. Coverage on the sampled trajectory was approximately 0.704 before filtering and 0.739 (17 of 23 distinct transitions) after removing the isolated nodes.
 
 ### Modifications
 

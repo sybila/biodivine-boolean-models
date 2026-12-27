@@ -1,0 +1,21 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_sbmlspecies_MF -? v_sbmlspecies_E1F
+v_sbmlspecies_MF -? v_sbmlspecies_E1Fp
+v_sbmlspecies_PF -? v_sbmlspecies_E1W
+v_sbmlspecies_E1F -? v_sbmlspecies_E2F
+v_sbmlspecies_E1Fp -? v_sbmlspecies_E2Fp
+v_sbmlspecies_E1W -? v_sbmlspecies_E2W
+v_sbmlspecies_PW -? v_sbmlspecies_MF
+v_sbmlspecies_E2F -? v_sbmlspecies_PF
+v_sbmlspecies_E2Fp -? v_sbmlspecies_PFp
+v_sbmlspecies_E2W -? v_sbmlspecies_PW
+$v_sbmlspecies_E1F: v_sbmlspecies_MF
+$v_sbmlspecies_E1Fp: v_sbmlspecies_MF
+$v_sbmlspecies_E1W: v_sbmlspecies_PF
+$v_sbmlspecies_E2F: v_sbmlspecies_E1F
+$v_sbmlspecies_E2Fp: v_sbmlspecies_E1Fp
+$v_sbmlspecies_E2W: v_sbmlspecies_E1W
+$v_sbmlspecies_MF: v_sbmlspecies_PW
+$v_sbmlspecies_PF: v_sbmlspecies_E2F
+$v_sbmlspecies_PFp: v_sbmlspecies_E2Fp
+$v_sbmlspecies_PW: v_sbmlspecies_E2W
