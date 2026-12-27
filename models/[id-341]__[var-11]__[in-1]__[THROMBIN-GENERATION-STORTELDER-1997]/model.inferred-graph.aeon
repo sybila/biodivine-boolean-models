@@ -1,0 +1,24 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_sbmlspecies_PT -| v_sbmlspecies_II
+v_sbmlspecies_PT -> v_sbmlspecies_IIa
+v_sbmlspecies_IIa -> v_sbmlspecies_IIa_ATIII
+v_sbmlspecies_IIa -> v_sbmlspecies_IIa_alpha2M
+v_sbmlspecies_Xa -| v_sbmlspecies_PL
+v_sbmlspecies_Xa -> v_sbmlspecies_PT
+v_sbmlspecies_IIa -| v_sbmlspecies_V
+v_sbmlspecies_IIa -> v_sbmlspecies_Va
+v_sbmlspecies_Xa -| v_sbmlspecies_Va
+v_sbmlspecies_RVV -| v_sbmlspecies_X
+v_sbmlspecies_X -> v_sbmlspecies_Xa
+v_sbmlspecies_Xa -> v_sbmlspecies_Xa_ATIII
+$v_sbmlspecies_II: !v_sbmlspecies_PT
+$v_sbmlspecies_IIa: v_sbmlspecies_PT
+$v_sbmlspecies_IIa_ATIII: v_sbmlspecies_IIa
+$v_sbmlspecies_IIa_alpha2M: v_sbmlspecies_IIa
+$v_sbmlspecies_PL: !v_sbmlspecies_Xa
+$v_sbmlspecies_PT: v_sbmlspecies_Xa
+$v_sbmlspecies_V: !v_sbmlspecies_IIa
+$v_sbmlspecies_Va: v_sbmlspecies_IIa & !v_sbmlspecies_Xa
+$v_sbmlspecies_X: !v_sbmlspecies_RVV
+$v_sbmlspecies_Xa: v_sbmlspecies_X
+$v_sbmlspecies_Xa_ATIII: v_sbmlspecies_Xa
