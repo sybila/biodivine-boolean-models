@@ -48,6 +48,7 @@ The conversion and review counts are:
 | Curated SBML files | 1,059 |
 | With at least 10 species | 503 |
 | With at least 10 species and a reaction | 482 |
+| Successfully imported by COPASI | 482 |
 | Influence graph extracted | 431 |
 | Influence graph extraction failed | 51 |
 | With usable curation duration | 246 |
@@ -56,6 +57,8 @@ The conversion and review counts are:
 | Failed/timed out | 85 |
 | Added to BBM | 4 |
 | Not added | 149 |
+
+All 482 models in the size/reaction-filtered set imported successfully into COPASI; this is an import check, not proof that the full SBML2BN pipeline can process them.
 
 Among the 68 completed conversions, 13 were weakly connected, 41 had constant functions, 51 had self-dependence, 23 had coverage below 0.5, and 39 had a largest component below 10 variables. These categories overlap. Only one completed output passed all raw structural checks without filtering or input normalization; the other three additions required filtering or the documented input normalization.
 
