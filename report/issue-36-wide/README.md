@@ -31,7 +31,7 @@ Two outputs met the inclusion checks after filtering to their largest weakly con
 
 The unfiltered coverage values were approximately 0.704 and 0.816, respectively. Filtering removed isolated constant/disconnected nodes; the exact nodes and conversion settings are documented in each source model's `notes.md`. Both generated models were also checked with `biodivine-aeon` and are weakly connected.
 
-The other 39 selected models were not added. Their outputs had one or more of the following issues: failed conversion or timeout, disconnected components, constant functions, self-regulation requiring review, or low coverage. These decisions are recorded explicitly in `results.csv`; they are not claims that every other output is biologically invalid.
+The other 39 selected models were not added. Their outputs had one or more of the following issues: failed conversion or timeout, disconnected components, constant functions, self-regulation requiring review, or low coverage. These decisions are recorded explicitly in `results.csv`; they are not claims that every other output is biologically invalid. Nor is this a claim that two is the method's maximum possible yield: it is simply the number added by this bounded run and these inclusion criteria.
 
 ## Reproducibility and limitations
 
