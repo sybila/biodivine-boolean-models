@@ -1,0 +1,66 @@
+# Transcribed from Table S4 of the Supplementary Information; see notes.md
+targets, factors
+ADCC, Antibodies & cytotoxicNKcell
+Antibodies, PlasmaCells
+Basophil, GMCSF & Inflammation
+BystanderCells, 1
+CD4cells, (Costimul & MHCII) & !(CTLA4 & PD1)
+CD8cells, (Costimul & MHCI) & !(CTLA4 & PD1)
+CTLA4, (Tregs | CD4cells) & Inflammation
+Costimul, MaturecDCs | MaturemoDCs
+CytokineStorm, IL1Beta & IL6 & IL8 & IL15 & TNFalpha & IFNGamma & (MCP1 & MIP1alpha)
+DAMPs, TissueDamage
+GMCSF, (Th1 | (Th17 & IL1Beta)) & !(IL10 & TGFBeta & !TissueDamage)
+IFNAR, type1_IFNs
+IFNGR, IFNGamma
+IFNGamma, (CD8cells | Th1 | IFNg_NK_cell) & !M2
+IFNg_NK_cell, cytotoxicNKcell & !(IL10 & !TissueDamage)
+IL10, Tregs | TissueDamage
+IL12, MaturecDCs
+IL13, Th2
+IL15, Monocytes
+IL18, MaturemoDCs | M1
+IL1Beta, M1 & !M2
+IL21, Tfh
+IL23, MaturecDCs | MaturemoDCs
+IL4, Th2 | Basophil
+IL6, M1 & !M2
+IL8, M1 | MaturemoDCs
+ISG, KPNA & (STAT1_STAT2 | STAT1_STAT1)
+ImmcDCs, 1
+Inflammation, (((IL1Beta | IL6) & (MCP1 | MIP1alpha) & (TNFalpha & IFNGamma)) | CytokineStorm) & !M2
+KPNA, 1 & !vp24
+M0, Monocytes & virions
+M1, (GMCSF | IFNGamma | DAMPs) & M0
+M2, M0 & (IL13 | IL4)
+MCP1, M1 | MaturemoDCs
+MHCI, (MaturecDCs | (MaturemoDCs & IL12)) & ISG
+MHCII, (MaturecDCs | MaturemoDCs) & IFNGR & KPNA
+MIP1alpha, M1 | MaturemoDCs
+MaturecDCs, ImmcDCs & (virions | type1_IFNs) & !vp35
+MaturemoDCs, ((GMCSF | type1_IFNs) & Monocytes) & !vp35
+Monocytes, 1 & virions
+MxA, ISG
+NKcell, type1_IFNs & !(CTLA4 & PD1)
+PD1, (CD4cells | CD8cells) & SustainedStorm
+PlasmaCells, IL21
+STAT1_STAT1, IFNGR
+STAT1_STAT2, IFNAR
+Storm_persist1, CytokineStorm
+SustainedStorm, Storm_persist1 & !(TGFBeta | (IL10 & !TissueDamage))
+TGFBeta, Tregs
+TNFalpha, CD8cells | M1 | Th1 | cytotoxicNKcell
+Tfh, CD4cells & (IL12 | IL21 | (IL6 & !TissueDamage))
+Th1, (CD4cells & (IL12 | IFNGamma)) & !IL4
+Th17, (CD4cells & ((IL6 & TGFBeta) | IL23)) & !(IFNGamma | IL4)
+Th2, (CD4cells & IL4) & !IFNGamma
+TissueDamage, (BystanderCells & Inflammation & SustainedStorm) | (virions & !MxA)
+Tregs, CD4cells & Inflammation
+cytotoxicNKcell, (IL12 & IL18 & NKcell) & !PD1
+granzyme, CD8cells | ((cytotoxicNKcell & IL15) & !(IL10 & TGFBeta & !TissueDamage))
+perforin, CD8cells | ((cytotoxicNKcell & IL15) & !(IL10 & TGFBeta & !TissueDamage))
+type1_IFNs, MaturemoDCs | MaturecDCs | DAMPs
+virions, 1
+vp24, pathogen_level
+vp35, pathogen_level
+pathogen_level, virions & !((ADCC | Antibodies) | (granzyme & perforin & !TissueDamage))

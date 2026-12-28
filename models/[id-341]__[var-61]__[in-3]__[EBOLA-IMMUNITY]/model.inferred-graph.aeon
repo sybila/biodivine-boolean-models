@@ -1,0 +1,236 @@
+# New experimental AEON format (v2), with support for dual regulation signs.
+v_Antibodies -> v_ADCC
+v_cytotoxicNKcell -> v_ADCC
+v_PlasmaCells -> v_Antibodies
+v_GMCSF -> v_Basophil
+v_Inflammation -> v_Basophil
+v_CTLA4 -| v_CD4cells
+v_Costimul -> v_CD4cells
+v_MHCII -> v_CD4cells
+v_PD1 -| v_CD4cells
+v_CTLA4 -| v_CD8cells
+v_Costimul -> v_CD8cells
+v_MHCI -> v_CD8cells
+v_PD1 -| v_CD8cells
+v_CD4cells -> v_CTLA4
+v_Inflammation -> v_CTLA4
+v_Tregs -> v_CTLA4
+v_MaturecDCs -> v_Costimul
+v_MaturemoDCs -> v_Costimul
+v_IFNGamma -> v_CytokineStorm
+v_IL15 -> v_CytokineStorm
+v_IL1Beta -> v_CytokineStorm
+v_IL6 -> v_CytokineStorm
+v_IL8 -> v_CytokineStorm
+v_MCP1 -> v_CytokineStorm
+v_MIP1alpha -> v_CytokineStorm
+v_TNFalpha -> v_CytokineStorm
+v_TissueDamage -> v_DAMPs
+v_IL10 -| v_GMCSF
+v_IL1Beta -> v_GMCSF
+v_TGFBeta -| v_GMCSF
+v_Th1 -> v_GMCSF
+v_Th17 -> v_GMCSF
+v_TissueDamage -> v_GMCSF
+v_type1_IFNs -> v_IFNAR
+v_IFNGamma -> v_IFNGR
+v_CD8cells -> v_IFNGamma
+v_IFNg_NK_cell -> v_IFNGamma
+v_M2 -| v_IFNGamma
+v_Th1 -> v_IFNGamma
+v_IL10 -| v_IFNg_NK_cell
+v_TissueDamage -> v_IFNg_NK_cell
+v_cytotoxicNKcell -> v_IFNg_NK_cell
+v_TissueDamage -> v_IL10
+v_Tregs -> v_IL10
+v_MaturecDCs -> v_IL12
+v_Th2 -> v_IL13
+v_Monocytes -> v_IL15
+v_M1 -> v_IL18
+v_MaturemoDCs -> v_IL18
+v_M1 -> v_IL1Beta
+v_M2 -| v_IL1Beta
+v_Tfh -> v_IL21
+v_MaturecDCs -> v_IL23
+v_MaturemoDCs -> v_IL23
+v_Basophil -> v_IL4
+v_Th2 -> v_IL4
+v_M1 -> v_IL6
+v_M2 -| v_IL6
+v_M1 -> v_IL8
+v_MaturemoDCs -> v_IL8
+v_KPNA -> v_ISG
+v_STAT1_STAT1 -> v_ISG
+v_STAT1_STAT2 -> v_ISG
+v_CytokineStorm -> v_Inflammation
+v_IFNGamma -> v_Inflammation
+v_IL1Beta -> v_Inflammation
+v_IL6 -> v_Inflammation
+v_M2 -| v_Inflammation
+v_MCP1 -> v_Inflammation
+v_MIP1alpha -> v_Inflammation
+v_TNFalpha -> v_Inflammation
+v_vp24 -| v_KPNA
+v_Monocytes -> v_M0
+v_virions -> v_M0
+v_DAMPs -> v_M1
+v_GMCSF -> v_M1
+v_IFNGamma -> v_M1
+v_M0 -> v_M1
+v_IL13 -> v_M2
+v_IL4 -> v_M2
+v_M0 -> v_M2
+v_M1 -> v_MCP1
+v_MaturemoDCs -> v_MCP1
+v_IL12 -> v_MHCI
+v_ISG -> v_MHCI
+v_MaturecDCs -> v_MHCI
+v_MaturemoDCs -> v_MHCI
+v_IFNGR -> v_MHCII
+v_KPNA -> v_MHCII
+v_MaturecDCs -> v_MHCII
+v_MaturemoDCs -> v_MHCII
+v_M1 -> v_MIP1alpha
+v_MaturemoDCs -> v_MIP1alpha
+v_ImmcDCs -> v_MaturecDCs
+v_type1_IFNs -> v_MaturecDCs
+v_virions -> v_MaturecDCs
+v_vp35 -| v_MaturecDCs
+v_GMCSF -> v_MaturemoDCs
+v_Monocytes -> v_MaturemoDCs
+v_type1_IFNs -> v_MaturemoDCs
+v_vp35 -| v_MaturemoDCs
+v_virions -> v_Monocytes
+v_ISG -> v_MxA
+v_CTLA4 -| v_NKcell
+v_PD1 -| v_NKcell
+v_type1_IFNs -> v_NKcell
+v_CD4cells -> v_PD1
+v_CD8cells -> v_PD1
+v_SustainedStorm -> v_PD1
+v_IL21 -> v_PlasmaCells
+v_IFNGR -> v_STAT1_STAT1
+v_IFNAR -> v_STAT1_STAT2
+v_CytokineStorm -> v_Storm_persist1
+v_IL10 -| v_SustainedStorm
+v_Storm_persist1 -> v_SustainedStorm
+v_TGFBeta -| v_SustainedStorm
+v_TissueDamage -> v_SustainedStorm
+v_Tregs -> v_TGFBeta
+v_CD8cells -> v_TNFalpha
+v_M1 -> v_TNFalpha
+v_Th1 -> v_TNFalpha
+v_cytotoxicNKcell -> v_TNFalpha
+v_CD4cells -> v_Tfh
+v_IL12 -> v_Tfh
+v_IL21 -> v_Tfh
+v_IL6 -> v_Tfh
+v_TissueDamage -| v_Tfh
+v_CD4cells -> v_Th1
+v_IFNGamma -> v_Th1
+v_IL12 -> v_Th1
+v_IL4 -| v_Th1
+v_CD4cells -> v_Th17
+v_IFNGamma -| v_Th17
+v_IL23 -> v_Th17
+v_IL4 -| v_Th17
+v_IL6 -> v_Th17
+v_TGFBeta -> v_Th17
+v_CD4cells -> v_Th2
+v_IFNGamma -| v_Th2
+v_IL4 -> v_Th2
+v_BystanderCells -> v_TissueDamage
+v_Inflammation -> v_TissueDamage
+v_MxA -| v_TissueDamage
+v_SustainedStorm -> v_TissueDamage
+v_virions -> v_TissueDamage
+v_CD4cells -> v_Tregs
+v_Inflammation -> v_Tregs
+v_IL12 -> v_cytotoxicNKcell
+v_IL18 -> v_cytotoxicNKcell
+v_NKcell -> v_cytotoxicNKcell
+v_PD1 -| v_cytotoxicNKcell
+v_CD8cells -> v_granzyme
+v_IL10 -| v_granzyme
+v_IL15 -> v_granzyme
+v_TGFBeta -| v_granzyme
+v_TissueDamage -> v_granzyme
+v_cytotoxicNKcell -> v_granzyme
+v_ADCC -| v_pathogen_level
+v_Antibodies -| v_pathogen_level
+v_TissueDamage -> v_pathogen_level
+v_granzyme -| v_pathogen_level
+v_perforin -| v_pathogen_level
+v_virions -> v_pathogen_level
+v_CD8cells -> v_perforin
+v_IL10 -| v_perforin
+v_IL15 -> v_perforin
+v_TGFBeta -| v_perforin
+v_TissueDamage -> v_perforin
+v_cytotoxicNKcell -> v_perforin
+v_DAMPs -> v_type1_IFNs
+v_MaturecDCs -> v_type1_IFNs
+v_MaturemoDCs -> v_type1_IFNs
+v_pathogen_level -> v_vp24
+v_pathogen_level -> v_vp35
+$v_ADCC: v_Antibodies & v_cytotoxicNKcell
+$v_Antibodies: v_PlasmaCells
+$v_Basophil: v_GMCSF & v_Inflammation
+$v_CD4cells: v_Costimul & v_MHCII & !(v_CTLA4 & v_PD1)
+$v_CD8cells: v_Costimul & v_MHCI & !(v_CTLA4 & v_PD1)
+$v_CTLA4: (v_Tregs | v_CD4cells) & v_Inflammation
+$v_Costimul: v_MaturecDCs | v_MaturemoDCs
+$v_CytokineStorm: v_IL1Beta & v_IL6 & v_IL8 & v_IL15 & v_TNFalpha & v_IFNGamma & v_MCP1 & v_MIP1alpha
+$v_DAMPs: v_TissueDamage
+$v_GMCSF: (v_Th1 | (v_Th17 & v_IL1Beta)) & !(v_IL10 & v_TGFBeta & !v_TissueDamage)
+$v_IFNAR: v_type1_IFNs
+$v_IFNGR: v_IFNGamma
+$v_IFNGamma: (v_CD8cells | v_Th1 | v_IFNg_NK_cell) & !v_M2
+$v_IFNg_NK_cell: v_cytotoxicNKcell & !(v_IL10 & !v_TissueDamage)
+$v_IL10: v_Tregs | v_TissueDamage
+$v_IL12: v_MaturecDCs
+$v_IL13: v_Th2
+$v_IL15: v_Monocytes
+$v_IL18: v_MaturemoDCs | v_M1
+$v_IL1Beta: v_M1 & !v_M2
+$v_IL21: v_Tfh
+$v_IL23: v_MaturecDCs | v_MaturemoDCs
+$v_IL4: v_Th2 | v_Basophil
+$v_IL6: v_M1 & !v_M2
+$v_IL8: v_M1 | v_MaturemoDCs
+$v_ISG: v_KPNA & (v_STAT1_STAT2 | v_STAT1_STAT1)
+$v_Inflammation: (((v_IL1Beta | v_IL6) & (v_MCP1 | v_MIP1alpha) & v_TNFalpha & v_IFNGamma) | v_CytokineStorm) & !v_M2
+$v_KPNA: true & !v_vp24
+$v_M0: v_Monocytes & v_virions
+$v_M1: (v_GMCSF | v_IFNGamma | v_DAMPs) & v_M0
+$v_M2: v_M0 & (v_IL13 | v_IL4)
+$v_MCP1: v_M1 | v_MaturemoDCs
+$v_MHCI: (v_MaturecDCs | (v_MaturemoDCs & v_IL12)) & v_ISG
+$v_MHCII: (v_MaturecDCs | v_MaturemoDCs) & v_IFNGR & v_KPNA
+$v_MIP1alpha: v_M1 | v_MaturemoDCs
+$v_MaturecDCs: v_ImmcDCs & (v_virions | v_type1_IFNs) & !v_vp35
+$v_MaturemoDCs: (v_GMCSF | v_type1_IFNs) & v_Monocytes & !v_vp35
+$v_Monocytes: true & v_virions
+$v_MxA: v_ISG
+$v_NKcell: v_type1_IFNs & !(v_CTLA4 & v_PD1)
+$v_PD1: (v_CD4cells | v_CD8cells) & v_SustainedStorm
+$v_PlasmaCells: v_IL21
+$v_STAT1_STAT1: v_IFNGR
+$v_STAT1_STAT2: v_IFNAR
+$v_Storm_persist1: v_CytokineStorm
+$v_SustainedStorm: v_Storm_persist1 & !(v_TGFBeta | (v_IL10 & !v_TissueDamage))
+$v_TGFBeta: v_Tregs
+$v_TNFalpha: v_CD8cells | v_M1 | v_Th1 | v_cytotoxicNKcell
+$v_Tfh: v_CD4cells & (v_IL12 | v_IL21 | (v_IL6 & !v_TissueDamage))
+$v_Th1: v_CD4cells & (v_IL12 | v_IFNGamma) & !v_IL4
+$v_Th17: v_CD4cells & ((v_IL6 & v_TGFBeta) | v_IL23) & !(v_IFNGamma | v_IL4)
+$v_Th2: v_CD4cells & v_IL4 & !v_IFNGamma
+$v_TissueDamage: (v_BystanderCells & v_Inflammation & v_SustainedStorm) | (v_virions & !v_MxA)
+$v_Tregs: v_CD4cells & v_Inflammation
+$v_cytotoxicNKcell: v_IL12 & v_IL18 & v_NKcell & !v_PD1
+$v_granzyme: v_CD8cells | (v_cytotoxicNKcell & v_IL15 & !(v_IL10 & v_TGFBeta & !v_TissueDamage))
+$v_pathogen_level: v_virions & !(v_ADCC | v_Antibodies | (v_granzyme & v_perforin & !v_TissueDamage))
+$v_perforin: v_CD8cells | (v_cytotoxicNKcell & v_IL15 & !(v_IL10 & v_TGFBeta & !v_TissueDamage))
+$v_type1_IFNs: v_MaturemoDCs | v_MaturecDCs | v_DAMPs
+$v_vp24: v_pathogen_level
+$v_vp35: v_pathogen_level
