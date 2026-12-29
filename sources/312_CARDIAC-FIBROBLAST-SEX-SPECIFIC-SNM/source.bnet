@@ -1,0 +1,122 @@
+targets,factors
+AC, BAR
+ACE, TGFB1R
+AGT, (!AT1R & (!JNK & p38))
+AP1, (ERK | JNK)
+ASK1, (TRAF | IL1RI)
+AT1R, ((AngII & !ERB) | tension)
+AT2R, AngII
+Akt, ((mTORC2 & PI3K) | (ERX | GPR30))
+AngII, (AngIIin | AngIIfb)
+AngIIfb, (ACE & AGT)
+B1int, tension
+B3int, ((!thrombospondin4 & tension) | osteopontin)
+BAMBI, (IL1RI & TGFB)
+BAR, NE
+CBP, (!smad3 | !CREB)
+CDK1, (CyclinB1 & AngII)
+CREB, PKA
+CTGF, ((smad3 & (CBP & ERK)) | YAP)
+Ca, TRPC
+CyclinB1, !GPR30
+DAG, (ETAR | AT1R)
+E2, E2in
+EBP1, !mTORC1
+EDAFN, NFAT
+ERB, E2
+ERK, ((MEK1 & !PP1) | (ROS & !AT2R))
+ERX, E2
+ET1, (ET1in | ET1fb)
+ET1fb, AP1
+ETAR, ET1
+FA, (vinculin & (CDK1 & !paxillin))
+FAK, B1int
+Factin, (ROCK & Gactin)
+GPR30, E2
+Gactin, !Factin
+Grb2, (FAK & Src)
+IL1, IL1in
+IL1RI, IL1
+IL6, (IL6in | IL6fb)
+IL6fb, ((CREB & CBP) | (NFKB | AP1))
+JNK, (ROS | ((MKK4 & !NFKB) | (MKK4 & !Rho)))
+LOX, Akt
+MEK1, (Raf & !ERK)
+MEKK1, (FAK | Rac1)
+MKK3, ASK1
+MKK4, (MEKK1 | ASK1)
+MLC, ROCK
+MRTF, (NFAT & !Gactin)
+NE, NEin
+NFAT, calcineurin
+NFKB, ((IL1RI & !ERX) | ((ERK & !ERX) | ((p38 & !ERX) | (Akt & !ERX))))
+NOX, (AT1R | TGFB1R)
+NP, NPin
+NPRA, NP
+PAI1, (smad3 | YAP)
+PDGF, PDGFin
+PDGFR, PDGF
+PI3K, (TNFaR | (TGFB1R | (PDGFR | FAK)))
+PKA, (cAMP | ERB)
+PKC, ((mTORC2 & DAG) | syndecan4)
+PKG, cGMP
+PP1, p38
+ROCK, Rho
+ROS, (NOX | ETAR)
+Rac1, abl
+Raf, Ras
+Ras, (AT1R | Grb2)
+Rho, (TGFB1R | (RhoGEF & (!RhoGDI & !PKG)))
+RhoGDI, (!Src | (PKA | !PKC))
+RhoGEF, (FAK & Src)
+SRF, MRTF
+STAT, gp130
+Src, (PDGFR | B3int)
+TGFB, (TGFBin | TGFBfb)
+TGFB1R, (TGFB & !BAMBI)
+TGFBfb, ((proMMP9 & latentTGFB) | ((proMMP2 & latentTGFB) | (tension & latentTGFB)))
+TIMP1, AP1
+TIMP2, AP1
+TNC, (NFKB | MRTF)
+TNFa, TNFain
+TNFaR, TNFa
+TRAF, (TGFB1R | TNFaR)
+TRPC, (DAG | tension)
+YAP, (AT1R | Factin)
+aSMA, (YAP | ((smad3 & CBP) | SRF))
+abl, PDGFR
+cAMP, (AC | ERB)
+cGMP, NPRA
+calcineurin, Ca
+cmyc, JNK
+contractility, ((Factin & MLC) | (aSMA & MLC))
+epac, cAMP
+fibronectin, ((smad3 & CBP) | NFKB)
+gp130, IL6
+latentTGFB, AP1
+mTORC1, Akt
+mTORC2, !p70S6K
+osteopontin, AP1
+p130Cas, ((tension & Src) | (FAK & Src))
+p38, (ROS | (MKK3 | (Ras | (Rho & !Rac1))))
+p70S6K, mTORC1
+paxillin, (FAK & (Src & MLC))
+periostin, ((smad3 & CBP) | (CREB & CBP))
+proCI, (SRF | (smad3 & (CBP & !epac)))
+proCIII, (SRF | (smad3 & (CBP & !epac)))
+proMMP1, (NFKB & (AP1 & !smad3))
+proMMP12, CREB
+proMMP14, (AP1 | NFKB)
+proMMP2, (AP1 | STAT)
+proMMP3, (NFKB & (AP1 & !smad3))
+proMMP8, (NFKB & (AP1 & !smad3))
+proMMP9, (STAT | (AP1 & NFKB))
+proliferation, (CDK1 | (AP1 | (CREB | (CTGF | (PKC | ((!EBP1 & p70S6K) | cmyc))))))
+smad3, ((TGFB1R & (!PKG & (!smad7 & !ERB))) | Akt)
+smad7, (STAT | (AP1 & !YAP))
+syndecan4, (!TNC & tension)
+talin, (B1int | B3int)
+tension, (tensionin | tensionfb)
+tensionfb, (contractility & FA)
+thrombospondin4, smad3
+vinculin, (talin & contractility)
