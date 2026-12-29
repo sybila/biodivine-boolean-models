@@ -1,4 +1,4 @@
-# \[312\] CARDIAC-FIBROBLAST-SEX-SPECIFIC-SNM
+# \[342\] CARDIAC-FIBROBLAST-SEX-SPECIFIC-SNM
 
  - Variables: 121
  - Inputs: 11
@@ -28,7 +28,7 @@ This is a Boolean abstraction of the published logic-based ODE model, not a nati
 ### Model citation
 
 ```
-@article{bbm-312,
+@article{bbm-342,
   title={Computational screen for sex-specific drug effects in a cardiac fibroblast signaling network model},
   author={Watts, Kelsey M. and Nichols, Wesley and Richardson, William J.},
   journal={Scientific Reports},
